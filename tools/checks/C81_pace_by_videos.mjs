@@ -239,4 +239,4 @@ chk('C81-21 pacing by videos only applies to a Brody plan', s1.v === false, JSON
 
 chk('C81-22 no page errors', errors.length === 0, errors.join(' | '));
 await close();
-report();
+process.exit(report() ? 1 : 0);

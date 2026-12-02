@@ -174,4 +174,4 @@ chk('C83-19 What\'s new says so, including what happens to a plan already starte
 
 chk('C83-20 no page errors', errors.length === 0, errors.join(' | '));
 await close();
-report();
+process.exit(report() ? 1 : 0);

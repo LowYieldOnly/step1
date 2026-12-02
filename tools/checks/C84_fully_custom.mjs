@@ -273,7 +273,7 @@ const s7 = await p.evaluate(() => {
   _ob.step = obSteps(_ob).length - 1; renderOnboard(); commitOnboard();
   toggleItems([SCHED.planItems[0].id], todayISO());
   const x = persistObj(); const m = mergeState(x, x);
-  const e = CHANGELOG[0];
+  const e = CHANGELOG.find(x => /Dedicated plan/.test(x.title)) || { title: '', items: [] };
   return { same: JSON.stringify(m) === JSON.stringify(x), tick: !!m.vdone[SCHED.planItems[0].id], title: e.title, items: e.items.join(' ') };
 });
 chk('C84-28 a profile holding a fully custom plan merges with itself unchanged, fresh-pass checkmarks included', s7.same && s7.tick, '');
@@ -413,4 +413,4 @@ chk('C84-45 a Custom schedule keeps its own exam date and has no Step tracker',
 
 chk('C84-30 no page errors', errors.length === 0, errors.join(' | '));
 await close();
-report();
+process.exit(report() ? 1 : 0);

@@ -115,4 +115,4 @@ chk('C82-12 What\'s new says B&B micro now comes with Sketchy Micro',
 
 chk('C82-13 no page errors', errors.length === 0, errors.join(' | '));
 await close();
-report();
+process.exit(report() ? 1 : 0);
