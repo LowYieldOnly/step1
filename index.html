@@ -587,6 +587,8 @@ b{color:var(--ink)}
 .purow2main{flex:1;min-width:0}
 .pudel{flex:0 0 auto;background:none;border:0;color:var(--muted);font-size:15px;cursor:pointer;padding:0 14px;border-radius:12px;line-height:1}
 .pudel:hover{color:#e0685f;background:var(--line)}
+.puacts{display:flex;align-items:center;gap:2px;flex:none}.puacts .pudel{padding:6px 10px}
+.puopen{flex:none;font-size:11.5px;font-weight:700;color:var(--phos);text-transform:uppercase;letter-spacing:.04em}
 .pumeta b{font-size:14px}
 .pumeta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .link{background:none;border:0;color:var(--phos);font-weight:700;cursor:pointer;padding:0;font-size:inherit;transition:color .15s}
@@ -4524,7 +4526,8 @@ function renderToday(){
   // UPPER-LEFT — stacked blocks: countdown, the focus timer, the week
   colA+='<div class="hero">'
     +'<div class="big">'+examLeft+' <span>days to '+escHTML(S.cfg.examLabel||(S.cfg.examType==="step1"?"Step 1":"your exam"))+'</span></div>'
-    +'<div class="sub">'+progLabel(overall())+(cs>0?' · '+cs+'-day streak':' · '+overall().pct+'% complete')+'</div>'
+    +'<div class="sub">'+progLabel(overall())+(cs>0?' · '+cs+'-day streak':' · '+overall().pct+'% complete')
+    +((S.active==="nbme"&&planOthers().length)?' · <button class="link" id="planSwitch">Switch plan</button>':'')+'</div>'
     +paceHero()+'</div>';
   colA+=cpTrackerHTML();
   colA+=loadCaveat();
@@ -4577,6 +4580,7 @@ function renderToday(){
   document.querySelectorAll("[data-cal]").forEach(b=>b.onclick=()=>{CAL_SEL=b.dataset.cal;render();});
   bindCpDay();
   const csd=document.getElementById("cp_stepd");if(csd)csd.onclick=enterStepD;
+  const psw=document.getElementById("planSwitch");if(psw)psw.onclick=openPastUnits;
 }
 function toggleShakyItems(ids){ids=realItemIds(ids||[]);if(!ids.length)return;const all=ids.every(isShaky);S.vshaky=S.vshaky||{};ids.forEach(id=>{if(all)delete S.vshaky[id];else S.vshaky[id]=true;});save();}
 function bindVlist(){document.querySelectorAll(".chk[data-ids]").forEach(b=>b.onclick=()=>{const ids=idsFromAttr(b.dataset.ids);if(ids.length)toggleItems(ids,b.dataset.day);});
@@ -4781,58 +4785,73 @@ function bufferHint(){
   return base+' — no buffer set, so content runs right up to your exam.';
 }
 
-/* ---------- PAST UNITS (archive / reopen) ---------- */
+/* ---------- YOUR PLANS ----------
+   The M2 Scheduler has one plan open (S.cfgs.nbme) and keeps every other plan you've made
+   in a list (S.settings.pastUnits, a name kept so every saved profile still reads it). They
+   are all plans you can hop between (Dylan, 2026-12-02): starting a new plan adds it and
+   opens it, the plan you were on goes to the list, and switching is one tap from Plan,
+   from Study or from the ⋮ menu, with undo. Checkmarks belong to the video, not the plan,
+   so switching never touches them. */
+const PLANS_MAX=24;
 function unitLabel(cfg){
   if(!cfg)return "Unit";
   const b=brodyBlock(cfg);if(b)return b.name;
+  if(isCustomPlan(cfg))return "Dedicated · "+(cfg.examLabel||"Step 1");
   return cfg.examLabel||"Shelf exam";
 }
+/* one line under a plan's name: what it covers and when its exam is */
+function planSub(cfg){if(!cfg)return "";
+  const what=cfg.brody===SEQ_ID?(brodyBlockById(seqUnitId(cfg)).name+" · your order, "+seqTopics(cfg).length+" topics")
+    :(isCustomPlan(cfg)?((cfg.picks||[]).length+" item"+((cfg.picks||[]).length===1?"":"s")+" in your list"):(cfg.systems||[]).join(", "));
+  const b=brodyBlock(cfg);const ex=b&&!b.seq?b.shelf:cfg.examISO;
+  return what+(ex?(" · exam "+fmtShort(ex)):"");}
+function planOthers(){return (S.settings&&S.settings.pastUnits)||[];}
 function archiveUnit(cfg){
   if(!cfg)return;
   S.settings=S.settings||{};
   S.settings.pastUnits=S.settings.pastUnits||[];
-  S.settings.pastUnits.unshift({cfg:JSON.parse(JSON.stringify(cfg)),label:unitLabel(cfg),
-    sys:(cfg.brody===SEQ_ID?(brodyBlockById(seqUnitId(cfg)).name+" · your order, "+seqTopics(cfg).length+" topics"):(cfg.systems||[]).join(", ")),savedISO:todayISO()});
-  if(S.settings.pastUnits.length>12)S.settings.pastUnits.length=12;
+  S.settings.pastUnits.unshift({cfg:JSON.parse(JSON.stringify(cfg)),label:unitLabel(cfg),sys:planSub(cfg),savedISO:todayISO()});
+  if(S.settings.pastUnits.length>PLANS_MAX)S.settings.pastUnits.length=PLANS_MAX;
 }
+/* Switch to plan i of the list; the plan you were on takes its place in the list. */
 function reopenUnit(i){
-  const pu=(S.settings&&S.settings.pastUnits)||[];
+  const pu=planOthers();
   const u=pu[i];if(!u||!u.cfg)return;
   pu.splice(i,1);
   const cur=S.cfgs["nbme"];
   if(cur)archiveUnit(cur);
   S.cfgs["nbme"]=JSON.parse(JSON.stringify(u.cfg));
-  activate("nbme");S.active="nbme";
+  activate("nbme");S.active="nbme";CAL_SEL=null;
   save();reflow();VIEW="today";render();
-  toast(unitLabel(S.cfgs["nbme"])+" reopened — your progress is kept.");
+  const now=unitLabel(S.cfgs["nbme"]);
+  if(cur)toastUndo("Switched to "+now+". "+unitLabel(cur)+" is in Your plans.",()=>reopenUnit(0));
+  else toast(now+" is open.");
 }
 function deletePastUnit(i,after){
-  const pu=(S.settings&&S.settings.pastUnits)||[];const u=pu[i];if(!u)return;
-  modalSheet({title:"Delete this schedule?",danger:true,okLabel:"Delete",
-    msg:'“'+(u.label||"This schedule")+'” will be permanently removed from your past schedules, along with anything you checked off in it. This can’t be undone.',
-    onOk:()=>{const arr=(S.settings&&S.settings.pastUnits)||[];arr.splice(i,1);save();toast("Schedule deleted");if(after)after();}});
+  const pu=planOthers();const u=pu[i];if(!u)return;
+  modalSheet({title:"Delete this plan?",danger:true,okLabel:"Delete",
+    msg:'“'+(u.label||"This plan")+'” will be removed from Your plans. What you’ve checked off stays checked, since checkmarks belong to the videos'
+      +((u.cfg&&u.cfg.custom&&u.cfg.rewatch)?', but this Dedicated plan’s fresh-pass checkmarks go with it':'')+'. This can’t be undone.',
+    onOk:()=>{const arr=planOthers();arr.splice(i,1);save();toast("Plan deleted");if(after)after();}});
 }
-function pastUnitsCard(includeCurrent){
-  const pu=(S.settings&&S.settings.pastUnits)||[];
-  const cur=(includeCurrent&&S.cfgs&&S.cfgs["nbme"])?S.cfgs["nbme"]:null;
-  if(!pu.length&&!cur)return '';
+/* every plan you've made: the open one first, then the rest, each a tap away */
+function pastUnitsCard(){
+  const pu=planOthers();const cur=S.cfgs&&S.cfgs["nbme"];
+  if(!cur&&!pu.length)return '';
   let rows='';
   if(cur)rows+='<div class="purow"><div class="pumeta"><b>'+escHTML(unitLabel(cur))+'</b>'
-    +'<span class="muted small">'+escHTML((cur.systems||[]).join(", "))+' · your current schedule</span></div>'
-    +'<button class="btn ghost sm" data-reopen-cur="1">Open</button></div>';
-  rows+=pu.map((u,i)=>'<div class="purow"><div class="pumeta"><b>'+escHTML(u.label||"Unit")+'</b>'
-    +'<span class="muted small">'+escHTML(u.sys||'')+(u.savedISO?' · saved '+fmtShort(u.savedISO):'')+'</span></div>'
-    +'<button class="btn ghost sm" data-reopen="'+i+'">Reopen</button></div>').join('');
-  const hd=cur?"Your schedules":"Past units";
-  const intro=cur?"Jump back into a schedule you’ve already built — everything you’ve checked off is kept."
-                 :"Units you moved on from. Reopen one to swap it back in — everything you’ve checked off is kept.";
-  return '<div class="card soft"><div class="cardhd">'+hd+'</div>'
-    +'<p class="muted small">'+intro+'</p>'
+    +'<span class="muted small">'+escHTML(planSub(cur))+'</span></div><span class="puopen">Open</span></div>';
+  rows+=pu.map((u,i)=>'<div class="purow"><div class="pumeta"><b>'+escHTML(u.label||"Plan")+'</b>'
+    +'<span class="muted small">'+escHTML(u.cfg?planSub(u.cfg):(u.sys||''))+(u.savedISO?' · last open '+fmtShort(u.savedISO):'')+'</span></div>'
+    +'<span class="puacts"><button class="btn ghost sm" data-reopen="'+i+'">Switch</button><button class="pudel" data-pudel="'+i+'" title="Delete this plan" aria-label="Delete this plan">✕</button></span></div>').join('');
+  return '<div class="card soft"><div class="cardhd">Your plans</div>'
+    +'<p class="muted small">'+(pu.length?'Switch to any plan you’ve made. The one you’re on stays in this list, and everything you’ve checked off stays checked.'
+      :'Just this one so far. Start another and you can switch between them here.')+'</p>'
     +'<div class="pulist">'+rows+'</div></div>';
 }
 function bindPastUnits(){
   document.querySelectorAll("[data-reopen]").forEach(b=>b.onclick=()=>reopenUnit(+b.dataset.reopen));
-  document.querySelectorAll("[data-reopen-cur]").forEach(b=>b.onclick=()=>{if(S.cfgs&&S.cfgs["nbme"]){activate("nbme");S.active="nbme";VIEW="today";reflow();render();}});
+  document.querySelectorAll("[data-pudel]").forEach(b=>b.onclick=()=>deletePastUnit(+b.dataset.pudel,()=>render()));
 }
 
 function renderAdjustBrody(c){
@@ -4942,7 +4961,7 @@ function renderAdjustBrody(c){
     +'<p class="muted small">Adds a copy-ready AnKing Browse search for each day’s videos to your Study page. Doesn’t change the schedule.</p></div>';
   colB+=skipCardHTML(c);
   colB+=weeklyGoalSettingHTML(c);
-  colB+='<div class="card soft"><div class="cardhd">Different plan?</div><p class="muted small">Switch to an exam countdown or start a fresh unit.</p><button class="btn" id="newUnit">Start a new plan…</button></div>';
+  colB+='<div class="card soft"><div class="cardhd">Another plan?</div><p class="muted small">Start a custom schedule, a Dedicated plan or another unit. This one stays in Your plans, and you can switch back any time.</p><button class="btn" id="newUnit">Start a new plan…</button></div>';
   colB+=pastUnitsCard();
   colB+='<div class="card soft"><button class="btn" id="saveDone">Done — back to Study</button><p class="muted small center" style="margin-top:10px">Every change here saves and re-flows your plan instantly.</p></div>';
   app.innerHTML=chrome("adjust")+'<div class="wrap"><button class="link pmback" id="adjBack">‹ Plan</button><div class="cols"><div>'+body+'</div><div>'+colB+'</div></div></div>';
@@ -5100,8 +5119,8 @@ function renderPlanMenu(){
     +'<span class="pmc-ic">'+ic+'</span><span class="pmc-tx"><span class="pmc-t">'+t+'</span><span class="pmc-s">'+s+'</span></span><span class="pmc-arrow">›</span></button>';
   let h='<div class="planmenu"><h2 class="pmhd">Plan</h2>'
     +card("pm_edit","📋","View / edit current plan",escHTML(label)+' · '+dateTxt,false)
-    +card("pm_new","✚","Start a new plan","A new block, shelf, or exam countdown — set up step by step.",false)
-    +card("pm_old","🗂️","Open old plans",past.length?(past.length+' past plan'+(past.length===1?'':'s')+' — reopen one'):'No past plans yet',!past.length)
+    +card("pm_new","✚","Start a new plan","A unit, a custom schedule or a Dedicated plan. The one you’re on stays in Your plans.",false)
+    +card("pm_old","🗂️","Your plans",past.length?((past.length+1)+' plans · switch between them'):'Just this one so far',!past.length)
     +'</div>';
   app.innerHTML=chrome("adjust")+'<div class="wrap">'+h+'</div>';
   const e=document.getElementById("pm_edit");if(e)e.onclick=()=>{ADJ_VIEW="edit";render();};
@@ -5110,9 +5129,8 @@ function renderPlanMenu(){
   wireChrome();
 }
 function renderPlanOld(){
-  const h='<div class="planmenu"><button class="link pmback" id="pm_back">‹ Plan</button><h2 class="pmhd">Old plans</h2>'
-    +'<p class="muted small" style="margin:-6px 0 14px">Reopen a plan you set up before — it becomes your current plan again, progress and all.</p>'
-    +pastUnitsCard(false)+'</div>';
+  const h='<div class="planmenu"><button class="link pmback" id="pm_back">‹ Plan</button><h2 class="pmhd">Your plans</h2>'
+    +pastUnitsCard()+'</div>';
   app.innerHTML=chrome("adjust")+'<div class="wrap">'+h+'</div>';
   const b=document.getElementById("pm_back");if(b)b.onclick=()=>{ADJ_VIEW=null;render();};
   bindPastUnits();wireChrome();
@@ -5166,7 +5184,7 @@ function renderPlanEditor(){
   colB+=skipCardHTML(c);
   }
   if(S.active==="nbme"){
-    colB+='<div class="card soft"><div class="cardhd">Finished this unit?</div><p class="muted small">Start a fresh plan for your next block or shelf — new exam, dates, and systems.</p><button class="btn" id="newUnit">Start a new unit…</button></div>';
+    colB+='<div class="card soft"><div class="cardhd">Another plan?</div><p class="muted small">Start a plan for your next unit, a custom schedule or a Dedicated plan. This one stays in Your plans, and you can switch back any time.</p><button class="btn" id="newUnit">Start a new plan…</button></div>';
     colB+=pastUnitsCard();
   }
   colB+='<div class="card soft"><button class="btn" id="saveDone">Done — back to Today</button><p class="muted small center" style="margin-top:10px">Every change here saves and re-flows your plan instantly.</p></div>';
@@ -6135,7 +6153,7 @@ function renderOnboard(){
   if(key==="review")body+=obReviewHTML(ob);
   body+='</div>';
   const valid=obStepValid(ob,key);const last=ob.step>=steps.length-1;
-  const nextLbl=last?(ob.fresh?"Start this unit":(editing?"Save changes":"Build my plan")):"Next ›";
+  const nextLbl=last?(ob.fresh?(ob.brody&&ob.brody!==SEQ_ID?"Start this unit":"Start this plan"):(editing?"Save changes":"Build my plan")):"Next ›";
   body+='<div class="wizfoot">'
     +(ob.step>0?'<button class="btn ghost" id="o_prev">‹ Back</button>':'<span></span>')
     +'<button class="btn'+(valid===true?'':' disabled')+'" id="o_next"'+(valid===true?'':' disabled')+'>'+nextLbl+'</button></div>';
@@ -6385,14 +6403,14 @@ function commitOnboard(){const ob=_ob;
     examLabel:cust?(ob.examLabel||"Step 1"):c.examLabel});
   // a new plan is made on the current catalog; an edited one keeps the list it was made with
   c.catEd=(ob.fresh||!prev)?CAT_CURRENT_ED:prev.catEd;if(c.catEd==null)delete c.catEd;
-  if(ob.fresh&&prev&&key==="nbme")archiveUnit(prev);   // keep the old unit reachable under Plan → Past units
+  if(ob.fresh&&prev&&key==="nbme")archiveUnit(prev);   // the plan you were on stays in Your plans
   if(cust){S.settings=S.settings||{};S.settings.stepExamISO=c.examISO;}   // one Step date (cpSyncStepDate)
   S.cfgs[key]=c;activate(key);S.active=key;_ob=null;
   migrateAliases();                                     // a new plan on the current list: carry renamed ticks now
   save();reflow();VIEW="today";render();
   // first-ever Brody plan → show the "how the Brody calendar works" explainer once
   if(brody){S.settings=S.settings||{};if(!S.settings.seenBrodyHelp)showBrodyHelp(true);}
-  if(prev)toastUndo(ob.fresh?"New unit started — undo to restore the last one.":"Plan updated.",()=>{
+  if(prev)toastUndo(ob.fresh?(unitLabel(c)+" is ready. "+unitLabel(prev)+" is in Your plans; switch back any time."):"Plan updated.",()=>{
     if(ob.fresh&&key==="nbme"&&S.settings&&S.settings.pastUnits)S.settings.pastUnits.shift();  // drop the archive we just made
     S.cfgs[key]=prev;activate(key);save();reflow();render();});
   else toast(hubName(key)+" ready.");
@@ -6427,11 +6445,17 @@ function doResetAll(){
     S.cfgs=snap.cfgs;S.active=snap.active;S.cfg=S.active?S.cfgs[S.active]:null;_prevSig=progressSig();save();
     if(S.cfg){reflow();render();}else renderWelcome();toast("Restored ✓");});
 }
-const BUILD="2026-12-02";
+const BUILD="2026-12-02b";
 /* ---------- What's new (changelog) ----------
    Newest entry first. Bump the top entry's id whenever you add one and the
    pop-up shows once per person (tracked in synced settings.seenUpdate). */
 const CHANGELOG=[
+  {id:"2026-12-02b", date:"December 2026", title:"Switch between your plans", items:[
+    "Starting a new plan no longer sets the one you\u2019re on aside. It goes into Your plans, and you can switch back any time.",
+    "Find them under Plan \u2192 Your plans, the \u22ee menu, or Switch plan next to the countdown on Study. Every switch can be undone.",
+    "So you can keep your GI plan going and set up a Dedicated plan for Step 1 next to it.",
+    "Your checkmarks belong to the videos, so they\u2019re the same whichever plan is open. Your plans now keeps up to 24.",
+  ]},
   {id:"2026-12-02", date:"December 2026", title:"A Dedicated plan, for building your own Step 1 schedule", items:[
     "Plan \u2192 Start a new plan now offers a third plan type, Dedicated, next to Follow my Brody calendar and Custom schedule.",
     "Build your own list from any resource: a whole system, one section, or single videos, in the order you want. Search every title and section by name, and leave out any single video.",
@@ -6782,7 +6806,7 @@ function openMenu(){
   const email=Cloud.user&&Cloud.user.email;
   const html='<div class="sheet"><div class="sheethd">Menu</div>'
     +(email?'<div class="mrow acctrow"><span class="acctlbl">Signed in</span><span class="acctml">'+escHTML(email)+'</span></div>':'')
-    +(S.active==="nbme"?'<button class="mrow" data-m="pastunits">Past schedules</button>':'')
+    +(S.active==="nbme"?'<button class="mrow" data-m="pastunits">Your plans</button>':'')
     +'<button class="mrow" data-m="audit">Content audit</button>'
     +'<button class="mrow" data-m="backups">Backups &amp; version history</button>'
     +'<button class="mrow" data-m="updates">What’s new</button>'
@@ -7251,15 +7275,16 @@ function auditCSV(blockId){
     setTimeout(()=>URL.revokeObjectURL(url),1500);toast("CSV downloaded ✓");}catch(e){toast("Couldn’t export CSV");}
 }
 function openPastUnits(){
-  const pu=(S.settings&&S.settings.pastUnits)||[];
-  let rows;
-  if(!pu.length)rows='<p class="cfmsg">No past schedules yet. When you start a new unit, the plan you moved on from is saved here — with everything you checked off — so you can swap back to it anytime.</p>';
-  else rows=pu.map((u,i)=>'<div class="purow2">'
-    +'<button class="mrow purow2main" data-reopen2="'+i+'"><span class="pumeta" style="flex:1"><b>'+escHTML(u.label||"Unit")+'</b><span class="muted small">'+escHTML(u.sys||"")+(u.savedISO?" · saved "+fmtShort(u.savedISO):"")+'</span></span><span class="pureopen">Reopen →</span></button>'
-    +'<button class="pudel" data-del2="'+i+'" title="Delete this schedule" aria-label="Delete this schedule">✕</button>'
+  const pu=planOthers();const cur=S.cfgs&&S.cfgs["nbme"];
+  let rows='';
+  if(cur)rows+='<div class="purow2"><div class="mrow purow2main" style="cursor:default"><span class="pumeta" style="flex:1"><b>'+escHTML(unitLabel(cur))+'</b><span class="muted small">'+escHTML(planSub(cur))+' · open now</span></span></div></div>';
+  if(!pu.length)rows+='<p class="cfmsg">Just this one so far. When you start another plan, this one stays here, and you can switch between them any time.</p>';
+  else rows+=pu.map((u,i)=>'<div class="purow2">'
+    +'<button class="mrow purow2main" data-reopen2="'+i+'"><span class="pumeta" style="flex:1"><b>'+escHTML(u.label||"Plan")+'</b><span class="muted small">'+escHTML(u.cfg?planSub(u.cfg):(u.sys||""))+(u.savedISO?" · last open "+fmtShort(u.savedISO):"")+'</span></span><span class="muted small">Switch ›</span></button>'
+    +'<button class="pudel" data-del2="'+i+'" title="Delete this plan" aria-label="Delete this plan">✕</button>'
     +'</div>').join("");
   const ov=document.createElement("div");ov.className="overlay";ov.id="overlay";
-  ov.innerHTML='<div class="sheet"><div class="sheethd">Past schedules</div>'+rows+'<button class="mrow close ctr" data-c="close">Close</button></div>';
+  ov.innerHTML='<div class="sheet"><div class="sheethd">Your plans</div>'+rows+'<button class="mrow close ctr" data-c="close">Close</button></div>';
   ov.onclick=(e)=>{if(e.target===ov)ov.remove();};
   document.body.appendChild(ov);
   ov.querySelector('[data-c="close"]').onclick=()=>ov.remove();
