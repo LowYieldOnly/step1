@@ -444,6 +444,9 @@ b{color:var(--ink)}
 .cpin{flex:none;margin-left:6px;font-size:11.5px;font-weight:700;color:var(--phos);white-space:nowrap}
 .sksum .btn.sm,.sksum .cpin{margin-left:8px}
 .cpseen,.cpsub{font-size:10.5px;font-weight:600;color:var(--faint);white-space:nowrap}
+.exrow .seqct{padding-left:12px}
+.exwk{order:4;flex:1 0 100%;display:flex;align-items:center;gap:8px;padding-left:12px;font-size:12px;color:var(--text-2)}
+.exwk select{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line2);color:var(--ink);border-radius:9px;padding:6px 8px;font-size:13px;font-family:inherit}
 .cpsearch{margin:0 0 6px}
 .cpev{display:flex;align-items:center;gap:8px;margin:0 0 7px;flex-wrap:wrap}
 .cpev select,.cpscore input{background:var(--bg2);border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:14px;font-family:inherit}
@@ -1680,7 +1683,10 @@ function isSkippedIn(c,id){return !!skipMap(c)[id];}
 function setSkipId(c,id,on){c.skip=c.skip||{};if(on)c.skip[id]=true;else delete c.skip[id];}
 /* Every video a config would schedule. Driven off a passed config rather than
    S.cfg so the wizard can show the list before the plan exists. */
-function planVideosFor(c){
+function planVideosFor(c){const base=planBaseVideosFor(c);const ex=exVideos(c);if(!ex.length)return base;   // and what you added (Add videos)
+  const have=new Set(base.map(itemId));
+  return base.concat(ex.map(x=>x.v).filter(v=>{const id=itemId(v);if(have.has(id))return false;have.add(id);return true;}));}
+function planBaseVideosFor(c){
   if(!catReady()||!c)return [];
   const en=resEnabledFor(c);
   const pathSel=en.pathoma?effectivePathChapters(c):new Set();
@@ -1818,7 +1824,8 @@ const CP_RES=[["bnb","Boards & Beyond"],["pathoma","Pathoma"],["skmicro","Sketch
 function isCustomPlan(c){c=(c===undefined)?S.cfg:c;return !!(c&&c.custom&&!c.brody);}
 /* the catalog a fully custom plan is built on: its own edition, or the current one for a
    plan still being set up */
-function cpCat(c){return catView((c&&c.catEd)||CAT_CURRENT_ED);}
+function cpCat(c){if(c&&c.custom)return catView(c.catEd||CAT_CURRENT_ED);
+  return (c&&c.catEd)?catView(c.catEd):catVideos();}   // a unit or custom schedule adds from its own edition (Add videos)
 const _cpIdx=new Map();
 function cpIndex(c){const vs=cpCat(c);let ix=_cpIdx.get(vs);
   if(!ix){ix={};vs.forEach(v=>{if(!CP_RES.some(r=>r[0]===v.res))return;const k=v.res+"\u0001"+v.sys;(ix[k]=ix[k]||[]).push(v);});_cpIdx.clear();_cpIdx.set(vs,ix);}
@@ -1828,7 +1835,8 @@ function cpPickVideos(c,p){return (cpIndex(c)[p.r+"\u0001"+p.s]||[]).filter(v=>c
 /* every catalog video the list covers, in list order, once each */
 function cpVideos(c){const seen=new Set(),out=[];
   (c.picks||[]).forEach(p=>cpPickVideos(c,p).forEach(v=>{const id=itemId(v);if(!seen.has(id)){seen.add(id);out.push(v);}}));return out;}
-function cpCovered(c){const s=new Set();(c.picks||[]).forEach(p=>cpPickVideos(c,p).forEach(v=>s.add(itemId(v))));return s;}
+function cpCovered(c){if(!isCustomPlan(c))return exCovered(c);   // a unit or custom schedule: everything it schedules
+  const s=new Set();(c.picks||[]).forEach(p=>cpPickVideos(c,p).forEach(v=>s.add(itemId(v))));return s;}
 function cpLeftOut(c,v){return !!(c.skip&&c.skip[itemId(v)]);}
 /* Watched before the plan was made. Decided by WHEN the tick happened (vdoneAt), not the
    day it was pinned to: a tick made this morning, or one made ahead onto a future day of an
@@ -1850,7 +1858,8 @@ function cpSum(vs){const m=vs.reduce((a,v)=>a+v.min,0);return vs.length+' video'
 /* Add something to the list. Already all there: nothing (anything left out of it comes
    back). Broader than picks already made: it takes the place of the first of them, and
    the narrower ones go, so the list never holds the same video twice. */
-function cpAdd(c,p){c.picks=c.picks||[];const vids=cpPickVideos(c,p);if(!vids.length)return "empty";
+function cpAdd(c,p){if(!isCustomPlan(c))return exAdd(c,p);   // Add videos on a unit or custom schedule
+  c.picks=c.picks||[];const vids=cpPickVideos(c,p);if(!vids.length)return "empty";
   const cov=cpCovered(c);
   if(vids.every(v=>cov.has(itemId(v)))){let back=0;vids.forEach(v=>{if(c.skip&&c.skip[itemId(v)]){delete c.skip[itemId(v)];back++;}});return back?"back":"have";}
   const inside=q=>q.r===p.r&&q.s===p.s&&(p.c==null||(q.c!=null&&q.c===p.c))&&(p.n==null||(q.n!=null&&q.n===p.n));
@@ -1897,28 +1906,33 @@ function cpVidRow(c,v,cov){const id=itemId(v),inL=cov.has(id),out=cpLeftOut(c,v)
            :'<button type="button" class="btn ghost sm" data-cpout="'+escAttr(id)+'">Leave out</button>'))+'</div>';}
 function cpAddHTML(c){
   if(!catReady())return '<div class="card"><p class="muted small">Loading the video catalog…</p></div>';
+  return '<div class="card"><div class="cardhd">Add to your list</div>'+cpFinderHTML(c)+'</div>';}
+/* Search, then browse resource → system → section → video. Shared by the Dedicated list and
+   Add videos on a unit or custom schedule, where what the plan already schedules reads as in
+   and its own systems come first. browseFold puts the browsing in a fold of that id. */
+function cpFinderHTML(c,browseFold){
   const avail=cpResAvail(c);if(!CP_RTAB||!avail.some(r=>r[0]===CP_RTAB))CP_RTAB=(avail[0]||["bnb"])[0];
-  let h='<div class="card"><div class="cardhd">Add to your list</div>'
-    +'<div class="form"><label>Search every resource<input type="search" id="cp_q" placeholder="e.g. heart failure, nephritic, statins" value="'+escAttr(CP_Q)+'" autocomplete="off"></label></div>'
-    +'<div id="cp_res">'+cpSearchHTML(c)+'</div>'
-    +'<div class="flab mt">Or browse</div><div class="togrow">'+avail.map(([k,lab])=>'<button type="button" class="tog '+(CP_RTAB===k?'on':'')+'" data-cprtab="'+k+'">'+escHTML(lab)+'</button>').join('')+'</div>'
+  const h='<div class="form"><label>Search every resource<input type="search" id="cp_q" placeholder="e.g. heart failure, nephritic, statins" value="'+escAttr(CP_Q)+'" autocomplete="off"></label></div>'
+    +'<div id="cp_res">'+cpSearchHTML(c)+'</div>';
+  let b='<div class="togrow">'+avail.map(([k,lab])=>'<button type="button" class="tog '+(CP_RTAB===k?'on':'')+'" data-cprtab="'+k+'">'+escHTML(lab)+'</button>').join('')+'</div>'
     +'<p class="muted small" style="margin:8px 0 6px">Add a whole system, open it for its sections, or open a section for single videos.</p>';
   const ix=cpIndex(c),cov=cpCovered(c);
   const sysList=[];Object.keys(ix).forEach(k=>{const [r,s]=k.split("\u0001");if(r===CP_RTAB)sysList.push(s);});
-  const ord=s=>{const i=SYS_ORDER_DEFAULT.indexOf(s);return i<0?99:i;};
+  const own=isCustomPlan(c)?[]:(c.brody?((brodyBlock(c)||{}).systems||[]):(c.systems||[]));
+  const ord=s=>{const o=own.indexOf(s);if(o>=0)return o-100;const i=SYS_ORDER_DEFAULT.indexOf(s);return i<0?99:i;};
   sysList.sort((a,b)=>ord(a)-ord(b)||(a<b?-1:1));
   sysList.forEach(s=>{const vs=ix[CP_RTAB+"\u0001"+s];const gk=CP_RTAB+"\u0001"+s;
     const st=cpStat(c,vs,cov);
-    h+='<details class="skgrp"'+(CPOPEN[gk]?' open':'')+' data-cpopen="'+escAttr(gk)+'"><summary class="sksum"><span class="sklab">'+escHTML(s)+'</span>'
+    b+='<details class="skgrp"'+(CPOPEN[gk]?' open':'')+' data-cpopen="'+escAttr(gk)+'"><summary class="sksum"><span class="sklab">'+escHTML(s)+'</span>'
       +'<span class="skct">'+cpSum(vs)+'</span>'+cpAddBtn(st,escAttr(JSON.stringify({r:CP_RTAB,s})))+'</summary>';
     if(CPOPEN[gk]){const cats=[];vs.forEach(v=>{const k=v.cat||"";if(cats.indexOf(k)<0)cats.push(k);});
       cats.forEach(cat=>{const cv=vs.filter(v=>(v.cat||"")===cat);const ck=gk+"\u0001"+cat;const cst=cpStat(c,cv,cov);
-        h+='<details class="skgrp sub"'+(CPOPEN[ck]?' open':'')+' data-cpopen="'+escAttr(ck)+'"><summary class="sksum"><span class="sklab">'+escHTML(cat||"Other")+'</span>'
+        b+='<details class="skgrp sub"'+(CPOPEN[ck]?' open':'')+' data-cpopen="'+escAttr(ck)+'"><summary class="sksum"><span class="sklab">'+escHTML(cat||"Other")+'</span>'
           +'<span class="skct">'+cpSum(cv)+'</span>'+cpAddBtn(cst,escAttr(JSON.stringify({r:CP_RTAB,s,c:cat})))+'</summary>';
-        if(CPOPEN[ck])cv.forEach(v=>{h+=cpVidRow(c,v,cov);});
-        h+='</details>';});}
-    h+='</details>';});
-  return h+'</div>';}
+        if(CPOPEN[ck])cv.forEach(v=>{b+=cpVidRow(c,v,cov);});
+        b+='</details>';});}
+    b+='</details>';});
+  return h+(browseFold?fold(browseFold,'Or browse by resource',b,false):('<div class="flab mt">Or browse</div>'+b));}
 /* search: sections and single videos across every resource, by title */
 function cpSearchHTML(c){const q=CP_Q.trim().toLowerCase();if(q.length<2)return '';
   const ix=cpIndex(c),cov=cpCovered(c);const secs=[],vids=[];
@@ -2002,9 +2016,93 @@ function cpBind(c,changed){
   cpBindRows(c,changed,document);}
 function cpBindRows(c,changed,root){
   root.querySelectorAll("[data-cpadd]").forEach(b=>b.onclick=(e)=>{e.preventDefault();e.stopPropagation();let p;try{p=JSON.parse(b.dataset.cpadd);}catch(x){return;}
-    const r=cpAdd(c,p);if(r==="have")toast("Already in your list");changed(true);});
+    const r=cpAdd(c,p);if(r==="have")toast(isCustomPlan(c)?"Already in your list":"Already in this plan");changed(true);});
   root.querySelectorAll("[data-cpout]").forEach(b=>b.onclick=(e)=>{e.preventDefault();c.skip=c.skip||{};c.skip[b.dataset.cpout]=true;changed(true);});
   root.querySelectorAll("[data-cpback]").forEach(b=>b.onclick=(e)=>{e.preventDefault();if(c.skip)delete c.skip[b.dataset.cpback];changed(true);});}
+
+/* ============================================================
+   ADD VIDEOS to a unit or a custom schedule (Dylan, 2026-12-03). A plan's resource switches
+   and systems decide what it schedules; c.extra adds specific videos on top, from any
+   resource, whether or not its switch is on: a whole system, one section or single videos,
+   as {r,s,c?,n?} (the Dedicated list's picks), plus w on a Brody unit.
+   - On a Brody unit, a video the unit teaches is scheduled in its own Brody week. Anything
+     else goes in week w: the week you were in when you added it, which you can change.
+   - On a custom schedule, it goes with its system, or after everything else if its system
+     isn't in the plan.
+   - Leaving one out is the plan's ordinary skip, and adding something that's already there
+     puts back whatever you'd left out of it. Added videos count in the pace like any other.
+   ============================================================ */
+function exList(c){return (c&&!isCustomPlan(c)&&Array.isArray(c.extra))?c.extra:[];}
+/* every video the added list covers, in list order, once each, with the pick it came from */
+function exVideos(c){const seen=new Set(),out=[];
+  exList(c).forEach(p=>cpPickVideos(c,p).forEach(v=>{const id=itemId(v);if(!seen.has(id)){seen.add(id);out.push({v,p});}}));return out;}
+/* what the plan schedules without them (before skips), so an added video is never in it twice */
+function exBaseIds(c){const s=new Set();if(!c||!catReady())return s;
+  const thr=(!c.brody&&Array.isArray(c.threadTopics))?new Set(c.threadTopics):null;   // year-long courses: only the sections picked
+  planBaseVideosFor(c).forEach(v=>{const id=itemId(v);if(thr&&THREAD_SYS.has(v.sys)&&!thr.has(id))return;s.add(id);});return s;}
+function exCovered(c){const s=exBaseIds(c);exVideos(c).forEach(x=>s.add(itemId(x.v)));return s;}
+/* the Brody week a unit teaches a video in, or null when it doesn't teach it */
+function exWeekFixed(blk,v){if(brodyInBlock(blk,v))return brodyVideoWeek(blk,v);const k=brodyKey(v);
+  if(blk.videoWeek&&blk.videoWeek[k]!=null)return blk.videoWeek[k];
+  if(v.res==="bootcamp"&&blk.bcWeek){const w=blk.bcWeek[v.sys+"|"+(v.cat||"")];if(w!=null)return w;}
+  return null;}
+function exPickWeek(blk,p){const n=blk.weeks.length;return Math.max(1,Math.min(n,Math.round(+p.w)||n));}
+function exWeek(blk,v,p){const f=exWeekFixed(blk,v);return f!=null?f:exPickWeek(blk,p);}
+/* the week you're in, where something the unit doesn't teach goes when you add it */
+function exNowWeek(c,blk){const n=blk.weeks.length;
+  if(blk.seq)return Math.max(1,Math.min(n,(S.cfg===c&&SCHED&&SCHED.currentWeek)||1));
+  const t=todayISO();return Math.max(1,Math.min(n,brodyWeekOf(blk,t>blk.weeks[0].start?t:blk.weeks[0].start)||1));}
+/* a Brody unit's added videos that aren't already in it, each with its week. `have` holds
+   the unit's own ids and is extended. */
+function brodyExtras(c,blk,have){const out=[];
+  exVideos(c).forEach(({v,p})=>{const id=itemId(v);if(have.has(id))return;have.add(id);out.push({v,wk:exWeek(blk,v,p)});});return out;}
+/* a custom schedule's added videos, each after the last video of its system, or at the end */
+function exIntoBacklog(c,out){const ex=exVideos(c);if(!ex.length)return out;
+  const have=new Set(out.map(it=>it.id)),sysIn=new Set(out.map(it=>it.sys)),bySys={},rest=[];
+  ex.forEach(({v})=>{const id=itemId(v);if(have.has(id))return;have.add(id);
+    const it={sys:v.sys,name:v.name,min:v.min,fa:v.cat||"",tag:videoTag(v),res:v.res,label:v.name,id,extra:true};
+    if(sysIn.has(v.sys))(bySys[v.sys]=bySys[v.sys]||[]).push(it);else rest.push(it);});
+  const last={};out.forEach((it,i)=>{last[it.sys]=i;});
+  const res=[];out.forEach((it,i)=>{res.push(it);if(last[it.sys]===i&&bySys[it.sys])res.push.apply(res,bySys[it.sys]);});
+  return res.concat(rest);}
+/* Add something; the same answers as cpAdd. A broader pick takes the place of narrower ones
+   it covers (keeping the first one's week), so nothing is listed twice. */
+function exAdd(c,p){const vids=cpPickVideos(c,p);if(!vids.length)return "empty";
+  const cov=exCovered(c);
+  if(vids.every(v=>cov.has(itemId(v)))){let back=0;vids.forEach(v=>{if(c.skip&&c.skip[itemId(v)]){delete c.skip[itemId(v)];back++;}});return back?"back":"have";}
+  const L=Array.isArray(c.extra)?c.extra:[];
+  const inside=q=>q.r===p.r&&q.s===p.s&&(p.c==null||(q.c!=null&&q.c===p.c))&&(p.n==null||(q.n!=null&&q.n===p.n));
+  const gone=L.filter(inside),keep=L.filter(q=>!inside(q));
+  const np={r:p.r,s:p.s};if(p.c!=null)np.c=p.c;if(p.n!=null)np.n=p.n;
+  const blk=brodyBlock(c);if(blk)np.w=(gone.length&&gone[0].w)?gone[0].w:exNowWeek(c,blk);
+  keep.push(np);c.extra=keep;if(c.skip)vids.forEach(v=>{delete c.skip[itemId(v)];});return "added";}
+function exWeekLabel(blk,w){return blk.seq?('Topic '+w.n+' · '+w.label):('Week '+w.n+' · from '+fmtShort(w.start));}
+/* the Add videos card in Plan: what you've added, then search and browse */
+function exCardHTML(c){
+  if(!catReady())return '<div class="card"><div class="cardhd">Add videos</div><p class="muted small">Loading the video catalog…</p></div>';
+  const blk=brodyBlock(c),L=exList(c),base=exBaseIds(c);
+  let h='<div class="card"><div class="cardhd">Add videos</div>'
+    +'<p class="muted small" style="margin:0 0 9px">Add any video from any resource, whether or not its switch is on: a whole system, one section or a single video. '
+    +(blk?(blk.seq?'One your order already holds keeps its topic; anything else goes in the topic you choose.':'One this unit teaches goes in its Brody week; anything else goes in the week you choose.')
+         :'It’s scheduled with its system, or after everything else if its system isn’t in this plan.')
+    +' Your pace updates to cover it.</p>';
+  if(L.length){h+='<div class="flab">You added</div><div class="sysord">';
+    L.forEach((p,i)=>{const vs=cpPickVideos(c,p).filter(v=>!base.has(itemId(v)));const adds=vs.filter(v=>!cpLeftOut(c,v));
+      const loose=!!blk&&vs.some(v=>exWeekFixed(blk,v)==null);const cur=blk?exPickWeek(blk,p):0;
+      h+='<div class="sysrow on seqrow exrow"><span class="sysnm" style="border-color:'+(SYS_COLOR[p.s]||'#999')+'">'+escHTML(cpPickLabel(p))+'</span>'
+        +'<span class="ordbtns"><button type="button" class="ordbtn" data-exrm="'+i+'" aria-label="remove" title="Take it out of this plan">✕</button></span>'
+        +'<span class="seqct">'+escHTML(resLabel(p.r))+' · '+(adds.length?cpSum(adds):(vs.length?'all left out':'already in your plan'))+'</span>'
+        +(loose?('<label class="exwk">'+(blk.seq?'In topic':'Due with')+'<select data-exwk="'+i+'" aria-label="'+(blk.seq?'Which topic':'Which week')+'">'
+          +blk.weeks.map(w=>'<option value="'+w.n+'"'+(w.n===cur?' selected':'')+'>'+escHTML(exWeekLabel(blk,w))+'</option>').join('')+'</select></label>'):'')
+        +'</div>';});
+    h+='</div>';}
+  return h+cpFinderHTML(c,"ex_browse")+'</div>';}
+/* changed(true) saves and re-flows; changed(false) only repaints (opening a group or a tab) */
+function exBind(c,changed){
+  document.querySelectorAll("[data-exrm]").forEach(b=>b.onclick=()=>{const i=+b.dataset.exrm;if(!Array.isArray(c.extra)||!c.extra[i])return;
+    c.extra.splice(i,1);if(!c.extra.length)delete c.extra;changed(true);});
+  document.querySelectorAll("[data-exwk]").forEach(sel=>sel.onchange=()=>{const p=(c.extra||[])[+sel.dataset.exwk];if(!p)return;p.w=+sel.value;changed(true);});
+  cpBind(c,changed);}
 
 /* ---------- exam and review days on the Study page and the calendar ---------- */
 function cpDayHTML(row){
@@ -2102,7 +2200,7 @@ function buildBacklog(){
     out=out.map((it,i)=>{const g=qg[qcatKey(it.res,it.sys,it.fa)];return {it,i,g:(g!=null?g:n)};})
            .sort((a,b)=>(a.g-b.g)||(a.i-b.i)).map(x=>x.it);
   }
-  return out;
+  return exIntoBacklog(c,out);   // and the videos you added (Add videos)
 }
 /* Per-quiz readiness, read off the built schedule. Cumulative on purpose: an
    earlier quiz's leftovers still have to be watched before a later one. */
@@ -2447,9 +2545,12 @@ function brodyWeekLoads(c,blk,live){
   // otherwise studying ahead never registers until the next day.
   const owed=live?(id=>!(isDone(id)||isSkip(id))):brodyRemains;
   const load={},cnt={};blk.weeks.forEach(w=>{load[w.n]=0;cnt[w.n]=0;});
+  const base=new Set();
   catVideos().forEach(v=>{if(!brodyInBlock(blk,v))return;if(!en[v.res])return;if(!contentIncluded(c,v))return;if(v.res==="pathoma"&&!pathSel.has(pathChapterOf(v)))return;
-    if(!owed(itemId(v)))return;
+    base.add(itemId(v));if(!owed(itemId(v)))return;
     const w=brodyVideoWeek(blk,v);load[w]+=v.min;cnt[w]++;});
+  // videos you added (Add videos) count in their week like the unit's own
+  brodyExtras(c,blk,base).forEach(({v,wk})=>{if(!owed(itemId(v))||load[wk]==null)return;load[wk]+=v.min;cnt[wk]++;});
   return brodyWeekFrame(c,blk).map(f=>Object.assign({},f,
     {loadMin:load[f.n],count:cnt[f.n]}));
 }
@@ -2571,6 +2672,9 @@ function reflowBrody(c,blk){
     const wk=brodyVideoWeek(blk,v);
     vids.push({sys:v.sys,name:v.name,min:v.min,fa:v.cat||"",tag:videoTag(v),res:v.res,label:v.name,id:itemId(v),wk});
   });
+  // the videos you added (Add videos): in the week the unit teaches them, else the week you chose
+  brodyExtras(c,blk,new Set(vids.map(x=>x.id).concat(arts.map(x=>x.id)))).forEach(({v,wk})=>
+    vids.push({sys:v.sys,name:v.name,min:v.min,fa:v.cat||"",tag:videoTag(v),res:v.res,label:v.name,id:itemId(v),wk,extra:true}));
   const wkStart=blk.weeks.map(w=>w.start);const shelf=blk.shelf;
   const cursorISO=(todayISO()>wkStart[0])?todayISO():wkStart[0];
   const reviewCutoff=brodyReviewCutoff(c,blk);   // last N study days before shelf stay video-free
@@ -4959,7 +5063,7 @@ function renderAdjustBrody(c){
       : '<p class="muted small">No UWorld Library articles are mapped to <b>'+escHTML(blk.name)+'</b> yet — only Nervous &amp; Sensory has them so far. Nothing to turn on here for this unit.</p>')
     +'<div class="flab mt">Anki</div><div class="togrow">'+resBtn("anking","Daily AnKing tags")+'</div>'
     +'<p class="muted small">Adds a copy-ready AnKing Browse search for each day’s videos to your Study page. Doesn’t change the schedule.</p></div>';
-  colB+=skipCardHTML(c);
+  colB+=skipCardHTML(c)+exCardHTML(c);
   colB+=weeklyGoalSettingHTML(c);
   colB+='<div class="card soft"><div class="cardhd">Another plan?</div><p class="muted small">Start a custom schedule, a Dedicated plan or another unit. This one stays in Your plans, and you can switch back any time.</p><button class="btn" id="newUnit">Start a new plan…</button></div>';
   colB+=pastUnitsCard();
@@ -4986,6 +5090,8 @@ function renderAdjustBrody(c){
      are re-derived — exactly as switching quiz/even pace does. Leaving a pace set for
      a plan 33 hours bigger would silently keep the days heavy. */
   const reprice=()=>{delete c.brodyPace;delete c.vidPerDay;delete c.artPerDay;apply();};
+  // adding or taking out videos changes the work left, so it re-derives the pace too
+  exBind(c,d=>{if(S.cfg!==c||VIEW!=="adjust")return;d?reprice():renderKeepScroll(renderAdjust);});
   document.querySelectorAll("[data-ctype]").forEach(b=>b.onclick=()=>{
     const k=b.dataset.ctype;setContentOff(c,k,!contentOff(c)[k]);reprice();});
   document.querySelectorAll("[data-cpreset]").forEach(b=>b.onclick=()=>{
@@ -5181,7 +5287,7 @@ function renderPlanEditor(){
   colB+=quizzesHTML(c,"adjqz");
   colB+=pathChaptersHTML(c,"adj_path");
   colB+=threadTopicsHTML(c,"adj");
-  colB+=skipCardHTML(c);
+  colB+=skipCardHTML(c)+exCardHTML(c);
   }
   if(S.active==="nbme"){
     colB+='<div class="card soft"><div class="cardhd">Another plan?</div><p class="muted small">Start a plan for your next unit, a custom schedule or a Dedicated plan. This one stays in Your plans, and you can switch back any time.</p><button class="btn" id="newUnit">Start a new plan…</button></div>';
@@ -5209,6 +5315,7 @@ function renderPlanEditor(){
   document.querySelectorAll("[data-sup]").forEach(b=>b.onclick=()=>{const i=+b.dataset.sup;const a=c.sysOrder=(c.sysOrder||SYS_ORDER_DEFAULT).slice();if(i>0){const t=a[i-1];a[i-1]=a[i];a[i]=t;apply();}});
   document.querySelectorAll("[data-sdn]").forEach(b=>b.onclick=()=>{const i=+b.dataset.sdn;const a=c.sysOrder=(c.sysOrder||SYS_ORDER_DEFAULT).slice();if(i<a.length-1){const t=a[i+1];a[i+1]=a[i];a[i]=t;apply();}});
   bindSkipPicker(c,apply);
+  if(!cust)exBind(c,d=>{if(S.cfg!==c||VIEW!=="adjust")return;d?apply():renderKeepScroll(renderAdjust);});   // opening a group or tab only repaints
   bindQuizzes(c,apply,"adjqz");
   bindCatOrder(c,apply);
   const sr=document.getElementById("sordReset");if(sr)sr.onclick=()=>{c.sysOrder=SYS_ORDER_DEFAULT.slice();apply();};
@@ -5777,6 +5884,7 @@ let _ob=null;
 function defaultsForHub(key,fresh){const ex=fresh?null:S.cfgs[key];
   let o;
   if(ex)o={hub:key,fresh:false,brody:ex.brody||null,seqUnit:(ex.seqUnit||undefined),seqTopics:(Array.isArray(ex.seqTopics)?ex.seqTopics.slice():undefined),brodyPace:ex.brodyPace||null,paceBy:(ex.paceBy||undefined),vidPerDay:(ex.vidPerDay||undefined),brodyFree:(ex.brodyFree?true:undefined),artPerDay:(ex.artPerDay||undefined),contentOff:(ex.contentOff?JSON.parse(JSON.stringify(ex.contentOff)):undefined),brodyJoinWk:(ex.brodyJoinWk!=null?ex.brodyJoinWk:undefined),brodyJoinDate:(ex.brodyJoinDate||undefined),brodyReviewDays:(ex.brodyReviewDays!=null?ex.brodyReviewDays:undefined),examLabel:ex.examLabel||"",examISO:ex.examISO||"",startISO:ex.startISO||todayISO(),wkdayHrs:ex.wkdayHrs,wkendHrs:ex.wkendHrs,restDays:(ex.restDays||[0]).slice(),reviewDays:ex.reviewDays,resources:Object.assign({bnb:true,pathoma:true,sketchy:true,fa:true,anking:true,uworld:true},ex.resources||{}),systems:(ex.systems||SYS).slice(),sysOrder:(ex.sysOrder&&ex.sysOrder.length===SYS.length?ex.sysOrder:SYS_ORDER_DEFAULT).slice(),pathChapters:(Array.isArray(ex.pathChapters)?ex.pathChapters.slice():undefined),threadTopics:(Array.isArray(ex.threadTopics)?ex.threadTopics.slice():undefined),weeklyQGoal:(ex.weeklyQGoal||0),qGoalPer:(ex.qGoalPer||"week"),catOrder:(ex.catOrder?JSON.parse(JSON.stringify(ex.catOrder)):undefined),quizzes:(Array.isArray(ex.quizzes)?JSON.parse(JSON.stringify(ex.quizzes)):[]),skip:Object.assign({},ex.skip||{}),step:0,
+    extra:(Array.isArray(ex.extra)?JSON.parse(JSON.stringify(ex.extra)):undefined),
     custom:(ex.custom?true:undefined),picks:(Array.isArray(ex.picks)?JSON.parse(JSON.stringify(ex.picks)):undefined),events:(ex.events?JSON.parse(JSON.stringify(ex.events)):undefined),
     rewatch:(ex.custom?!!ex.rewatch:undefined),pass:(ex.pass||undefined),made:(ex.made||undefined),madeAt:(ex.madeAt||undefined),catEd:(ex.custom?ex.catEd:undefined)};
   // a brand-new plan starts with every resource unchecked — the student picks
@@ -6395,6 +6503,8 @@ function commitOnboard(){const ob=_ob;
   // A fully custom plan carries its list, its exam and review days and its rewatch choice.
   // A fresh pass gets its own id once, so its checkmarks can never be anyone else's; an
   // edit keeps the id, so switching rewatch off and back on brings them back.
+  // videos added to a unit or custom schedule stay with it through an edit; a new plan starts without
+  c.extra=(!cust&&Array.isArray(ob.extra)&&ob.extra.length)?JSON.parse(JSON.stringify(ob.extra)):undefined;
   Object.assign(c,{custom:cust?true:undefined,picks:cust?JSON.parse(JSON.stringify(ob.picks||[])):undefined,
     events:cust?JSON.parse(JSON.stringify(ob.events||{})):undefined,rewatch:cust?!!ob.rewatch:undefined,
     pass:cust?(((!ob.fresh&&prev&&prev.pass)||ob.pass)||(ob.rewatch?Date.now().toString(36):undefined)):undefined,
@@ -6445,11 +6555,18 @@ function doResetAll(){
     S.cfgs=snap.cfgs;S.active=snap.active;S.cfg=S.active?S.cfgs[S.active]:null;_prevSig=progressSig();save();
     if(S.cfg){reflow();render();}else renderWelcome();toast("Restored ✓");});
 }
-const BUILD="2026-12-02b";
+const BUILD="2026-12-03";
 /* ---------- What's new (changelog) ----------
    Newest entry first. Bump the top entry's id whenever you add one and the
    pop-up shows once per person (tracked in synced settings.seenUpdate). */
 const CHANGELOG=[
+  {id:"2026-12-03", date:"December 2026", title:"Add any video to your unit or custom schedule", items:[
+    "Plan → View / edit current plan has a new Add videos card. Search every resource by title or section, or browse it, and add a whole system, one section or a single video.",
+    "It works whether or not that resource’s switch is on, so you can leave Sketchy Pharm off and still add the few drugs you want.",
+    "In a Brody unit, a video the unit teaches goes in its own Brody week. Anything else goes in the week you’re in, and you can move it to another week.",
+    "In a custom schedule, an added video is scheduled with its system, or after everything else if its system isn’t in your plan.",
+    "Your pace updates to cover what you add. Take something out with ✕, or leave out one video like any other.",
+  ]},
   {id:"2026-12-02b", date:"December 2026", title:"Switch between your plans", items:[
     "Starting a new plan no longer sets the one you\u2019re on aside. It goes into Your plans, and you can switch back any time.",
     "Find them under Plan \u2192 Your plans, the \u22ee menu, or Switch plan next to the countdown on Study. Every switch can be undone.",
