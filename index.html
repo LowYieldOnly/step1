@@ -5089,8 +5089,8 @@ function renderAdjustBrody(c){
     ?('<div class="card"><div class="cardhd">Your order</div>'+seqEditorHTML(c)+'</div>')
     :('<div class="card soft"><div class="cardhd">Weekly plan</div>'+brodyPreview(c)+'</div>');
   colB+='<div class="card"><div class="cardhd">Video resources</div><div class="togrow">'
-    +resBtn("bnb","Boards &amp; Beyond")+resBtn("pathoma","Pathoma")+SK_RES.map(([k,lab])=>blkHasRes(blk,k)?resBtn(k,lab):"").join("")+(blkHasRes(blk,"uwvid")?resBtn("uwvid","UWorld Videos"):"")+(blkHasRes(blk,"bootcamp")?resBtn("bootcamp","Bootcamp"):"")
-    +'</div><p class="muted small">Turn on the video resources you use — the plan re-flows live.</p>'
+    +resBtn("bnb","Boards &amp; Beyond")+resBtn("pathoma","Pathoma")+SK_RES.map(([k,lab])=>blkHasRes(blk,k)?resBtn(k,lab):"").join("")+(blkHasRes(blk,"bootcamp")?resBtn("bootcamp","Bootcamp"):"")
+    +'</div><p class="muted small">Turn on the video resources you use — the plan re-flows live. UWorld Videos aren’t scheduled on their own: add the ones you want under Add videos.</p>'
     +'<div class="flab mt">Content depth</div>'
     +'<div class="togrow">'
     +'<button type="button" class="tog '+(contentIsComprehensive(c)?'on':'')+'" data-cpreset="full">Comprehensive</button>'
@@ -5321,8 +5321,8 @@ function renderPlanEditor(){
     +'<div class="card"><div class="cardhd">Anki</div><div class="togrow">'+resBtn("anking","Daily AnKing tags")+'</div>'
     +'<p class="muted small">Adds a copy-ready AnKing Browse search for each day’s videos to your Study page. Doesn’t change the schedule.</p></div>';
   else colB+='<div class="card"><div class="cardhd">Video resources</div><div class="togrow">'
-    +resBtn("bnb","Boards &amp; Beyond")+resBtn("pathoma","Pathoma")+SK_RES.map(([k,lab])=>resBtn(k,lab)).join("")+resBtn("uwvid","UWorld Videos")+resBtn("bootcamp","Bootcamp")
-    +'</div><p class="muted small">Pick the video resources to weave into this plan — turn any off you\'re not using.</p>'
+    +resBtn("bnb","Boards &amp; Beyond")+resBtn("pathoma","Pathoma")+SK_RES.map(([k,lab])=>resBtn(k,lab)).join("")+resBtn("bootcamp","Bootcamp")
+    +'</div><p class="muted small">Pick the video resources to weave into this plan — turn any off you\'re not using. UWorld Videos aren’t scheduled on their own: add the ones you want under Add videos.</p>'
     +'<div class="flab mt">Anki</div><div class="togrow">'+resBtn("anking","Daily AnKing tags")+'</div>'
     +'<p class="muted small">Adds a copy-ready AnKing Browse search for each day’s videos to your Study page. Doesn’t change the schedule.</p></div>';
   if(S.active==="nbme")colB+=weeklyGoalSettingHTML(c);
@@ -6228,7 +6228,7 @@ function renderOnboard(){
   if(key==="resources"){
     const oblk=ob.brody?brodyBlock(ob):null;
     body+='<div class="card"><div class="cardhd">Video resources</div><div class="togrow">'
-    +resBtn("bnb","Boards &amp; Beyond")+resBtn("pathoma","Pathoma")+SK_RES.map(([k,lab])=>(!oblk||blkHasRes(oblk,k))?resBtn(k,lab):"").join("")+((!oblk||blkHasRes(oblk,"uwvid"))?resBtn("uwvid","UWorld Videos"):"")+((!oblk||blkHasRes(oblk,"bootcamp"))?resBtn("bootcamp","Bootcamp"):"")
+    +resBtn("bnb","Boards &amp; Beyond")+resBtn("pathoma","Pathoma")+SK_RES.map(([k,lab])=>(!oblk||blkHasRes(oblk,k))?resBtn(k,lab):"").join("")+((!oblk||blkHasRes(oblk,"bootcamp"))?resBtn("bootcamp","Bootcamp"):"")
     +'</div><p class="muted small">Turn on the video resources you use — they interleave into '+(ob.brody?'each Brody week':'the plan')+'.</p>'
     // Reading and content depth are Brody-only: both are driven by per-unit maps that
     // only exist for a Brody block.
@@ -6606,11 +6606,17 @@ function doResetAll(){
     S.cfgs=snap.cfgs;S.active=snap.active;S.cfg=S.active?S.cfgs[S.active]:null;_prevSig=progressSig();save();
     if(S.cfg){reflow();render();}else renderWelcome();toast("Restored ✓");});
 }
-const BUILD="2026-12-03b";
+const BUILD="2026-12-03c";
 /* ---------- What's new (changelog) ----------
    Newest entry first. Bump the top entry's id whenever you add one and the
    pop-up shows once per person (tracked in synced settings.seenUpdate). */
 const CHANGELOG=[
+  {id:"2026-12-03c", date:"December 2026", title:"UWorld Videos, ready to add to your plan", items:[
+    "All 514 of UWorld’s Medical Library videos, about 66 hours, are now in Plan → Add videos. Search them by title or browse them by system, and add the ones you want.",
+    "They’re never scheduled on their own, so your GI plan stays exactly as it is until you add one. One you add goes in the week you’re in, and you can move it.",
+    "Each video is filed under the Boards & Beyond system and chapter it matches.",
+    "They’re in a Dedicated plan’s list and in the Resource Library too.",
+  ]},
   {id:"2026-12-03b", date:"December 2026", title:"Watch videos again from an earlier unit", items:[
     "Videos you checked off in an earlier unit can go back on your schedule. In Plan → Add videos, add one you’ve already watched and it’s scheduled again.",
     "One that’s already in your unit but checked off shows Watch again. A section or system has its own Watch again for everything you’ve checked off in it.",
@@ -6687,14 +6693,6 @@ const CHANGELOG=[
     "The focus timer\u2019s settings are now called Timer Customization.",
     "Choose the sound that plays when a timer ends: Classic beep, Soft chime, Bell, Singing bowl, Marimba, Rising notes, Doorbell, Digital alarm, Birdsong or Wood block, or No sound. Tap \u25b6 next to any of them to hear it first.",
     "Classic beep is the sound the timer has always made, so nothing changes until you pick another. Your choice is saved to your account, so it follows you to your other devices.",
-  ]},
-  {id:"2026-10-24", date:"October 2026", title:"New: UWorld Videos", items:[
-    "UWorld\u2019s Medical Library videos are now a resource: all 514 of them, about 66 hours. They have their own switch under Plan \u2192 Video resources, and they\u2019re off until you turn them on, so your plan doesn\u2019t change.",
-    "Each video is filed under the Boards & Beyond system and chapter it matches, so a system opens with its anatomy and physiology, then the diseases in B&B\u2019s order.",
-    "On a Brody unit, each video sits in the week whose lecture teaches it, beside the B&B, Pathoma or Sketchy video on the same topic. Psychiatry videos follow Brody\u2019s psych lectures through every unit, as B&B\u2019s do.",
-    "UWorld lists some videos in two or three of its categories. Each one is scheduled once.",
-    "The GI, endocrine and reproductive videos are in the Resource Library now, and join Brody plans when those units are built.",
-    "Minimal mode drops UWorld\u2019s few normal-physiology, histology and embryology videos, as it does B&B\u2019s.",
   ]},
   {id:"2026-10-23e", date:"October 2026", title:"Log your score on each UWorld test", items:[
     "Under each UWorld test you make, enter how many you got right. The test shows your score and percentage, and the test panel totals the day or the week.",
