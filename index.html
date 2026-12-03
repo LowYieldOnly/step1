@@ -445,6 +445,9 @@ b{color:var(--ink)}
 .sksum .btn.sm,.sksum .cpin{margin-left:8px}
 .cpseen,.cpsub{font-size:10.5px;font-weight:600;color:var(--faint);white-space:nowrap}
 .exrow .seqct{padding-left:12px}
+.cpseen.cpag{color:var(--phos)}
+.cprow .skname{min-width:0}.cprow .cpsub{white-space:normal}   /* a long subtitle wraps, so a wider button still fits */
+.exag{margin:0 0 9px;color:var(--text-2)}
 .exwk{order:4;flex:1 0 100%;display:flex;align-items:center;gap:8px;padding-left:12px;font-size:12px;color:var(--text-2)}
 .exwk select{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line2);color:var(--ink);border-radius:9px;padding:6px 8px;font-size:13px;font-family:inherit}
 .cpsearch{margin:0 0 6px}
@@ -1898,12 +1901,23 @@ function cpAddBtn(st,attr){return st==="all"?'<span class="cpin">✓ In</span>'
   :'<button type="button" class="btn ghost sm" data-cpadd="'+attr+'">'+(st==="some"?'+ Rest':'+ Add')+'</button>';}
 function cpVidRow(c,v,cov){const id=itemId(v),inL=cov.has(id),out=cpLeftOut(c,v);
   const p=escAttr(JSON.stringify({r:v.res,s:v.sys,c:v.cat||"",n:v.name}));
-  const seen=!c.rewatch&&cpWatchedBefore(c,v);
-  return '<div class="skrow cprow'+(inL&&out?' cpoff':'')+'"><span class="skname">'+escHTML(vName(v))+(seen?' <span class="cpseen">watched</span>':'')+'</span>'
+  // On a unit or custom schedule, a video in the plan that's checked off can be watched again
+  // (agOn), with its own checkmark; Count as done puts it back the way it was.
+  const cust=isCustomPlan(c),ag=!cust&&agOn(c,id),again=!cust&&inL&&!out&&isDone(id);
+  const seen=cust?(!c.rewatch&&cpWatchedBefore(c,v)):isDone(id);
+  return '<div class="skrow cprow'+(inL&&out?' cpoff':'')+'"><span class="skname">'+escHTML(vName(v))+(ag?' <span class="cpseen cpag">watching again</span>':(seen?' <span class="cpseen">watched</span>':''))+'</span>'
     +'<span class="skmin">'+v.min+'m</span>'
     +(!inL?'<button type="button" class="btn ghost sm" data-cpadd="'+p+'">+ Add</button>'
       :(out?'<button type="button" class="btn ghost sm" data-cpback="'+escAttr(id)+'">Put back</button>'
-           :'<button type="button" class="btn ghost sm" data-cpout="'+escAttr(id)+'">Leave out</button>'))+'</div>';}
+        :(again?(ag?'<button type="button" class="btn ghost sm" data-exonce="'+escAttr(id)+'">Count as done</button>'
+                   :'<button type="button" class="btn ghost sm" data-exagain="'+p+'">Watch again</button>')
+           :'<button type="button" class="btn ghost sm" data-cpout="'+escAttr(id)+'">Leave out</button>')))+'</div>';}
+/* a system or section's button: Add / Rest / In, or, on a unit or custom schedule where it's all
+   in and some of it is checked off, Watch again for those */
+function cpGroupBtn(c,vs,cov,attr){const st=cpStat(c,vs,cov);
+  if(st==="all"&&!isCustomPlan(c)&&vs.some(v=>{const id=itemId(v);return isDone(id)&&!agOn(c,id)&&!cpLeftOut(c,v);}))
+    return '<button type="button" class="btn ghost sm" data-exagain="'+attr+'">Watch again</button>';
+  return cpAddBtn(st,attr);}
 function cpAddHTML(c){
   if(!catReady())return '<div class="card"><p class="muted small">Loading the video catalog…</p></div>';
   return '<div class="card"><div class="cardhd">Add to your list</div>'+cpFinderHTML(c)+'</div>';}
@@ -1924,11 +1938,11 @@ function cpFinderHTML(c,browseFold){
   sysList.forEach(s=>{const vs=ix[CP_RTAB+"\u0001"+s];const gk=CP_RTAB+"\u0001"+s;
     const st=cpStat(c,vs,cov);
     b+='<details class="skgrp"'+(CPOPEN[gk]?' open':'')+' data-cpopen="'+escAttr(gk)+'"><summary class="sksum"><span class="sklab">'+escHTML(s)+'</span>'
-      +'<span class="skct">'+cpSum(vs)+'</span>'+cpAddBtn(st,escAttr(JSON.stringify({r:CP_RTAB,s})))+'</summary>';
+      +'<span class="skct">'+cpSum(vs)+'</span>'+cpGroupBtn(c,vs,cov,escAttr(JSON.stringify({r:CP_RTAB,s})))+'</summary>';
     if(CPOPEN[gk]){const cats=[];vs.forEach(v=>{const k=v.cat||"";if(cats.indexOf(k)<0)cats.push(k);});
       cats.forEach(cat=>{const cv=vs.filter(v=>(v.cat||"")===cat);const ck=gk+"\u0001"+cat;const cst=cpStat(c,cv,cov);
         b+='<details class="skgrp sub"'+(CPOPEN[ck]?' open':'')+' data-cpopen="'+escAttr(ck)+'"><summary class="sksum"><span class="sklab">'+escHTML(cat||"Other")+'</span>'
-          +'<span class="skct">'+cpSum(cv)+'</span>'+cpAddBtn(cst,escAttr(JSON.stringify({r:CP_RTAB,s,c:cat})))+'</summary>';
+          +'<span class="skct">'+cpSum(cv)+'</span>'+cpGroupBtn(c,cv,cov,escAttr(JSON.stringify({r:CP_RTAB,s,c:cat})))+'</summary>';
         if(CPOPEN[ck])cv.forEach(v=>{b+=cpVidRow(c,v,cov);});
         b+='</details>';});}
     b+='</details>';});
@@ -1943,7 +1957,7 @@ function cpSearchHTML(c){const q=CP_Q.trim().toLowerCase();if(q.length<2)return 
   if(!secs.length&&!vids.length)return '<p class="muted small" style="margin:0 0 8px">Nothing matches “'+escHTML(CP_Q.trim())+'”.</p>';
   let h='<div class="cpsearch">';
   secs.slice(0,12).forEach(x=>{h+='<div class="skrow cprow"><span class="skname"><b>'+escHTML(x.c)+'</b> <span class="cpsub">'+escHTML(resLabel(x.r))+' · '+escHTML(x.s)+' · section</span></span>'
-    +'<span class="skmin">'+x.vs.length+'</span>'+cpAddBtn(cpStat(c,x.vs,cov),escAttr(JSON.stringify({r:x.r,s:x.s,c:x.c})))+'</div>';});
+    +'<span class="skmin">'+x.vs.length+'</span>'+cpGroupBtn(c,x.vs,cov,escAttr(JSON.stringify({r:x.r,s:x.s,c:x.c})))+'</div>';});
   vids.slice(0,30).forEach(v=>{const r=cpVidRow(c,v,cov);h+=r.replace('</span><span class="skmin">',' <span class="cpsub">'+escHTML(resLabel(v.res))+' · '+escHTML(v.sys)+'</span></span><span class="skmin">');});
   if(secs.length>12||vids.length>30)h+='<p class="muted small" style="margin:6px 0 0">Showing the first matches — type more to narrow it.</p>';
   return h+'</div>';}
@@ -2016,7 +2030,18 @@ function cpBind(c,changed){
   cpBindRows(c,changed,document);}
 function cpBindRows(c,changed,root){
   root.querySelectorAll("[data-cpadd]").forEach(b=>b.onclick=(e)=>{e.preventDefault();e.stopPropagation();let p;try{p=JSON.parse(b.dataset.cpadd);}catch(x){return;}
-    const r=cpAdd(c,p);if(r==="have")toast(isCustomPlan(c)?"Already in your list":"Already in this plan");changed(true);});
+    const r=cpAdd(c,p);if(r==="have")toast(isCustomPlan(c)?"Already in your list":"Already in this plan");
+    else if(r==="added"&&!isCustomPlan(c)&&EX_AGAIN)toast(EX_AGAIN===1?'You’d already watched it, so it’s scheduled again with its own checkmark. Your earlier one stays.'
+      :(EX_AGAIN+' of these you’d already watched are scheduled again, each with its own checkmark. Your earlier ones stay.'));
+    changed(true);});
+  // Watch again (a video, or what's checked off in a section or system) and Count as done
+  const redo=()=>{if(S.cfg===c&&VIEW==="adjust"){changed(true);return;}if(c.brody){delete c.brodyPace;delete c.vidPerDay;delete c.artPerDay;}save();if(S.cfg===c){reflow();render();}};
+  root.querySelectorAll("[data-exagain]").forEach(b=>b.onclick=(e)=>{e.preventDefault();e.stopPropagation();let p;try{p=JSON.parse(b.dataset.exagain);}catch(x){return;}
+    const cov=exCovered(c);const ids=cpPickVideos(c,p).filter(v=>{const id=itemId(v);return cov.has(id)&&isDone(id)&&!agOn(c,id)&&!cpLeftOut(c,v);}).map(itemId);
+    if(!ids.length)return;setAgain(c,ids,true);changed(true);
+    toastUndo((ids.length===1?'Scheduled again with its own checkmark':('Scheduled '+ids.length+' videos again, each with its own checkmark'))+'. Your earlier checkmarks stay as they are.',
+      ()=>{setAgain(c,ids,false);redo();});});
+  root.querySelectorAll("[data-exonce]").forEach(b=>b.onclick=(e)=>{e.preventDefault();e.stopPropagation();setAgain(c,[b.dataset.exonce],false);changed(true);});
   root.querySelectorAll("[data-cpout]").forEach(b=>b.onclick=(e)=>{e.preventDefault();c.skip=c.skip||{};c.skip[b.dataset.cpout]=true;changed(true);});
   root.querySelectorAll("[data-cpback]").forEach(b=>b.onclick=(e)=>{e.preventDefault();if(c.skip)delete c.skip[b.dataset.cpback];changed(true);});}
 
@@ -2033,6 +2058,19 @@ function cpBindRows(c,changed,root){
      puts back whatever you'd left out of it. Added videos count in the pace like any other.
    ============================================================ */
 function exList(c){return (c&&!isCustomPlan(c)&&Array.isArray(c.extra))?c.extra:[];}
+/* WATCH AGAIN (Dylan, 2026-12-03). On a unit or custom schedule, a video you've already
+   checked off (in an earlier unit, say) can be scheduled again: c.again lists those videos,
+   and in this plan each one is a fresh pass with its own checkmark, "rw:<againPass>:<id>",
+   the same kind of id a Dedicated plan's rewatch uses. Your checkmark on the video itself is
+   never touched. Adding a video you've already watched marks it; Watch again in the finder
+   marks one that's already in the plan; Count as done unmarks it, and its fresh-pass tick
+   waits in case you mark it again. A left-out video stays left out either way. */
+let EX_AGAIN=0;   // how many videos the last add scheduled again, for its message
+function agOn(c,id){return !!(c&&c.again&&c.again[id]&&c.againPass)&&!isCustomPlan(c);}
+function agId(c,id){return agOn(c,id)?("rw:"+c.againPass+":"+id):id;}
+function setAgain(c,ids,on){if(!ids.length)return;
+  if(on){c.againPass=c.againPass||Date.now().toString(36);c.again=c.again||{};ids.forEach(id=>{c.again[id]=true;});}
+  else if(c.again){ids.forEach(id=>{delete c.again[id];});if(!Object.keys(c.again).length)delete c.again;}}
 /* every video the added list covers, in list order, once each, with the pick it came from */
 function exVideos(c){const seen=new Set(),out=[];
   exList(c).forEach(p=>cpPickVideos(c,p).forEach(v=>{const id=itemId(v);if(!seen.has(id)){seen.add(id);out.push({v,p});}}));return out;}
@@ -2058,16 +2096,16 @@ function brodyExtras(c,blk,have){const out=[];
   exVideos(c).forEach(({v,p})=>{const id=itemId(v);if(have.has(id))return;have.add(id);out.push({v,wk:exWeek(blk,v,p)});});return out;}
 /* a custom schedule's added videos, each after the last video of its system, or at the end */
 function exIntoBacklog(c,out){const ex=exVideos(c);if(!ex.length)return out;
-  const have=new Set(out.map(it=>it.id)),sysIn=new Set(out.map(it=>it.sys)),bySys={},rest=[];
+  const have=new Set(out.map(it=>it.vid||it.id)),sysIn=new Set(out.map(it=>it.sys)),bySys={},rest=[];
   ex.forEach(({v})=>{const id=itemId(v);if(have.has(id))return;have.add(id);
-    const it={sys:v.sys,name:v.name,min:v.min,fa:v.cat||"",tag:videoTag(v),res:v.res,label:v.name,id,extra:true};
+    const it={sys:v.sys,name:v.name,min:v.min,fa:v.cat||"",tag:videoTag(v),res:v.res,label:v.name,id:agId(c,id),vid:id,extra:true};
     if(sysIn.has(v.sys))(bySys[v.sys]=bySys[v.sys]||[]).push(it);else rest.push(it);});
   const last={};out.forEach((it,i)=>{last[it.sys]=i;});
   const res=[];out.forEach((it,i)=>{res.push(it);if(last[it.sys]===i&&bySys[it.sys])res.push.apply(res,bySys[it.sys]);});
   return res.concat(rest);}
 /* Add something; the same answers as cpAdd. A broader pick takes the place of narrower ones
    it covers (keeping the first one's week), so nothing is listed twice. */
-function exAdd(c,p){const vids=cpPickVideos(c,p);if(!vids.length)return "empty";
+function exAdd(c,p){EX_AGAIN=0;const vids=cpPickVideos(c,p);if(!vids.length)return "empty";
   const cov=exCovered(c);
   if(vids.every(v=>cov.has(itemId(v)))){let back=0;vids.forEach(v=>{if(c.skip&&c.skip[itemId(v)]){delete c.skip[itemId(v)];back++;}});return back?"back":"have";}
   const L=Array.isArray(c.extra)?c.extra:[];
@@ -2075,7 +2113,10 @@ function exAdd(c,p){const vids=cpPickVideos(c,p);if(!vids.length)return "empty";
   const gone=L.filter(inside),keep=L.filter(q=>!inside(q));
   const np={r:p.r,s:p.s};if(p.c!=null)np.c=p.c;if(p.n!=null)np.n=p.n;
   const blk=brodyBlock(c);if(blk)np.w=(gone.length&&gone[0].w)?gone[0].w:exNowWeek(c,blk);
-  keep.push(np);c.extra=keep;if(c.skip)vids.forEach(v=>{delete c.skip[itemId(v)];});return "added";}
+  keep.push(np);c.extra=keep;if(c.skip)vids.forEach(v=>{delete c.skip[itemId(v)];});
+  // what it adds that you'd already checked off is there to be watched again
+  const seen=vids.map(itemId).filter(id=>!cov.has(id)&&isDone(id));if(seen.length)setAgain(c,seen,true);EX_AGAIN=seen.length;
+  return "added";}
 function exWeekLabel(blk,w){return blk.seq?('Topic '+w.n+' · '+w.label):('Week '+w.n+' · from '+fmtShort(w.start));}
 /* the Add videos card in Plan: what you've added, then search and browse */
 function exCardHTML(c){
@@ -2085,7 +2126,11 @@ function exCardHTML(c){
     +'<p class="muted small" style="margin:0 0 9px">Add any video from any resource, whether or not its switch is on: a whole system, one section or a single video. '
     +(blk?(blk.seq?'One your order already holds keeps its topic; anything else goes in the topic you choose.':'One this unit teaches goes in its Brody week; anything else goes in the week you choose.')
          :'It’s scheduled with its system, or after everything else if its system isn’t in this plan.')
-    +' Your pace updates to cover it.</p>';
+    +' Your pace updates to cover it.</p>'
+    +'<p class="muted small" style="margin:0 0 9px">Watched it in an earlier unit? Add it, or tap <b>Watch again</b> if it’s already in this plan, and it’s scheduled again with its own checkmark. Your earlier checkmark stays as it is.</p>';
+  {const cov=exCovered(c);const ag=Object.keys(c.again||{}).filter(id=>agOn(c,id)&&cov.has(id)).length;
+   if(ag)h+='<p class="small exag">'+(ag===1?'1 video you’d checked off is':(ag+' videos you’d checked off are'))+' scheduled again, with '+(ag===1?'its':'their')+' own checkmark'+(ag===1?'':'s')+'. '
+     +'<button type="button" class="link" data-agclr>Count '+(ag===1?'it':'them all')+' as done</button></p>';}
   if(L.length){h+='<div class="flab">You added</div><div class="sysord">';
     L.forEach((p,i)=>{const vs=cpPickVideos(c,p).filter(v=>!base.has(itemId(v)));const adds=vs.filter(v=>!cpLeftOut(c,v));
       const loose=!!blk&&vs.some(v=>exWeekFixed(blk,v)==null);const cur=blk?exPickWeek(blk,p):0;
@@ -2100,7 +2145,12 @@ function exCardHTML(c){
 /* changed(true) saves and re-flows; changed(false) only repaints (opening a group or a tab) */
 function exBind(c,changed){
   document.querySelectorAll("[data-exrm]").forEach(b=>b.onclick=()=>{const i=+b.dataset.exrm;if(!Array.isArray(c.extra)||!c.extra[i])return;
-    c.extra.splice(i,1);if(!c.extra.length)delete c.extra;changed(true);});
+    c.extra.splice(i,1);if(!c.extra.length)delete c.extra;
+    if(c.again){const cov=exCovered(c);setAgain(c,Object.keys(c.again).filter(id=>!cov.has(id)),false);}   // what left the plan isn't watched again in it
+    changed(true);});
+  document.querySelectorAll("[data-agclr]").forEach(b=>b.onclick=()=>{const ids=Object.keys(c.again||{});if(!ids.length)return;
+    setAgain(c,ids,false);changed(true);
+    toastUndo('Counted as done, as before.',()=>{setAgain(c,ids,true);if(S.cfg===c&&VIEW==="adjust")changed(true);else{if(c.brody){delete c.brodyPace;delete c.vidPerDay;delete c.artPerDay;}save();if(S.cfg===c){reflow();render();}}});});
   document.querySelectorAll("[data-exwk]").forEach(sel=>sel.onchange=()=>{const p=(c.extra||[])[+sel.dataset.exwk];if(!p)return;p.w=+sel.value;changed(true);});
   cpBind(c,changed);}
 
@@ -2190,7 +2240,7 @@ function buildBacklog(){
         const idx={};catOrderFor(c,r,sn).forEach((cat,i)=>idx[cat]=i);
         list=list.map((v,i)=>({v,i})).sort((a,b)=>((idx[a.v.cat||""]!=null?idx[a.v.cat||""]:999)-(idx[b.v.cat||""]!=null?idx[b.v.cat||""]:999))||(a.i-b.i)).map(x=>x.v);
       }
-      list.forEach(v=>out.push({sys:sn,name:v.name,min:v.min,fa:v.cat||"",tag:videoTag(v),res:r,label:v.name,id:itemId(v)}));});
+      list.forEach(v=>out.push({sys:sn,name:v.name,min:v.min,fa:v.cat||"",tag:videoTag(v),res:r,label:v.name,id:agId(c,itemId(v)),vid:itemId(v)}));});
   });
   // quiz dates win over the manual order — pull each quiz's categories forward,
   // preserving your ordering inside each group and for everything unassigned
@@ -2547,10 +2597,10 @@ function brodyWeekLoads(c,blk,live){
   const load={},cnt={};blk.weeks.forEach(w=>{load[w.n]=0;cnt[w.n]=0;});
   const base=new Set();
   catVideos().forEach(v=>{if(!brodyInBlock(blk,v))return;if(!en[v.res])return;if(!contentIncluded(c,v))return;if(v.res==="pathoma"&&!pathSel.has(pathChapterOf(v)))return;
-    base.add(itemId(v));if(!owed(itemId(v)))return;
+    const id=itemId(v);base.add(id);if(!owed(agId(c,id))||(agOn(c,id)&&skipMap(c)[id]))return;
     const w=brodyVideoWeek(blk,v);load[w]+=v.min;cnt[w]++;});
   // videos you added (Add videos) count in their week like the unit's own
-  brodyExtras(c,blk,base).forEach(({v,wk})=>{if(!owed(itemId(v))||load[wk]==null)return;load[wk]+=v.min;cnt[wk]++;});
+  brodyExtras(c,blk,base).forEach(({v,wk})=>{const id=itemId(v);if(skipMap(c)[id]||!owed(agId(c,id))||load[wk]==null)return;load[wk]+=v.min;cnt[wk]++;});
   return brodyWeekFrame(c,blk).map(f=>Object.assign({},f,
     {loadMin:load[f.n],count:cnt[f.n]}));
 }
@@ -2670,11 +2720,11 @@ function reflowBrody(c,blk){
     if(!en[v.res])return;
     if(v.res==="pathoma"&&!pathSel.has(pathChapterOf(v)))return;
     const wk=brodyVideoWeek(blk,v);
-    vids.push({sys:v.sys,name:v.name,min:v.min,fa:v.cat||"",tag:videoTag(v),res:v.res,label:v.name,id:itemId(v),wk});
+    vids.push({sys:v.sys,name:v.name,min:v.min,fa:v.cat||"",tag:videoTag(v),res:v.res,label:v.name,id:agId(c,itemId(v)),vid:itemId(v),wk});
   });
   // the videos you added (Add videos): in the week the unit teaches them, else the week you chose
-  brodyExtras(c,blk,new Set(vids.map(x=>x.id).concat(arts.map(x=>x.id)))).forEach(({v,wk})=>
-    vids.push({sys:v.sys,name:v.name,min:v.min,fa:v.cat||"",tag:videoTag(v),res:v.res,label:v.name,id:itemId(v),wk,extra:true}));
+  brodyExtras(c,blk,new Set(vids.map(x=>x.vid||x.id).concat(arts.map(x=>x.id)))).forEach(({v,wk})=>
+    vids.push({sys:v.sys,name:v.name,min:v.min,fa:v.cat||"",tag:videoTag(v),res:v.res,label:v.name,id:agId(c,itemId(v)),vid:itemId(v),wk,extra:true}));
   const wkStart=blk.weeks.map(w=>w.start);const shelf=blk.shelf;
   const cursorISO=(todayISO()>wkStart[0])?todayISO():wkStart[0];
   const reviewCutoff=brodyReviewCutoff(c,blk);   // last N study days before shelf stay video-free
@@ -2688,7 +2738,7 @@ function reflowBrody(c,blk){
   // Videos opted out of leave the plan outright — not just the packing queue. Doing
   // it here keeps one list feeding the packer, the pins, the stats and the progress
   // denominators, so a skipped video can't keep inflating the total you're measured against.
-  const vids2=vidsAll.filter(v=>!isSkip(v.id));vids.length=0;vids.push.apply(vids,vids2);
+  const vids2=vidsAll.filter(v=>!isSkip(v.vid||v.id));vids.length=0;vids.push.apply(vids,vids2);
   // order: week asc → resource → native (catalog) order (stable sort keeps native)
   const ri=r=>{const i=RES_ORDER.indexOf(r);return i<0?99:i;};
   vids.sort((a,b)=>(a.wk-b.wk)||(ri(a.res)-ri(b.res)));
@@ -2853,7 +2903,7 @@ function reflow(){
   const c=S.cfg; if(!c){SCHED=null;return;}
   if(!catReady()){SCHED=null;return;}   // catalog still loading — render() shows a loading state
   const _blk=brodyBlock(c); if(_blk){reflowBrody(c,_blk);return;}
-  const backlog=buildBacklog().filter(it=>!isSkip(it.id));   // opted-out videos are not part of the plan
+  const backlog=buildBacklog().filter(it=>!isSkip(it.vid||it.id));   // opted-out videos are not part of the plan
   const byId={};const orderIndex={};backlog.forEach((it,i)=>{byId[it.id]=it;orderIndex[it.id]=i;});
   const remaining=backlog.filter(it=>!isDone(it.id)&&!isSkip(it.id));
   const cursorISO=(c.startISO>todayISO())?c.startISO:todayISO();
@@ -5884,7 +5934,7 @@ let _ob=null;
 function defaultsForHub(key,fresh){const ex=fresh?null:S.cfgs[key];
   let o;
   if(ex)o={hub:key,fresh:false,brody:ex.brody||null,seqUnit:(ex.seqUnit||undefined),seqTopics:(Array.isArray(ex.seqTopics)?ex.seqTopics.slice():undefined),brodyPace:ex.brodyPace||null,paceBy:(ex.paceBy||undefined),vidPerDay:(ex.vidPerDay||undefined),brodyFree:(ex.brodyFree?true:undefined),artPerDay:(ex.artPerDay||undefined),contentOff:(ex.contentOff?JSON.parse(JSON.stringify(ex.contentOff)):undefined),brodyJoinWk:(ex.brodyJoinWk!=null?ex.brodyJoinWk:undefined),brodyJoinDate:(ex.brodyJoinDate||undefined),brodyReviewDays:(ex.brodyReviewDays!=null?ex.brodyReviewDays:undefined),examLabel:ex.examLabel||"",examISO:ex.examISO||"",startISO:ex.startISO||todayISO(),wkdayHrs:ex.wkdayHrs,wkendHrs:ex.wkendHrs,restDays:(ex.restDays||[0]).slice(),reviewDays:ex.reviewDays,resources:Object.assign({bnb:true,pathoma:true,sketchy:true,fa:true,anking:true,uworld:true},ex.resources||{}),systems:(ex.systems||SYS).slice(),sysOrder:(ex.sysOrder&&ex.sysOrder.length===SYS.length?ex.sysOrder:SYS_ORDER_DEFAULT).slice(),pathChapters:(Array.isArray(ex.pathChapters)?ex.pathChapters.slice():undefined),threadTopics:(Array.isArray(ex.threadTopics)?ex.threadTopics.slice():undefined),weeklyQGoal:(ex.weeklyQGoal||0),qGoalPer:(ex.qGoalPer||"week"),catOrder:(ex.catOrder?JSON.parse(JSON.stringify(ex.catOrder)):undefined),quizzes:(Array.isArray(ex.quizzes)?JSON.parse(JSON.stringify(ex.quizzes)):[]),skip:Object.assign({},ex.skip||{}),step:0,
-    extra:(Array.isArray(ex.extra)?JSON.parse(JSON.stringify(ex.extra)):undefined),
+    extra:(Array.isArray(ex.extra)?JSON.parse(JSON.stringify(ex.extra)):undefined),again:(ex.again?Object.assign({},ex.again):undefined),againPass:(ex.againPass||undefined),
     custom:(ex.custom?true:undefined),picks:(Array.isArray(ex.picks)?JSON.parse(JSON.stringify(ex.picks)):undefined),events:(ex.events?JSON.parse(JSON.stringify(ex.events)):undefined),
     rewatch:(ex.custom?!!ex.rewatch:undefined),pass:(ex.pass||undefined),made:(ex.made||undefined),madeAt:(ex.madeAt||undefined),catEd:(ex.custom?ex.catEd:undefined)};
   // a brand-new plan starts with every resource unchecked — the student picks
@@ -6505,6 +6555,7 @@ function commitOnboard(){const ob=_ob;
   // edit keeps the id, so switching rewatch off and back on brings them back.
   // videos added to a unit or custom schedule stay with it through an edit; a new plan starts without
   c.extra=(!cust&&Array.isArray(ob.extra)&&ob.extra.length)?JSON.parse(JSON.stringify(ob.extra)):undefined;
+  c.again=(!cust&&ob.again&&Object.keys(ob.again).length)?Object.assign({},ob.again):undefined;c.againPass=(!cust&&ob.againPass)?ob.againPass:undefined;
   Object.assign(c,{custom:cust?true:undefined,picks:cust?JSON.parse(JSON.stringify(ob.picks||[])):undefined,
     events:cust?JSON.parse(JSON.stringify(ob.events||{})):undefined,rewatch:cust?!!ob.rewatch:undefined,
     pass:cust?(((!ob.fresh&&prev&&prev.pass)||ob.pass)||(ob.rewatch?Date.now().toString(36):undefined)):undefined,
@@ -6555,11 +6606,16 @@ function doResetAll(){
     S.cfgs=snap.cfgs;S.active=snap.active;S.cfg=S.active?S.cfgs[S.active]:null;_prevSig=progressSig();save();
     if(S.cfg){reflow();render();}else renderWelcome();toast("Restored ✓");});
 }
-const BUILD="2026-12-03";
+const BUILD="2026-12-03b";
 /* ---------- What's new (changelog) ----------
    Newest entry first. Bump the top entry's id whenever you add one and the
    pop-up shows once per person (tracked in synced settings.seenUpdate). */
 const CHANGELOG=[
+  {id:"2026-12-03b", date:"December 2026", title:"Watch videos again from an earlier unit", items:[
+    "Videos you checked off in an earlier unit can go back on your schedule. In Plan → Add videos, add one you’ve already watched and it’s scheduled again.",
+    "One that’s already in your unit but checked off shows Watch again. A section or system has its own Watch again for everything you’ve checked off in it.",
+    "Each one gets its own checkmark for this plan. Your earlier checkmark stays as it is, and Count as done puts a video back the way it was.",
+  ]},
   {id:"2026-12-03", date:"December 2026", title:"Add any video to your unit or custom schedule", items:[
     "Plan → View / edit current plan has a new Add videos card. Search every resource by title or section, or browse it, and add a whole system, one section or a single video.",
     "It works whether or not that resource’s switch is on, so you can leave Sketchy Pharm off and still add the few drugs you want.",
