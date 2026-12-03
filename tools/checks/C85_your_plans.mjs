@@ -128,7 +128,7 @@ const s6 = await p.evaluate((giId) => {
   window.toastUndo = tu;
   out.kept = planOthers().length; out.newest = planOthers()[0].label;
   const x = persistObj(); out.same = JSON.stringify(mergeState(x, x)) === JSON.stringify(x);
-  const e = CHANGELOG[0]; out.wn = e.title + ' | ' + e.items.join(' ');
+  const e = CHANGELOG.find(x => /Switch between your plans/.test(x.title)); out.wn = e.title + ' | ' + e.items.join(' ');
   return out;
 }, s2.giId);
 chk('C85-10 deleting a plan says checkmarks stay, and they do',
