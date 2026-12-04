@@ -454,6 +454,8 @@ b{color:var(--ink)}
 .cpev{display:flex;align-items:center;gap:8px;margin:0 0 7px;flex-wrap:wrap}
 .cpev select,.cpscore input{background:var(--bg2);border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:14px;font-family:inherit}
 .cpev select{flex:1;min-width:120px}
+.cpqrows{display:flex;flex-direction:column;gap:5px;margin:0 0 10px}.cpqrow{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
+.cprev{flex:1 0 100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 4px}
 .cpscore{display:flex;gap:8px;align-items:center;margin-top:6px}.cpscore input{width:110px}
 .cvlist{display:none}   /* per-day video titles — only shown in the big (desktop) calendar */
 .calcell.today{border-color:transparent;box-shadow:0 0 0 1.5px var(--phos) inset}
@@ -1851,8 +1853,31 @@ function cpInPlan(c,v){return !cpLeftOut(c,v)&&(!!c.rewatch||!cpWatchedBefore(c,
 function cpBacklog(c){
   return cpVideos(c).filter(v=>cpInPlan(c,v))
     .map(v=>({sys:v.sys,name:v.name,min:v.min,fa:v.cat||"",tag:videoTag(v),res:v.res,label:v.name,id:cpId(c,v),vid:itemId(v)}));}
-function cpEvent(c,iso){const e=c&&c.custom&&c.events&&c.events[iso];return (e&&(e.t==="nbme"||e.t==="review"))?e:null;}
-function cpEventDates(c,t){return Object.keys((c&&c.events)||{}).filter(iso=>{const e=cpEvent(c,iso);return e&&(!t||e.t===t);}).sort();}
+/* A REVIEW DAY AFTER A PRACTICE EXAM (Dylan, 2026-12-04). An exam can carry rev:true, and the
+   first study day after it (the next day, unless that's a rest day or a day off) is then a
+   review day. It's worked out from the exam rather than stored, so it moves and goes with its
+   exam. There's none when the exam runs straight into another exam, or the day would be the
+   Step date or later; a review day you set yourself on that day already counts. c.revAfter is
+   what a new exam starts with, and switching it sets every exam. */
+/* A Dedicated plan has no UWorld / review buffer at the end (Dylan, 2026-12-04): its videos run
+   up to the Step date, and review is the review days you put in. Every other plan keeps its own.
+   Ignored rather than cleared, so nothing a plan has saved changes. */
+function reviewBufOf(c){return isCustomPlan(c)?0:((c&&c.reviewDays)||0);}
+function cpRevDay(c,examIso){const ev=c&&c.events;const e=ev&&ev[examIso];if(!e||e.t!=="nbme"||!e.rev)return null;
+  let d=addDays(isoToDate(examIso),1);
+  for(let k=0;k<14;k++){const iso=isoFromDate(d);if(c.examISO&&iso>=c.examISO)return null;
+    const x=ev[iso];if(x&&x.t==="nbme")return null;if(x&&x.t==="review")return iso;
+    if(dayIsOpen(c,iso,d.getDay()))return iso;d=addDays(d,1);}
+  return null;}
+function cpRevMap(c){const m={};if(!c||!c.custom||!c.events)return m;
+  Object.keys(c.events).sort().forEach(iso=>{const r=cpRevDay(c,iso);if(r&&!m[r])m[r]=iso;});return m;}
+function cpEvent(c,iso){const e=c&&c.custom&&c.events&&c.events[iso];if(e&&(e.t==="nbme"||e.t==="review"))return e;
+  if(c&&c.custom&&c.events){const after=cpRevMap(c)[iso];if(after)return {t:"review",after};}return null;}
+function cpEventDates(c,t){const k=new Set(Object.keys((c&&c.events)||{}));Object.keys(cpRevMap(c)).forEach(x=>k.add(x));
+  return [...k].filter(iso=>{const e=cpEvent(c,iso);return e&&(!t||e.t===t);}).sort();}
+/* why a date can't take another exam, review day or rest day */
+function cpTakenMsg(c,iso){const e=cpEvent(c,iso);if(!e)return "";
+  return fmtShort(iso)+" is already "+(e.t==="nbme"?"a practice exam":(e.after?("the review day after your "+((c.events[e.after]||{}).form||"practice exam")):"a review day"));}
 /* the systems and video resources follow the list, so Stats, the summary and everything
    else that reads them describe what's actually in it */
 function cpSyncDerived(c){const sys=[],res={};(c.picks||[]).forEach(p=>{if(sys.indexOf(p.s)<0)sys.push(p.s);res[p.r]=true;});
@@ -1873,9 +1898,13 @@ function cpAdd(c,p){if(!isCustomPlan(c))return exAdd(c,p);   // Add videos on a 
 function cpPickLabel(p){return p.s+(p.c!=null?' · '+(p.c||'Other'):'')+(p.n!=null?' · '+p.n:'');}
 function cpNextForm(c){const used=new Set(cpEventDates(c,"nbme").map(iso=>c.events[iso].form));
   return NBME_FORMS.find(f=>f!=="Other"&&!used.has(f))||"Other";}
-function cpSetEvent(c,iso,t){c.events=c.events||{};if(!t){delete c.events[iso];return;}
+function cpSetEvent(c,iso,t){c.events=c.events||{};
+  if(!t){if(c.events[iso]){delete c.events[iso];return;}
+    const after=cpRevMap(c)[iso];if(after&&c.events[after])delete c.events[after].rev;return;}   // the review day after an exam: that exam no longer has one
   if(c.off)delete c.off[iso];if(c.on)delete c.on[iso];   // a day can't be both a day off and an exam day
-  c.events[iso]=(t==="nbme")?{t:"nbme",form:(c.events[iso]&&c.events[iso].form)||cpNextForm(c)}:{t:"review"};}
+  const was=c.events[iso];
+  if(t==="nbme"){const e={t:"nbme",form:(was&&was.form)||cpNextForm(c)};if((was&&was.t==="nbme")?was.rev:c.revAfter)e.rev=true;c.events[iso]=e;}
+  else c.events[iso]={t:"review"};}
 
 /* ---------- the list editor, shared by setup and the Plan tab ---------- */
 let CP_RTAB=null,CP_Q="",CPOPEN={};
@@ -1971,27 +2000,45 @@ function cpRewatchHTML(c){const all=cpVideos(c).filter(v=>!cpLeftOut(c,v));const
     +(rw?'They’re scheduled as a fresh pass, with their own checkmarks. Your checkmarks everywhere else stay exactly as they are.'
         :'Anything you’ve already checked off is left out of this plan.')+'</p></div>';}
 function cpEventsHTML(c){
-  const nb=cpEventDates(c,"nbme"),rv=cpEventDates(c,"review");
+  const ev=c.events||{};const nb=Object.keys(ev).filter(iso=>ev[iso].t==="nbme").sort(),rv=Object.keys(ev).filter(iso=>ev[iso].t==="review").sort();
   const lo=c.startISO||todayISO(),hi=c.examISO||"";
   const outside=iso=>(iso<lo||(hi&&iso>=hi))?' <span class="cpseen">outside your plan dates</span>':'';
-  let h='<div class="card"><div class="cardhd">Practice exams</div>';
-  h+=nb.length?nb.map(iso=>'<div class="cpev"><button type="button" class="btn ghost sm" data-cpevdate="'+iso+'">'+escHTML(fmtShort(iso))+'</button>'
-      +'<select data-cpform="'+iso+'" aria-label="Which exam">'+NBME_FORMS.map(f=>'<option'+(c.events[iso].form===f?' selected':'')+'>'+escHTML(f)+'</option>').join('')+'</select>'
-      +outside(iso)+'<button type="button" class="ordbtn" data-cpevrm="'+iso+'" aria-label="remove">✕</button></div>').join('')
+  let h='<div class="card"><div class="cardhd">Practice exams &amp; review days</div>'
+    +'<div class="flab">A review day after each practice exam</div><div class="togrow">'
+    +'<button type="button" class="tog '+(c.revAfter?'on':'')+'" data-cprevall="1">Yes</button><button type="button" class="tog '+(c.revAfter?'':'on')+'" data-cprevall="0">No</button></div>'
+    +'<p class="muted small" style="margin:6px 0 10px">The study day after an exam becomes a review day, to go through it. You can change it for each exam below.</p>'
+    +'<div class="flab">Practice exams</div>';
+  h+=nb.length?nb.map(iso=>{const e=ev[iso],r=cpRevDay(c,iso);
+      return '<div class="cpev"><button type="button" class="btn ghost sm" data-cpevdate="'+iso+'">'+escHTML(fmtShort(iso))+'</button>'
+      +'<select data-cpform="'+iso+'" aria-label="Which exam">'+NBME_FORMS.map(f=>'<option'+(e.form===f?' selected':'')+'>'+escHTML(f)+'</option>').join('')+'</select>'
+      +outside(iso)+'<button type="button" class="ordbtn" data-cpevrm="'+iso+'" aria-label="remove">✕</button>'
+      +'<div class="cprev"><button type="button" class="tog sm '+(e.rev?'on':'')+'" data-cprev="'+iso+'" aria-pressed="'+(e.rev?'true':'false')+'">Review day after</button>'
+      +(e.rev?('<span class="cpseen">'+(r?('on '+escHTML(fmtShort(r))):'no study day for it before your next exam or Step date')+'</span>'):'')+'</div></div>';}).join('')
     :'<p class="muted small" style="margin:0 0 8px">None yet.</p>';
   h+='<button type="button" class="btn ghost" data-cpevadd="nbme">+ Add a practice exam</button>'
-    +'<p class="muted small" style="margin:9px 0 0">No new videos on an exam day. On the day, Study lets you log your score; it goes into Step 1 Dedicated with your other practice exams.</p></div>';
-  h+='<div class="card"><div class="cardhd">Review days</div>';
+    +'<p class="muted small" style="margin:9px 0 0">No new videos on an exam day or a review day. On an exam day, Study lets you log your score; it goes into Step 1 Dedicated with your other practice exams.</p>';
+  h+='<div class="flab mt">Other review days</div>';
   h+=rv.length?rv.map(iso=>'<div class="cpev"><button type="button" class="btn ghost sm" data-cpevdate="'+iso+'">'+escHTML(fmtShort(iso))+'</button>'
       +outside(iso)+'<button type="button" class="ordbtn" data-cpevrm="'+iso+'" aria-label="remove">✕</button></div>').join('')
     :'<p class="muted small" style="margin:0 0 8px">None yet.</p>';
   h+='<button type="button" class="btn ghost" data-cpevadd="review">+ Add a review day</button>'
-    +'<p class="muted small" style="margin:9px 0 0">No new videos: a day for questions, Anki and weak spots. These are on top of the review days at the end of your plan. You can also add either kind from any day on the calendar.</p></div>';
+    +'<p class="muted small" style="margin:9px 0 0">A day for questions, Anki and weak spots. You can also add an exam or a review day from any day on the calendar.</p></div>';
   return h;}
-/* Rest days (Dylan, 2026-12-04): every week (restDays) and on dates you pick (off), in one card
-   beside the exam and review days. A date can't be both a rest day and an exam or review day. */
+/* Every day's practice questions (Dylan, 2026-12-04): a Dedicated plan's Study page shows, for
+   the day you're looking at, what you logged that day by source (UWorld, AMBOSS, ScholarRx, B&B)
+   and the logger, which logs to that day. A day ahead only says to log on the day. */
+function cpQLogHTML(iso){if(!isCustomPlan())return '';const t=todayISO();
+  const rows=PRACTICE_SOURCES.map(o=>{const bl=Object.values(practiceLog(o.key).blocks||{}).filter(b=>b&&b.dateISO===iso);
+    return {o,q:bl.reduce((a,b)=>a+(+b.q||0),0),c:bl.reduce((a,b)=>a+(+b.correct||0),0)};}).filter(x=>x.q>0);
+  let h='<div class="card cpqlog"><div class="cardhd">Practice questions · '+(iso===t?'today':escHTML(fmtShort(iso)))+'</div>';
+  h+=rows.length?('<div class="cpqrows">'+rows.map(x=>'<div class="cpqrow"><span>'+escHTML(x.o.label)+'</span><b>'+x.q+' Q'+(x.q===1?'':'s')+' · '+Math.round(x.c/x.q*100)+'%</b></div>').join('')+'</div>')
+    :'<p class="muted small" style="margin:0 0 8px">'+(iso>t?'Log your questions here on the day.':('Nothing logged '+(iso===t?'yet today':'this day')+'.'))+'</p>';
+  if(iso<=t){h+=weeklyQuickLogHTML(iso);UW_LOGGER_SHOWN=true;}   // exactly one logger on the page
+  return h+'</div>';}
 /* a Dedicated plan with nothing in its list: no videos, so no progress or pace to show */
 function cpNoVideos(c){c=c||S.cfg;return isCustomPlan(c)&&!(c.picks||[]).length;}
+/* Rest days (Dylan, 2026-12-04): every week (restDays) and on dates you pick (off), in one card
+   beside the exam and review days. A date can't be both a rest day and an exam or review day. */
 function cpRestHTML(c){
   const t=todayISO(),hi=c.examISO||"";
   const offs=Object.keys(c.off||{}).filter(iso=>c.off[iso]&&iso>=t).sort();
@@ -2034,24 +2081,29 @@ function cpBind(c,changed){
     if(k>=0)c.restDays.splice(k,1);else c.restDays.push(i);changed(true);});
   const restPick=(from)=>openDatePicker({value:from||"",min:todayISO(),title:from?"Move to":"Rest day",onPick:iso=>{if(iso===from)return;
     if(c.examISO&&iso>=c.examISO){toast("Pick a day before "+fmtShort(c.examISO));return;}
-    if(cpEvent(c,iso)){toast(fmtShort(iso)+" is already "+(c.events[iso].t==="nbme"?"a practice exam":"a review day"));return;}
+    if(cpEvent(c,iso)){toast(cpTakenMsg(c,iso));return;}
     if(c.off&&c.off[iso]){toast(fmtShort(iso)+" is already a rest day");return;}
     c.off=c.off||{};if(from)delete c.off[from];c.off[iso]=true;if(c.on)delete c.on[iso];changed(true);}});
   document.querySelectorAll("[data-cpoffadd]").forEach(b=>b.onclick=()=>restPick(null));
   document.querySelectorAll("[data-cpoffdate]").forEach(b=>b.onclick=()=>restPick(b.dataset.cpoffdate));
   document.querySelectorAll("[data-cpoffrm]").forEach(b=>b.onclick=()=>{if(c.off)delete c.off[b.dataset.cpoffrm];changed(true);});
+  document.querySelectorAll("[data-cprevall]").forEach(b=>b.onclick=()=>{const on=b.dataset.cprevall==="1";if(!!c.revAfter===on)return;
+    if(on)c.revAfter=true;else delete c.revAfter;
+    Object.keys(c.events||{}).forEach(iso=>{const e=c.events[iso];if(e.t!=="nbme")return;if(on)e.rev=true;else delete e.rev;});changed(true);});
+  document.querySelectorAll("[data-cprev]").forEach(b=>b.onclick=()=>{const e=(c.events||{})[b.dataset.cprev];if(!e||e.t!=="nbme")return;
+    if(e.rev)delete e.rev;else e.rev=true;changed(true);});
   document.querySelectorAll("[data-cpform]").forEach(s=>s.onchange=()=>{const iso=s.dataset.cpform;if(c.events&&c.events[iso]){c.events[iso].form=s.value;changed(true);}});
   document.querySelectorAll("[data-cpevrm]").forEach(b=>b.onclick=()=>{cpSetEvent(c,b.dataset.cpevrm,null);changed(true);});
   const lo=()=>{const s=c.startISO||todayISO(),t=todayISO();return s>t?s:t;};
   document.querySelectorAll("[data-cpevadd]").forEach(b=>b.onclick=()=>{const t=b.dataset.cpevadd;
     openDatePicker({value:"",min:lo(),title:t==="nbme"?"Practice exam date":"Review day",onPick:iso=>{
       if(c.examISO&&iso>=c.examISO){toast("Pick a day before "+fmtShort(c.examISO));return;}
-      if(cpEvent(c,iso)){toast(fmtShort(iso)+" is already "+(c.events[iso].t==="nbme"?"a practice exam":"a review day"));return;}
+      if(cpEvent(c,iso)){toast(cpTakenMsg(c,iso));return;}
       cpSetEvent(c,iso,t);changed(true);}});});
   document.querySelectorAll("[data-cpevdate]").forEach(b=>b.onclick=()=>{const from=b.dataset.cpevdate;const e=c.events[from];
     openDatePicker({value:from,min:lo(),title:"Move to",onPick:iso=>{if(iso===from)return;
       if(c.examISO&&iso>=c.examISO){toast("Pick a day before "+fmtShort(c.examISO));return;}
-      if(cpEvent(c,iso)){toast(fmtShort(iso)+" is already "+(c.events[iso].t==="nbme"?"a practice exam":"a review day"));return;}
+      if(cpEvent(c,iso)){toast(cpTakenMsg(c,iso));return;}
       delete c.events[from];c.events[iso]=e;if(c.off)delete c.off[iso];if(c.on)delete c.on[iso];changed(true);}});});
   cpBindRows(c,changed,document);}
 function cpBindRows(c,changed,root){
@@ -2189,9 +2241,14 @@ function cpDayHTML(row){
     else if(done)h+='<div class="cpscore"><input type="number" id="cp_pct" min="0" max="100" step="1" inputmode="numeric" placeholder="Score %" aria-label="Score in percent"><button type="button" class="btn sm" id="cp_log" data-cplog="'+row.iso+'">Log score</button></div>'
       +'<p class="muted small" style="margin:6px 0 0">Goes into Step 1 Dedicated with your other practice exams.</p>';
     else h+='<p class="muted small">On the day you can log your score here.</p>';
-    if(row.iso>=todayISO())h+='<div class="rowtools"><button class="btn ghost" data-cpset="'+row.iso+'|">Not an exam day</button></div>';
+    if(row.iso>=todayISO()){const r=cpRevDay(S.cfg,row.iso);
+      if(r)h+='<p class="muted small">Review day after it: '+escHTML(fmtShort(r))+'.</p>';
+      h+='<div class="rowtools"><button class="btn ghost" data-cpset="'+row.iso+'|">Not an exam day</button>'
+        +'<button class="btn ghost" data-cprevday="'+row.iso+'">'+(row.nbme.rev?'No review day after':'Review day after')+'</button></div>';}
     return h;}
-  return '<p class="muted small">Review day. No new videos: questions, Anki and weak spots.</p>'+uwDayBarHTML(row.iso,false)
+  const ev=cpEvent(S.cfg,row.iso),after=ev&&ev.after;
+  return '<p class="muted small">'+(after?('Review day after your '+escHTML((S.cfg.events[after]||{}).form||'practice exam')+' on '+escHTML(fmtShort(after))+'. No new videos: go through the exam, then questions, Anki and weak spots.')
+      :'Review day. No new videos: questions, Anki and weak spots.')+'</p>'+uwDayBarHTML(row.iso,false)
     +(row.iso>=todayISO()?'<div class="rowtools"><button class="btn ghost" data-cpset="'+row.iso+'|">Not a review day</button></div>':'');}
 /* One Step date. A Dedicated plan's exam date is the Step 1 date the Step 1 Dedicated hub
    counts down to (S.settings.stepExamISO): setting either sets both, so the plan, its Study
@@ -2216,10 +2273,14 @@ function cpDayTools(iso,examOnly){if(!isCustomPlan()||iso<todayISO())return '';
   return '<button class="btn ghost" data-cpset="'+iso+'|nbme">Practice exam this day</button>'+(examOnly?'':'<button class="btn ghost" data-cpset="'+iso+'|review">Review day</button>');}
 function bindCpDay(){
   document.querySelectorAll("[data-cpset]").forEach(b=>b.onclick=()=>{const [iso,t]=b.dataset.cpset.split("|");const c=S.cfg;
-    const was=c.events&&c.events[iso]?JSON.parse(JSON.stringify(c.events[iso])):null;
+    const was=JSON.parse(JSON.stringify({ev:c.events||{},off:c.off||{},on:c.on||{}}));   // all of it: a review day after an exam is its exam's
     cpSetEvent(c,iso,t||null);save();reflow();render();
     toastUndo(t?(fmtShort(iso)+(t==="nbme"?" is a practice exam day":" is a review day")+" — work re-flowed."):(fmtShort(iso)+" is a study day again."),
-      ()=>{c.events=c.events||{};if(was)c.events[iso]=was;else delete c.events[iso];save();reflow();render();});});
+      ()=>{c.events=was.ev;c.off=was.off;c.on=was.on;save();reflow();render();});});
+  document.querySelectorAll("[data-cprevday]").forEach(b=>b.onclick=()=>{const c=S.cfg;const e=(c.events||{})[b.dataset.cprevday];if(!e||e.t!=="nbme")return;
+    const on=!e.rev;if(on)e.rev=true;else delete e.rev;save();reflow();render();const r=cpRevDay(c,b.dataset.cprevday);
+    toastUndo(on?(r?('Review day after it: '+fmtShort(r)+'.'):'No study day for a review before your next exam or Step date.'):'No review day after this exam.',
+      ()=>{if(on)delete e.rev;else e.rev=true;save();reflow();render();});});
   const lg=document.getElementById("cp_log");if(lg)lg.onclick=()=>{const iso=lg.dataset.cplog;const e=cpEvent(S.cfg,iso);const inp=document.getElementById("cp_pct");
     const pct=parseFloat(inp&&inp.value);if(!e||isNaN(pct)||pct<0||pct>100){toast("Enter a % between 0 and 100");return;}
     addAssessment({form:e.form||"Other",dateISO:iso,pct:pct},DSCOPE);toast("Score logged in Step 1 Dedicated ✓");render();};}
@@ -2230,14 +2291,14 @@ function cpPreviewHTML(ob){
   const bl=cpBacklog(ob);if(!bl.length)return '<p class="muted small" style="margin:0">No videos in this plan, so there’s no pace to keep. It counts down to '+escHTML(fmtShort(ob.examISO))+' and holds your practice exams, review days and rest days.</p>';
   const tot=bl.reduce((a,v)=>a+v.min,0);const cur=(ob.startISO>todayISO())?ob.startISO:todayISO();
   const open=[];let d=isoToDate(cur),g=0;while(isoFromDate(d)<ob.examISO&&g++<800){const iso=isoFromDate(d);if(dayIsOpen(ob,iso,d.getDay()))open.push(iso);d=addDays(d,1);}
-  const content=open.slice(0,Math.max(0,open.length-(ob.reviewDays||0))).filter(iso=>!cpEvent(ob,iso)).map(iso=>isoToDate(iso).getDay());
+  const content=open.slice(0,Math.max(0,open.length-reviewBufOf(ob))).filter(iso=>!cpEvent(ob,iso)).map(iso=>isoToDate(iso).getDay());
   const cap=content.reduce((a,wd)=>a+((wd===0||wd===6)?(ob.wkendHrs||0):(ob.wkdayHrs||0))*60,0);
   const inPlan=iso=>iso>=cur&&iso<ob.examISO;   // only the days inside the plan's dates are counted
   const nb=cpEventDates(ob,"nbme").filter(inPlan).length,rv=cpEventDates(ob,"review").filter(inPlan).length;
   const per=content.length?Math.round(tot/content.length/60*10)/10:null;
   return '<p class="muted small" style="margin:0 0 8px"><b>'+cpSum(bl)+'</b> over '+content.length+' study day'+(content.length===1?'':'s')+', '+fmtShort(cur)+' → '+fmtShort(ob.examISO)
     +(nb||rv?(', with '+[nb?(nb+' practice exam'+(nb===1?'':'s')):'',rv?(rv+' review day'+(rv===1?'':'s')):''].filter(Boolean).join(' and ')+' kept video-free'):'')
-    +(ob.reviewDays?(' and the last '+ob.reviewDays+' study days for review'):'')+'.'
+    +(reviewBufOf(ob)?(' and the last '+reviewBufOf(ob)+' study days for review'):'')+'.'
     +(per!=null?(' About <b>'+per+' h/day</b> of video.'):'')+'</p>'
     +'<p class="small" style="margin:0;color:'+(cap>=tot?'var(--text-2)':'var(--warning)')+'">'
     +(content.length?(cap>=tot?('✓ Your hours ('+ob.wkdayHrs+' weekday / '+ob.wkendHrs+' weekend) cover it.'):('⚠ Your hours ('+ob.wkdayHrs+' weekday / '+ob.wkendHrs+' weekend) fall about '+Math.ceil((tot-cap)/60)+' h short. Add hours, move your exam, or trim your list.')):'⚠ No study days left before your exam.')+'</p>';}
@@ -2940,7 +3001,7 @@ function reflow(){
     if(dayIsOpen(c,iso,wd))studyDates.push(iso);
     d=addDays(d,1);
   }
-  const review=Math.max(0,Math.min(c.reviewDays||0,studyDates.length));
+  const review=Math.max(0,Math.min(reviewBufOf(c),studyDates.length));
   // A practice exam or review day you set holds no videos. It is taken out of the days for
   // new videos only, so one placed inside the review buffer at the end counts toward the
   // buffer instead of pushing it earlier (where students put NBMEs during dedicated).
@@ -3424,7 +3485,7 @@ function uwDayBarHTML(iso,withLogger){
   if(wait.length)h+='<details class="uwtmade uwtwait"><summary>'+wait.length+' other test'+(wait.length===1?'':'s')+' to score</summary>'
     +wait.map(t=>uwTestRowHTML(t,'From '+uwPoolName(t))).join('')+'</details>';
   // all question logging in one place on Study: blocks done outside these tests (random UWorld, AMBOSS…)
-  if(withLogger){h+='<details class="uwtmade uwtlog"><summary>Log questions done elsewhere</summary>'+weeklyQuickLogHTML()+'</details>';UW_LOGGER_SHOWN=true;}
+  if(withLogger&&!isCustomPlan()){h+='<details class="uwtmade uwtlog"><summary>Log questions done elsewhere</summary>'+weeklyQuickLogHTML()+'</details>';UW_LOGGER_SHOWN=true;}
   return h+'</div>';
 }
 /* Study shows the question logger inside the test panel when the focus day has one; the
@@ -3873,7 +3934,7 @@ function paceHero(){const st=SCHED.stats;if(cpNoVideos())return '';
   const fset=f?(f.wkdayHrs+' h weekdays / '+f.wkendHrs+' h weekends'):'';
   const cbtn='<button type="button" class="btn ghost hsbtn" id="heroRefit">Re-fit your schedule</button>';
   if(st.remItems===0){cls="ok";txt="All videos done \u2014 UWorld & review from here.";}
-  else if(st.feasible){cls="ok";txt="On pace at ~"+hpd+" h/day of video"+(st.reviewDaysLeft>0?(" \u00b7 "+st.reviewDaysLeft+" review day"+(st.reviewDaysLeft===1?"":"s")+" to spare"):" \u00b7 right to the wire");}
+  else if(st.feasible){cls="ok";txt="On pace at ~"+hpd+" h/day of video"+(isCustomPlan()?"":st.reviewDaysLeft>0?(" \u00b7 "+st.reviewDaysLeft+" review day"+(st.reviewDaysLeft===1?"":"s")+" to spare"):" \u00b7 right to the wire");}
   else{cls="warn";txt="Behind \u2014 ~"+hpd+" h/day of video needed \u00b7 "+SCHED.atRisk.length+" video"+(SCHED.atRisk.length===1?"":"s")+" don\u2019t fit yet"
     +(f?(f.over?(". "+fset+" would clear it, which is more video than fits in a day \u2014 re-fit anyway, then trim a resource in Plan.")
              :(" \u00b7 "+fset+" clears it")):"");}
@@ -3881,7 +3942,7 @@ function paceHero(){const st=SCHED.stats;if(cpNoVideos())return '';
 }
 function statusLine(){const st=SCHED.stats;
   if(st.remItems===0)return '<div class="status ok">You\'ve finished every scheduled video. Spend your remaining days on UWorld and review.</div>';
-  if(st.feasible)return '<div class="status ok">On track — about '+Math.round(st.reqPerDay/60*10)/10+' h/day of videos keeps you finishing '+(st.reviewDaysLeft>0?('with '+st.reviewDaysLeft+' review day'+(st.reviewDaysLeft===1?'':'s')+' to spare'):'right at your exam')+'.</div>';
+  if(st.feasible)return '<div class="status ok">On track — about '+Math.round(st.reqPerDay/60*10)/10+' h/day of videos keeps you finishing '+(isCustomPlan()?'before your Step date':st.reviewDaysLeft>0?('with '+st.reviewDaysLeft+' review day'+(st.reviewDaysLeft===1?'':'s')+' to spare'):'right at your exam')+'.</div>';
   return '<div class="status warn">⚠ Behind pace. To finish before your review window you\'d need ~'+Math.round(st.reqPerDay/60*10)/10+' h/day (you\'ve planned less). Move your exam date, add hours, or trim resources in <b>Plan</b>. '+SCHED.atRisk.length+' videos don\'t currently fit.</div>';}
 
 /* ============================================================
@@ -3996,14 +4057,14 @@ function weeklyGoalChip(){if(S.active!=="nbme")return '';const goal=qGoal();if(!
     +'<!--WQLOG-->'+'</div>';}   // the logger lands here only if Study's test panel didn't take it
 /* inline quick-logger (Today). Feeds addUworldBlock / addAmbossBlock, so it
    flows into the weekly tally AND the Stats subject-confidence ratings. */
-function weeklyQuickLogHTML(){
+function weeklyQuickLogHTML(dayISO){   // dayISO: log to that day (a Dedicated plan's day on Study); else today
   const sysOpts=['<option value="">System…</option>'].concat(planSystems().map(s=>'<option'+(WQDRAFT.sys===s?' selected':'')+'>'+escHTML(s)+'</option>')).join('');
   return '<div class="wqlog">'
     +'<select id="wq_src" class="wqsel" aria-label="source">'+practiceSrcOptions(WQDRAFT.src||"uworld")+'</select>'
     +'<select id="wq_sys" class="wqsel" aria-label="system">'+sysOpts+'</select>'
     +'<input id="wq_q" class="wqnum" type="number" inputmode="numeric" min="1" placeholder="# Qs" aria-label="questions">'
     +'<input id="wq_c" class="wqnum" type="number" inputmode="numeric" min="0" placeholder="# right" aria-label="correct">'
-    +'<button class="btn ghost wqbtn" id="wq_save">Log</button></div>';}
+    +'<button class="btn ghost wqbtn" id="wq_save"'+(dayISO?' data-day="'+escAttr(dayISO)+'"':'')+'>Log</button></div>';}
 function bindWeeklyQuickLog(){
   const src=document.getElementById("wq_src");if(src)src.onchange=()=>{WQDRAFT.src=src.value;};
   const sys=document.getElementById("wq_sys");if(sys)sys.onchange=()=>{WQDRAFT.sys=sys.value;};
@@ -4014,7 +4075,7 @@ function bindWeeklyQuickLog(){
     const sy=(document.getElementById("wq_sys")||{}).value||"";
     if(isNaN(q)||q<1){toast("How many questions?");return;}
     if(isNaN(cc)||cc<0||cc>q){toast("# correct can’t exceed the question count");return;}
-    addPracticeBlock(s,{sys:sy,q:q,correct:cc});
+    addPracticeBlock(s,{sys:sy,q:q,correct:cc,dateISO:sv.dataset.day||undefined});
     WQDRAFT={src:s,sys:sy};toast(practiceSrcLabel(s)+" · "+q+" logged ✓");render();};}
 /* Plan-page opt-in: toggle + target (off by default). M2 only. */
 function weeklyGoalSettingHTML(c){
@@ -4709,7 +4770,7 @@ function renderToday(){
     +'<div class="sub">'+(cpNoVideos()?'No videos in this plan':(progLabel(overall())+(cs>0?' · '+cs+'-day streak':' · '+overall().pct+'% complete')))
     +((S.active==="nbme"&&planOthers().length)?' · <button class="link" id="planSwitch">Switch plan</button>':'')+'</div>'
     +paceHero()+'</div>';
-  colA+=cpTrackerHTML();
+  colA+=cpTrackerHTML()+cpQLogHTML(focusISO);
   colA+=loadCaveat();
   colA+=brodyChip(focusISO);
   colA+=pomoCardHTML();
@@ -4900,7 +4961,7 @@ function pacingChart(){
   if(!totalMin||exam<=start)return "";
   const studyDates=[]; let d=isoToDate(start),g=0;
   while(isoFromDate(d)<exam&&g++<3000){const iso=isoFromDate(d);const wd=d.getDay();if(dayIsOpen(c,iso,wd))studyDates.push(iso);d=addDays(d,1);}
-  const review=Math.max(0,Math.min(c.reviewDays||0,studyDates.length));
+  const review=Math.max(0,Math.min(reviewBufOf(c),studyDates.length));
   const contentDates=studyDates.slice(0,studyDates.length-review);
   const totalStudyDays=contentDates.length||1; const contentSet={}; contentDates.forEach(iso=>contentSet[iso]=1);
   // actual completed minutes, bucketed by completion date
@@ -5191,7 +5252,7 @@ function customPaceBanner(c,st){
   const ok=st.feasible;const atRisk=(SCHED&&SCHED.atRisk)?SCHED.atRisk.length:0;
   return '<div class="pacebanner '+(ok?'ok':'warn')+'">'
     +'<div class="pbtop"><div class="pbnum">'+(need!=null?need:'—')+'<i>h/day</i></div>'
-    +'<div class="pblab"><b>Recommended pace</b><span>hours of <b>video to watch</b> per day to finish every video before your '+(c.reviewDays||0)+'-day review buffer</span></div></div>'
+    +'<div class="pblab"><b>Recommended pace</b><span>hours of <b>video to watch</b> per day to finish every video before your '+(isCustomPlan(c)?'Step date':((c.reviewDays||0)+'-day review buffer'))+'</span></div></div>'
     +'<div class="pbstat">'+(ok
         ?('<span class="pbok">On track</span> your plan ('+planned+') covers it — change anything below and this updates instantly.')
         :('<span class="pbwarn">Behind</span> you’ve planned '+planned+(atRisk?(' · '+atRisk+' video'+(atRisk===1?'':'s')+' don’t fit yet'):'')+'. Raise hours, move the exam date, or trim resources.'))+'</div>'
@@ -5331,8 +5392,8 @@ function renderPlanEditor(){
     +'<label>Start date'+dateTriggerHTML("f_start",c.startISO||todayISO(),"Pick a start date")+'</label>'
     +'<label>Weekday hours/day<input type="number" id="f_wk" min="0" step="0.5" value="'+(c.wkdayHrs)+'"></label>'
     +'<label>Weekend hours/day<input type="number" id="f_we" min="0" step="0.5" value="'+(c.wkendHrs)+'"></label>'
-    +'<label>UWorld / review buffer — finish all new content this many study days before your exam<input type="number" id="f_rev" min="0" step="1" value="'+(c.reviewDays)+'"></label>'
-    +'<p class="muted small" style="margin:-4px 0 2px">'+bufferHint()+'</p>'
+    +(isCustomPlan(c)?'':('<label>UWorld / review buffer — finish all new content this many study days before your exam<input type="number" id="f_rev" min="0" step="1" value="'+(c.reviewDays)+'"></label>'
+    +'<p class="muted small" style="margin:-4px 0 2px">'+bufferHint()+'</p>'))
     +'<label>Reserve for Anki reviews (min/day)<input type="number" id="f_anki" min="0" step="15" value="'+(c.ankiMinPerDay||0)+'"></label>'
     +'<label>Reserve for UWorld (min/day)<input type="number" id="f_uw" min="0" step="15" value="'+(c.uworldMinPerDay||0)+'"></label>'
     +'<p class="muted small" style="margin:2px 0 0">Reserved time is subtracted from your daily hours so the plan schedules a realistic number of videos — not more than a real day holds.</p>'
@@ -5961,7 +6022,7 @@ let _ob=null;
 function defaultsForHub(key,fresh){const ex=fresh?null:S.cfgs[key];
   let o;
   if(ex)o={hub:key,fresh:false,brody:ex.brody||null,seqUnit:(ex.seqUnit||undefined),seqTopics:(Array.isArray(ex.seqTopics)?ex.seqTopics.slice():undefined),brodyPace:ex.brodyPace||null,paceBy:(ex.paceBy||undefined),vidPerDay:(ex.vidPerDay||undefined),brodyFree:(ex.brodyFree?true:undefined),artPerDay:(ex.artPerDay||undefined),contentOff:(ex.contentOff?JSON.parse(JSON.stringify(ex.contentOff)):undefined),brodyJoinWk:(ex.brodyJoinWk!=null?ex.brodyJoinWk:undefined),brodyJoinDate:(ex.brodyJoinDate||undefined),brodyReviewDays:(ex.brodyReviewDays!=null?ex.brodyReviewDays:undefined),examLabel:ex.examLabel||"",examISO:ex.examISO||"",startISO:ex.startISO||todayISO(),wkdayHrs:ex.wkdayHrs,wkendHrs:ex.wkendHrs,restDays:(ex.restDays||[0]).slice(),reviewDays:ex.reviewDays,resources:Object.assign({bnb:true,pathoma:true,sketchy:true,fa:true,anking:true,uworld:true},ex.resources||{}),systems:(ex.systems||SYS).slice(),sysOrder:(ex.sysOrder&&ex.sysOrder.length===SYS.length?ex.sysOrder:SYS_ORDER_DEFAULT).slice(),pathChapters:(Array.isArray(ex.pathChapters)?ex.pathChapters.slice():undefined),threadTopics:(Array.isArray(ex.threadTopics)?ex.threadTopics.slice():undefined),weeklyQGoal:(ex.weeklyQGoal||0),qGoalPer:(ex.qGoalPer||"week"),catOrder:(ex.catOrder?JSON.parse(JSON.stringify(ex.catOrder)):undefined),quizzes:(Array.isArray(ex.quizzes)?JSON.parse(JSON.stringify(ex.quizzes)):[]),skip:Object.assign({},ex.skip||{}),step:0,
-    extra:(Array.isArray(ex.extra)?JSON.parse(JSON.stringify(ex.extra)):undefined),off:(ex.custom&&ex.off?Object.assign({},ex.off):undefined),again:(ex.again?Object.assign({},ex.again):undefined),againPass:(ex.againPass||undefined),
+    extra:(Array.isArray(ex.extra)?JSON.parse(JSON.stringify(ex.extra)):undefined),off:(ex.custom&&ex.off?Object.assign({},ex.off):undefined),revAfter:(ex.custom&&ex.revAfter?true:undefined),again:(ex.again?Object.assign({},ex.again):undefined),againPass:(ex.againPass||undefined),
     custom:(ex.custom?true:undefined),picks:(Array.isArray(ex.picks)?JSON.parse(JSON.stringify(ex.picks)):undefined),events:(ex.events?JSON.parse(JSON.stringify(ex.events)):undefined),
     rewatch:(ex.custom?!!ex.rewatch:undefined),pass:(ex.pass||undefined),made:(ex.made||undefined),madeAt:(ex.madeAt||undefined),catEd:(ex.custom?ex.catEd:undefined)};
   // a brand-new plan starts with every resource unchecked — the student picks
@@ -6199,7 +6260,7 @@ function obReviewHTML(ob){
   if(brody)rows.push(["Daily pace",paceTxt(paceOf(ob),ob)]);
   else rows.push(["Study hours",ob.wkdayHrs+" h weekday / "+ob.wkendHrs+" h weekend"]);
   rows.push(["Rest days",(ob.restDays.length?ob.restDays.map(i=>DOW[i]).join(", "):(offN?"":"none"))+(offN?((ob.restDays.length?", plus ":"")+offN+" date"+(offN===1?"":"s")):"")]);
-  rows.push(["Review buffer",(brody?brodyReviewBuf(ob):ob.reviewDays)+" day"+(((brody?brodyReviewBuf(ob):ob.reviewDays))===1?"":"s")]);
+  if(!cust)rows.push(["Review buffer",(brody?brodyReviewBuf(ob):ob.reviewDays)+" day"+(((brody?brodyReviewBuf(ob):ob.reviewDays))===1?"":"s")]);
   rows.push(["Practice Q goal",qGoal(ob)>0?(qGoal(ob)+" / "+qPerEach(ob)):"off"]);
   let h='<div class="card"><div class="cardhd">Your plan</div><div class="wizreview">'
     +rows.map(r=>'<div class="wrv"><span class="wrv-k">'+escHTML(r[0])+'</span><span class="wrv-v">'+escHTML(r[1])+'</span></div>').join('')+'</div></div>';
@@ -6321,7 +6382,7 @@ function renderOnboard(){
         +'<label>Weekday hours/day<input type="number" id="o_wk" min="0" step="0.5" value="'+ob.wkdayHrs+'"></label>'
         +'<label>Weekend hours/day<input type="number" id="o_we" min="0" step="0.5" value="'+ob.wkendHrs+'"></label>'
         +(ob.custom?'<p class="muted small" style="margin:0">Rest days are on the step before, with your exam and review days.</p>':('<div class="flab">Weekly rest days</div><div class="togrow">'+dows+'</div>'))
-        +'<label class="mt">UWorld / review buffer — finish content this many study days before your exam<input type="number" id="o_rev" min="0" step="1" value="'+ob.reviewDays+'"></label>'
+        +(ob.custom?'':('<label class="mt">UWorld / review buffer — finish content this many study days before your exam<input type="number" id="o_rev" min="0" step="1" value="'+ob.reviewDays+'"></label>'))
         +'</div></div>';
     }
     body+='<div class="card soft" id="o_reco"><div class="cardhd">The plan at a glance</div>'+obPreview()+'</div>';
@@ -6576,7 +6637,7 @@ function commitOnboard(){const ob=_ob;
     // own quiz weeks, which is the mode the calendar is named after
     brody:(brody?brody.id:undefined),seqUnit:((brody&&brody.seq)?seqUnitId(ob):undefined),seqTopics:((brody&&brody.seq)?seqTopics(ob).slice():undefined),brodyFree:((brody&&ob.brodyFree)?true:undefined),artPerDay:((brody&&ob.artPerDay)?ob.artPerDay:undefined),contentOff:((brody&&ob.contentOff&&Object.keys(ob.contentOff).length)?JSON.parse(JSON.stringify(ob.contentOff)):undefined),brodyPace:(brody?(ob.brodyPace||(catReady()?brodyPace(ob):undefined)):undefined),paceBy:((brody&&ob.paceBy==="videos")?"videos":undefined),vidPerDay:((brody&&ob.paceBy==="videos")?(ob.vidPerDay||(catReady()?brodyVidPace(ob):undefined)):undefined),brodyJoinWk:(brody?(ob.brodyJoinWk!=null?ob.brodyJoinWk:undefined):undefined),brodyJoinDate:(brody?(ob.brodyJoinDate||todayISO()):undefined),brodyReviewDays:(brody?brodyReviewBuf(ob):undefined),
     examISO:(brody?brody.shelf:ob.examISO),startISO:(brody?brody.weeks[0].start:ob.startISO),wkdayHrs:ob.wkdayHrs,wkendHrs:ob.wkendHrs,restDays:ob.restDays.slice(),
-    reviewDays:(brody?0:ob.reviewDays),resources:Object.assign({},ob.resources),systems:(brody?brody.systems.slice():ob.systems.slice()),sysOrder:(ob.sysOrder||SYS_ORDER_DEFAULT).slice(),pathChapters:(Array.isArray(ob.pathChapters)?ob.pathChapters.slice():undefined),threadTopics:(brody?undefined:(Array.isArray(ob.threadTopics)?ob.threadTopics.slice():undefined)),weeklyQGoal:(ob.weeklyQGoal>0?ob.weeklyQGoal:0),qGoalPer:qGoalPer(ob),catOrder:(ob.catOrder?JSON.parse(JSON.stringify(ob.catOrder)):undefined),quizzes:(Array.isArray(ob.quizzes)?ob.quizzes.filter(q=>q&&q.iso):[]),skip:Object.assign({},ob.skip||{})});
+    reviewDays:((brody||cust)?0:ob.reviewDays),resources:Object.assign({},ob.resources),systems:(brody?brody.systems.slice():ob.systems.slice()),sysOrder:(ob.sysOrder||SYS_ORDER_DEFAULT).slice(),pathChapters:(Array.isArray(ob.pathChapters)?ob.pathChapters.slice():undefined),threadTopics:(brody?undefined:(Array.isArray(ob.threadTopics)?ob.threadTopics.slice():undefined)),weeklyQGoal:(ob.weeklyQGoal>0?ob.weeklyQGoal:0),qGoalPer:qGoalPer(ob),catOrder:(ob.catOrder?JSON.parse(JSON.stringify(ob.catOrder)):undefined),quizzes:(Array.isArray(ob.quizzes)?ob.quizzes.filter(q=>q&&q.iso):[]),skip:Object.assign({},ob.skip||{})});
   if(cust)c.off=Object.assign({},ob.off||{});   // a Dedicated plan's rest days on a date are set in setup (a new one starts with none)
   c.off=c.off||{};c.on=c.on||{};
   // A fully custom plan carries its list, its exam and review days and its rewatch choice.
@@ -6586,7 +6647,7 @@ function commitOnboard(){const ob=_ob;
   c.extra=(!cust&&Array.isArray(ob.extra)&&ob.extra.length)?JSON.parse(JSON.stringify(ob.extra)):undefined;
   c.again=(!cust&&ob.again&&Object.keys(ob.again).length)?Object.assign({},ob.again):undefined;c.againPass=(!cust&&ob.againPass)?ob.againPass:undefined;
   Object.assign(c,{custom:cust?true:undefined,picks:cust?JSON.parse(JSON.stringify(ob.picks||[])):undefined,
-    events:cust?JSON.parse(JSON.stringify(ob.events||{})):undefined,rewatch:cust?!!ob.rewatch:undefined,
+    events:cust?JSON.parse(JSON.stringify(ob.events||{})):undefined,revAfter:(cust&&ob.revAfter)?true:undefined,rewatch:cust?!!ob.rewatch:undefined,
     pass:cust?(((!ob.fresh&&prev&&prev.pass)||ob.pass)||(ob.rewatch?Date.now().toString(36):undefined)):undefined,
     made:cust?((!ob.fresh&&prev&&prev.made)||todayISO()):undefined,
     madeAt:cust?((!ob.fresh&&prev&&prev.madeAt)||Date.now()):undefined,
@@ -6635,11 +6696,17 @@ function doResetAll(){
     S.cfgs=snap.cfgs;S.active=snap.active;S.cfg=S.active?S.cfgs[S.active]:null;_prevSig=progressSig();save();
     if(S.cfg){reflow();render();}else renderWelcome();toast("Restored ✓");});
 }
-const BUILD="2026-12-04";
+const BUILD="2026-12-04b";
 /* ---------- What's new (changelog) ----------
    Newest entry first. Bump the top entry's id whenever you add one and the
    pop-up shows once per person (tracked in synced settings.seenUpdate). */
 const CHANGELOG=[
+  {id:"2026-12-04b", date:"December 2026", title:"Dedicated plans: a review day after each exam, and a question log every day", items:[
+    "Practice exams and review days are now one card, in setup and in Plan → View / edit current plan, so you can change them any time.",
+    "Turn on A review day after each practice exam and the study day after every exam becomes a review day, to go through it. Or switch it for one exam at a time, there or from the exam’s day on the calendar. It moves with its exam and skips your rest days.",
+    "Every day on Study has a practice question log for UWorld, AMBOSS and ScholarRx, showing what you’ve logged that day.",
+    "A Dedicated plan no longer has a UWorld / review buffer at the end. Your videos run up to your Step date, and your review days are the ones you put in.",
+  ]},
   {id:"2026-12-04", date:"December 2026", title:"Dedicated plans: videos optional, rest days on any date", items:[
     "A Dedicated plan no longer needs videos. Leave the list empty and it still counts down to your Step date and holds your practice exams, review days and rest days.",
     "Rest days now have their own card next to Practice exams and Review days, in setup and in Plan. Pick your weekly rest days, or add a rest day on any date.",
