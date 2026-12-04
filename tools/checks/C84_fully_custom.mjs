@@ -100,7 +100,7 @@ const s2 = await p.evaluate(() => {
   out.derived = { sys: _ob.systems, res: Object.keys(_ob.resources).filter(k => _ob.resources[k] && ['bnb', 'pathoma', 'skmicro', 'skpharm', 'skimmuno', 'bootcamp'].includes(k)) };
   return out;
 });
-chk('C84-3 an empty list can\'t go on', /Add at least one/.test(s2.gate0), s2.gate0);
+chk('C84-3 an empty list can go on: videos are optional in a Dedicated plan (Dylan, 2026-12-04)', s2.gate0 === true, String(s2.gate0));
 chk('C84-4 a single video, then its section, then a system: each broader pick takes the place of the narrower ones',
   /"n":/.test(s2.afterVid) && J(JSON.parse(s2.afterSec)) === J([{ r: 'bnb', s: 'Renal', c: 'Diseases of the Nephron' }]) && J(s2.order) === '["Renal","Cardiology"]', s2.afterSec + ' → ' + J(s2.order));
 chk('C84-5 adding something already covered adds nothing, and the list holds each video once',
@@ -163,7 +163,7 @@ const s4 = await p.evaluate(() => {
   cpAdd(_ob, { r: 'bnb', s: 'Cardiology' }); cpAdd(_ob, { r: 'bnb', s: 'Renal' });
   _ob.wkdayHrs = 1; _ob.wkendHrs = 1; _ob.reviewDays = 0;
   _ob.step = obSteps(_ob).indexOf('days'); renderOnboard();
-  out.noneYet = (document.body.innerText.match(/None yet\./g) || []).length;
+  out.noneYet = (document.body.innerText.match(/None yet\./g) || []).length;   // exams, review days and rest days on a date (C88)
   // add through the date picker
   __btn('[data-cpevadd="nbme"]').click(); PICK_CB('2026-12-12'); renderOnboard();   // a Saturday
   __btn('[data-cpevadd="nbme"]').click(); PICK_CB('2026-12-20'); renderOnboard();   // a Sunday, a rest day
@@ -198,7 +198,7 @@ const s4 = await p.evaluate(() => {
   return out;
 });
 chk('C84-16 practice exams and review days are added by date, each exam on the next form, with the form changeable',
-  s4.noneYet === 2 && J(s4.forms) === '["NBME 26","NBME 27"]' && s4.form2 === 'UWSA 1' && s4.afterExam === false && s4.reviewRow, J({ forms: s4.forms, form2: s4.form2, afterExam: s4.afterExam }));
+  s4.noneYet === 3 && J(s4.forms) === '["NBME 26","NBME 27"]' && s4.form2 === 'UWSA 1' && s4.afterExam === false && s4.reviewRow, J({ forms: s4.forms, form2: s4.form2, afterExam: s4.afterExam }));
 chk('C84-17 those days hold no videos, a rest-day exam included, and the pour skips them',
   s4.days.every(d => d.n === 0) && s4.days[0].nbme === 'NBME 26' && s4.days[1].nbme === 'UWSA 1' && s4.days[1].rest === false && s4.days[2].review === true && s4.contentHas === false, J(s4.days));
 chk('C84-18 an exam day stands out on the calendar, with its form, and the legend says what it is',
@@ -273,7 +273,7 @@ const s7 = await p.evaluate(() => {
   _ob.step = obSteps(_ob).length - 1; renderOnboard(); commitOnboard();
   toggleItems([SCHED.planItems[0].id], todayISO());
   const x = persistObj(); const m = mergeState(x, x);
-  const e = CHANGELOG.find(x => /Dedicated plan/.test(x.title)) || { title: '', items: [] };
+  const e = CHANGELOG.find(x => /^A Dedicated plan, for building/.test(x.title)) || { title: '', items: [] };
   return { same: JSON.stringify(m) === JSON.stringify(x), tick: !!m.vdone[SCHED.planItems[0].id], title: e.title, items: e.items.join(' ') };
 });
 chk('C84-28 a profile holding a fully custom plan merges with itself unchanged, fresh-pass checkmarks included', s7.same && s7.tick, '');
