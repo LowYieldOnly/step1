@@ -259,7 +259,7 @@ const s6 = await p.evaluate(() => {
 chk('C84-23 the plan keeps its list, days, choice and catalog edition',
   J(s6.fields) === J({ custom: true, picks: 2, events: 2, rewatch: true, made: true, catEd: '2026.2' }), J(s6.fields));
 chk('C84-24 Plan shows the list, watched videos and exam and review days, and none of the systems, resources or quizzes',
-  ['Your list', 'Add to your list', 'Videos you’ve already watched', 'Practice exams', 'Review days'].every(t => s6.cards.includes(t))
+  ['Your list', 'Add to your list', 'Videos you’ve already watched', 'Practice exams & review days', 'Rest days'].every(t => s6.cards.includes(t))
     && !s6.cards.some(t => /Video resources|study order|Quizzes|Videos in this plan/.test(t)) && s6.reflowed, J(s6.cards));
 chk('C84-25 editing through setup carries everything, the pass included',
   s6.edit.custom && s6.edit.picks === 1 && s6.edit.events === 2 && s6.edit.pass && s6.edit.steps && s6.kept.pass && s6.kept.made === '2026-12-02' && s6.kept.picks === 1, J({ edit: s6.edit, kept: s6.kept }));
@@ -303,7 +303,7 @@ const s8 = await p.evaluate(() => {
   const t0 = S._updatedAt; const tab = __btn('[data-cprtab]', b => !b.classList.contains('on')); tab.click();
   const det = document.querySelector('[data-cpopen]'); det.open = true; det.dispatchEvent(new Event('toggle'));
   out.browse = { same: S._updatedAt === t0, opened: Object.keys(CPOPEN).length > 0 };
-  // (d) exams inside the review buffer count toward it
+  // (d) no review buffer in a Dedicated plan (2026-12-04): a saved one is ignored, and each exam takes a study day
   const days = ev => { __setup('2026-12-02'); cpAdd(_ob, { r: 'bnb', s: 'Renal' }); _ob.reviewDays = 10; _ob.examISO = '2027-01-29';
     ev.forEach(iso => cpSetEvent(_ob, iso, 'nbme')); _ob.step = obSteps(_ob).length - 1; renderOnboard(); commitOnboard();
     return { content: SCHED.contentDates.length, review: SCHED.reviewDates.length, buf: SCHED.reviewDates.filter(iso => cpEvent(S.cfg, iso)).length }; };
@@ -313,9 +313,9 @@ const s8 = await p.evaluate(() => {
   __setup('2026-12-02'); cpAdd(_ob, { r: 'bnb', s: 'Renal' }); _ob.step = obSteps(_ob).length - 1; renderOnboard(); commitOnboard();
   S.cfg.off = { '2026-12-05': true }; cpSetEvent(S.cfg, '2026-12-05', 'nbme'); cpSetEvent(S.cfg, '2026-12-02', 'nbme'); reflow(); VIEW = 'today'; render();
   out.today = { offBtn: !!document.getElementById('offToday'), off5: !!S.cfg.off['2026-12-05'], nbme5: !!SCHED.dayMap['2026-12-05'].nbme };
-  // (f) a buffer day and a day off still offer an exam
+  // (f) a weekly rest day and a day off still offer an exam
   cpSetEvent(S.cfg, '2026-12-02', null); S.cfg.off['2026-12-08'] = true; S.cfg.reviewDays = 3; reflow();
-  const bufDay = SCHED.reviewDates[0]; CAL_SEL = bufDay; render();
+  const bufDay = '2026-12-06'; CAL_SEL = bufDay; render();   // a Sunday, the weekly rest day
   out.bufTool = !!document.querySelector('[data-cpset="' + bufDay + '|nbme"]');
   CAL_SEL = '2026-12-08'; render(); out.offTool = !!document.querySelector('[data-cpset="2026-12-08|nbme"]');
   // (g) a past review day you set still reads as one
@@ -350,11 +350,11 @@ chk('C84-31 "Skip them" goes by when a tick happened: this morning\'s, and one t
   s8.skip.setupN === s8.skip.built && s8.skip.done === 0 && s8.skip.first === '2026-12-02' && s8.skip.madeAt, J(s8.skip));
 chk('C84-32 a day-1 exam stays on the calendar after the day, with its score box', s8.day1.row && s8.day1.box, J(s8.day1));
 chk('C84-33 browsing the list in Plan doesn\'t save or sync', s8.browse.same && s8.browse.opened, J(s8.browse));
-chk('C84-34 exams inside the review buffer count toward it; one before it takes a study day',
-  s8.buf4.content === s8.buf0.content && s8.buf4.review === s8.buf0.review && s8.buf4.buf === 4 && s8.bufMid.content === s8.buf0.content - 1, J({ none: s8.buf0, inBuffer: s8.buf4, before: s8.bufMid }));
+chk('C84-34 no review buffer: a saved one is ignored, and each exam takes one study day from videos, wherever it is',
+  s8.buf0.review === 0 && s8.buf4.review === 0 && s8.buf4.content === s8.buf0.content - 4 && s8.bufMid.content === s8.buf0.content - 1, J({ none: s8.buf0, inBuffer: s8.buf4, before: s8.bufMid }));
 chk('C84-35 no "Take today off" on an exam day, and an exam on a day off clears the day off',
   !s8.today.offBtn && !s8.today.off5 && s8.today.nbme5, J(s8.today));
-chk('C84-36 a buffer day and a day off still offer a practice exam', s8.bufTool && s8.offTool, J({ buf: s8.bufTool, off: s8.offTool }));
+chk('C84-36 a weekly rest day and a day off still offer a practice exam', s8.bufTool && s8.offTool, J({ buf: s8.bufTool, off: s8.offTool }));
 chk('C84-37 a review day you set still reads as one after it passes', s8.pastReview, '');
 chk('C84-38 adding or moving onto a date that already has an exam or review day is refused', s8.taken.t10 === 'nbme' && s8.taken.has11, J(s8.taken));
 chk('C84-39 an exam day takes one score, even after its form is changed', !s8.once.box && s8.once.n === 1 && s8.once.says, J(s8.once));

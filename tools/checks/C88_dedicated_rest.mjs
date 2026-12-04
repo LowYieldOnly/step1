@@ -104,20 +104,18 @@ const s3 = await p.evaluate(() => {
   VIEW = 'adjust'; ADJ_VIEW = 'edit'; render(); __pick(day.iso); document.querySelector('[data-cpoffadd]').click();
   const d2 = SCHED.dayMap[day.iso]; out.after = d2.items.length; out.isOff = d2.off;
   out.same = SCHED.planItems.length === n0 && SCHED.days.reduce((a, d) => a + d.items.length, 0) === sched0;
-  // the review window at the end: the calendar offers Take this day off there too
-  const rv = SCHED.days.filter(d => d.review && !d.past && !d.cpEv).map(d => d.iso); out.rv = rv.length;
-  VIEW = 'plan'; CAL_SEL = rv[rv.length - 1]; render();
-  const b = document.getElementById('d_off'); out.btn = !!b; if (b) b.click();
-  out.rvOff = !!(S.cfg.off && S.cfg.off[rv[rv.length - 1]]);
-  // and in a unit's review days
+  // a Dedicated plan has no review window at the end (2026-12-04), even with a buffer saved
+  out.rv = SCHED.days.filter(d => d.review && !d.past && !d.cpEv).length;
+  // a unit's review days at the end: the calendar offers Take this day off, and it works
   __gi(); todayISO = () => '2026-12-04'; reflow(); const g = SCHED.days.filter(d => d.review && !d.past).map(d => d.iso);
-  VIEW = 'plan'; CAL_SEL = g[0]; render(); out.giBtn = !!document.getElementById('d_off');
+  VIEW = 'plan'; CAL_SEL = g[0]; render(); const b = document.getElementById('d_off'); out.giBtn = !!b; if (b) b.click();
+  out.giOff = !!(S.cfg.off && S.cfg.off[g[0]]);
   return out;
 });
 chk('C88-11 a rest day on a study day holds nothing; its videos move to other days, none lost',
   s3.had > 0 && s3.after === 0 && s3.isOff && s3.same, J(s3));
-chk('C88-12 a review-window day at the end can be taken off from the calendar (a Dedicated plan and a unit)',
-  s3.rv > 0 && s3.btn && s3.rvOff && s3.giBtn, J(s3));
+chk('C88-12 a review-window day at the end can be taken off from the calendar (a Dedicated plan has none now)',
+  s3.rv === 0 && s3.giBtn && s3.giOff, J(s3));
 
 // ---------- 4. an edit keeps the dates; sync; What's new ----------
 const s4 = await p.evaluate(() => {
