@@ -231,15 +231,15 @@ const rest=await p.evaluate(async()=>{
       try{render();await new Promise(r=>setTimeout(r,25));}catch(e){fails.push(v+'/'+m+': '+String(e).slice(0,90));}}
   setProgBy('videos');VIEW='today';
   let auditOK=false;
-  try{renderContentAudit();await new Promise(r=>setTimeout(r,220));
-    auditOK=document.body.innerText.includes('Nervous & Sensory');}catch(e){fails.push('audit: '+String(e).slice(0,90));}
+  try{VIEW='cmap';render();await new Promise(r=>setTimeout(r,220));
+    auditOK=(document.querySelector('#ca_root .cardhd')||{}).textContent.includes('Nervous & Sensory');}catch(e){fails.push('audit: '+String(e).slice(0,90));}
   VIEW='today';render();await new Promise(r=>setTimeout(r,40));
   const a=JSON.stringify(persistObj());
   const m1=JSON.stringify(mergeState(JSON.parse(a),JSON.parse(a)));
   return {fails,auditOK,idempotent:a===m1&&m1===JSON.stringify(mergeState(JSON.parse(m1),JSON.parse(a)))};
 });
 chk('C57-22 every view renders on a Nervous & Sensory plan', rest.fails.length===0, JSON.stringify(rest.fails));
-chk('C57-23 the content audit lists the block', rest.auditOK, '');
+chk('C57-23 the Content map opens on the block', rest.auditOK, '');
 chk('C57-24 mergeState(x,x) === x', rest.idempotent, '');
 
 // ---------- 10. mobile ----------

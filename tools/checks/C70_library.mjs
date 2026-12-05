@@ -47,9 +47,9 @@ const tabs = await p.evaluate(() => {
   return { m2, s1, gone: ['renderRapidRef', 'loadRapidRef', 'renderGrades', 'renderUWorld'].filter(f => typeof window[f] === 'function') };
 });
 const views = t => t.map(x => x.split('=')[0]);
-chk('C70-1 M2: Study, Stats, Plan and the Resource Library / Question IDs — no Grades, Rapid Reference, Questions or Checklist tab',
-  JSON.stringify(views(tabs.m2)) === JSON.stringify(['today', 'stats', 'adjust', 'checklist']) && tabs.m2[3] === 'checklist=Resource Library / Question IDs', JSON.stringify(tabs.m2));
-chk('C70-2 Step 1: the library replaces Questions and Rapid Reference', JSON.stringify(views(tabs.s1)) === JSON.stringify(['today', 'stats', 'checklist', 'adjust']), JSON.stringify(tabs.s1));
+chk('C70-1 M2: Study, Stats, Plan, the Resource Library / Question IDs and the Content map — no Grades, Rapid Reference, Questions or Checklist tab',
+  JSON.stringify(views(tabs.m2)) === JSON.stringify(['today', 'stats', 'adjust', 'checklist', 'cmap']) && tabs.m2[3] === 'checklist=Resource Library / Question IDs', JSON.stringify(tabs.m2));
+chk('C70-2 Step 1: the library replaces Questions and Rapid Reference (the Content map sits beside it)', JSON.stringify(views(tabs.s1)) === JSON.stringify(['today', 'stats', 'checklist', 'cmap', 'adjust']), JSON.stringify(tabs.s1));
 chk('C70-3 Rapid Reference, the grade placeholder and the Questions tab are gone from the code, and rapidref.json from the site',
   tabs.gone.length === 0 && !fs.existsSync(path.join(REPO, 'rapidref.json')) && !requests.some(u => /rapidref/.test(u)), JSON.stringify(tabs.gone));
 

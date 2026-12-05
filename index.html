@@ -755,19 +755,34 @@ b{color:var(--ink)}
 .pmc-t{font-size:16px;font-weight:650;color:var(--ink);letter-spacing:-.005em}
 .pmc-s{font-size:12.5px;color:var(--text-2);line-height:1.4}
 .pmc-arrow{flex:0 0 auto;font-size:22px;color:var(--faint);font-family:var(--mono)}
-/* content audit (leads) */
+/* content map (leads) */
 .ca-flag{border:1px solid color-mix(in srgb,var(--warning) 40%,transparent);background:var(--warning-bg);border-radius:11px;padding:11px 12px;margin:10px 0}
 .ca-flaghd{font-size:12.5px;font-weight:800;color:var(--warning);margin-bottom:7px}
 .ca-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink);padding:3px 0;line-height:1.35}
 .ca-row.mono{font-family:var(--mono);font-size:11px;color:var(--text-2);word-break:break-all}
 .ca-sc{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--faint);white-space:nowrap}
-.ca-wk{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
-.ca-wkhd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ca-intro{margin:-6px 0 14px;max-width:62ch}
+.ca-pick{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:13px;font-weight:700;color:var(--text-2)}
+.ca-pick select{flex:1;min-width:0;max-width:360px;background:var(--bg2);border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:10px 11px;font-size:15px;font-family:inherit}
+.ca-pick select:focus{outline:none;border-color:var(--phos);box-shadow:0 0 0 3px var(--phos-soft)}
+.ca-sum{cursor:pointer;list-style:none;user-select:none}
+.ca-sum::-webkit-details-marker{display:none}
+.ca-sum::before{content:"▸";display:inline-block;color:var(--faint);font-size:10px;margin-right:7px;transition:transform .12s ease}
+details[open]>.ca-sum::before{transform:rotate(90deg)}
+.ca-wk{border-top:1px solid var(--line);margin-top:10px;padding-top:2px}
+.ca-wkhd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:8px 0}
+.ca-wkhd::before{margin-right:-3px}
+.ca-wkhd:hover .ca-wklab{color:var(--phos)}
+.ca-wkb{padding:0 0 6px}
+.ca-now{font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--success);background:var(--success-bg);border-radius:6px;padding:2px 7px}
+.ca-gapct{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--warning)}
 .ca-wkn{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--phos);background:var(--phos-soft);border-radius:6px;padding:2px 8px}
 .ca-wklab{font-family:var(--font-display);font-weight:650;font-size:15px;color:var(--ink)}
 .ca-wkct{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--faint)}
-.ca-lects{background:var(--phos-soft);border-radius:8px;padding:9px 12px;margin:2px 0 10px}
-.ca-lecthd{font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--phos);margin-bottom:6px}
+.ca-lects{background:var(--phos-soft);border-radius:8px;padding:8px 12px;margin:2px 0 8px}
+.ca-lects>.ca-sum{padding:1px 0}
+details.ca-lects[open]>.ca-sum{margin-bottom:6px}
+.ca-lecthd{font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--phos)}
 .ca-lectgrp{display:grid;grid-template-columns:92px 1fr;gap:4px 10px;margin:6px 0;align-items:start}
 .ca-lectdisc{font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--phos);background:color-mix(in srgb,var(--phos) 14%,transparent);border-radius:5px;padding:2px 6px;justify-self:start;white-space:nowrap}
 .ca-lect{font-size:12.5px;color:var(--ink);line-height:1.5}
@@ -788,7 +803,8 @@ details.ca-resgrp[open]>.ca-reslab::before{transform:rotate(90deg)}
 .ca-cov{font-size:12.5px;color:var(--text-2);margin:8px 0 2px;line-height:1.5}
 .ca-cov b{color:var(--ink)}
 .ca-covnote{border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin:10px 0;font-size:12.5px}
-.ca-covnote .ca-flaghd{color:var(--ink)}
+.ca-covnote .ca-flaghd{color:var(--ink);display:inline}
+details.ca-covnote[open]>.ca-sum{margin-bottom:7px}
 .ca-covrow{padding:3px 0;line-height:1.45}
 .ca-covrow .ca-sc{margin-right:6px}
 details.ca-lc{margin:1px 0}
@@ -804,7 +820,8 @@ details.ca-lc{margin:1px 0}
 .ca-lcn{font-size:12px;color:var(--text-2);font-style:italic;margin:0 0 4px}
 .ca-lci{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink);padding:1px 0;line-height:1.4}
 .ca-lci .ca-sc{margin-left:auto}
-@media (max-width:520px){.ca-lectgrp{grid-template-columns:1fr;gap:3px}.ca-lectgrp+.ca-lectgrp{margin-top:10px}}
+@media (max-width:520px){.ca-lectgrp{grid-template-columns:1fr;gap:3px}.ca-lectgrp+.ca-lectgrp{margin-top:10px}
+  .ca-wkhd{gap:5px 8px}.ca-wkct{order:2}.ca-wklab{order:3;flex:0 0 100%;padding-left:15px}}
 /* rapid reference — collapsible section › video › topic › points */
 /* type=search keeps the phone keyboard's Search key, but its native × would sit
    next to ours — two clear buttons in one field */
@@ -3686,8 +3703,8 @@ function chrome(active){
   let tabs;
   if(S.active==="m1"){tabs=[["browse","Browse"],["daily","Daily"],["grades","Grades"],["progress","Progress"]];}
   else if(S.active==="stepd"||S.active==="m3"){tabs=[];}
-  else if(S.active==="nbme"){tabs=[["today","Study"],["stats","Stats"],["adjust","Plan"],["checklist","Resource Library / Question IDs"]];}
-  else{tabs=[["today","Study"],["stats","Stats"],["checklist","Resource Library / Question IDs"],["adjust","Plan"]];}
+  else if(S.active==="nbme"){tabs=[["today","Study"],["stats","Stats"],["adjust","Plan"],["checklist","Resource Library / Question IDs"],["cmap","Content map"]];}
+  else{tabs=[["today","Study"],["stats","Stats"],["checklist","Resource Library / Question IDs"],["cmap","Content map"],["adjust","Plan"]];}
   const nm=(S.active==="nbme"||S.active==="m1"||S.active==="stepd"||S.active==="m3")?"Home":hubName(S.active||"step1");
   return '<div class="topbar'+(tabs.length?'':' solo')+'">'+'<button class="brandbtn" id="brandBtn" title="Switch hub">‹ <span class="brandnm">'+escHTML(nm)+'</span></button>'
    +(tabs.length?'<div class="nav">'+tabs.map(t=>'<button class="navb '+(active===t[0]?"on":"")+'" data-view="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>':'')
@@ -3749,6 +3766,7 @@ function render(){
   else if(VIEW==="checklist"||VIEW==="uworld"||VIEW==="ref"||VIEW==="grades")renderChecklist();   // the last three were merged in or removed
   else if(VIEW==="stats")renderStats();
   else if(VIEW==="adjust")renderAdjust();
+  else if(VIEW==="cmap")renderContentMap();
   else renderToday();
   wireChrome();
 }
@@ -6703,11 +6721,17 @@ function doResetAll(){
     S.cfgs=snap.cfgs;S.active=snap.active;S.cfg=S.active?S.cfgs[S.active]:null;_prevSig=progressSig();save();
     if(S.cfg){reflow();render();}else renderWelcome();toast("Restored ✓");});
 }
-const BUILD="2026-12-05b";
+const BUILD="2026-12-05c";
 /* ---------- What's new (changelog) ----------
    Newest entry first. Bump the top entry's id whenever you add one and the
    pop-up shows once per person (tracked in synced settings.seenUpdate). */
 const CHANGELOG=[
+  {id:"2026-12-05c", date:"December 2026", title:"The Content map has its own tab", items:[
+    "The Content audit is now the Content map, a tab next to Resource Library / Question IDs.",
+    "It shows one unit at a time. Pick the unit from the dropdown; it opens on the one your plan is on.",
+    "Each week folds up, and so do its lectures and each resource. Tap to open. The week you’re in opens on its own, and whatever you open stays open.",
+    "Endocrine & Reproductive has its content-map PDF, now with UWorld Videos and Bootcamp.",
+  ]},
   {id:"2026-12-05b", date:"December 2026", title:"UWorld Videos and Bootcamp, back on your schedule", items:[
     "Plan → Video resources has switches for UWorld Videos and Bootcamp again: in every Brody unit, your own order and a custom schedule, and in setup.",
     "Turn one on and each video goes in the Brody week whose lecture teaches it, next to the B&B or Pathoma video on the same topic. That now includes GI and Endocrine & Reproductive.",
@@ -7107,7 +7131,7 @@ function openMenu(){
   const html='<div class="sheet"><div class="sheethd">Menu</div>'
     +(email?'<div class="mrow acctrow"><span class="acctlbl">Signed in</span><span class="acctml">'+escHTML(email)+'</span></div>':'')
     +(S.active==="nbme"?'<button class="mrow" data-m="pastunits">Your plans</button>':'')
-    +'<button class="mrow" data-m="audit">Content audit</button>'
+    +'<button class="mrow" data-m="audit">Content map</button>'
     +'<button class="mrow" data-m="backups">Backups &amp; version history</button>'
     +'<button class="mrow" data-m="updates">What’s new</button>'
     +'<button class="mrow" data-m="theme">'+(Theme.current()==="dark"?"Switch to light theme":"Switch to dark theme")+'</button>'
@@ -7128,7 +7152,9 @@ function menuAct(m){
   else if(m==="theme"){Theme.toggle();}
   else if(m==="signout"){confirmSignOut();}
   else if(m==="reset"){modalSheet({title:"Reset everything?",danger:true,okLabel:"Erase & start over",msg:"This erases EVERYTHING across both hubs — every checkmark, Anki check, note, self-assessment score, UWorld block, review flag, your streak, AND your saved plans (exam dates, systems, settings), here and in your synced account.\n\nYou’ll be taken back to the start to build a fresh plan. You’ll get one chance to undo.",onOk:doResetAll});}
-  else if(m==="audit"){renderContentAudit();}
+  else if(m==="audit"){   // the Content map is a tab in the M2 scheduler; elsewhere it opens on its own
+    if(S.cfg&&S.active!=="m1"&&S.active!=="m3"&&S.active!=="stepd"){VIEW="cmap";render();window.scrollTo(0,0);}
+    else{renderContentMap();wireChrome();}}
 }
 /* ---------- CONTENT AUDIT (content leads / admin, read-only) ----------
    A safety check on the Brody calendar mapping: shows the exact week-by-week
@@ -7150,7 +7176,7 @@ function loadCoverage(cb){
 function unitCoverage(id){return (COV_DATA&&COV_DATA.units&&COV_DATA.units[id])||null;}
 /* Content-map PDFs published beside the app (tools/generators/mk_mapping_pdf.mjs). A check
    fails if one is older than the mapping it describes, so a link here is never stale. */
-const CONTENT_MAPS={"msk-skin":"content-maps/msk-skin.pdf"};
+const CONTENT_MAPS={"msk-skin":"content-maps/msk-skin.pdf","endo-repro":"content-maps/endo-repro.pdf"};
 const COV_MARK={covered:"✓",partial:"½",gap:"✗",none:"—"};
 const COV_WORD={covered:"Covered",partial:"Partly covered",gap:"No resource teaches this",none:"Not board material"};
 function auditBlock(blk){
@@ -7489,65 +7515,90 @@ function renderM3Unit(sh,u){
   exMeasure();exOpenZoom();bindExZoomGestures();
 }
 
-function renderContentAudit(){
-  if(!catReady()){loadCatalog(()=>{if(document.getElementById("ca_root"))renderContentAudit();});
-    app.innerHTML=chrome("")+'<div class="wrap" id="ca_root"><p class="cfmsg">Loading the catalog…</p></div>';wireChrome();return;}
-  if(!COV_DATA&&!COV_ERR)loadCoverage(()=>{if(document.getElementById("ca_root"))renderContentAudit();});
+/* The Content map (the Content audit until 2026-12-05, when Dylan made it a tab beside the
+   Resource Library). One unit at a time, picked from a dropdown that opens on your plan's unit.
+   Its weeks fold up, and inside a week so do the lectures and each resource, so a unit reads as a
+   short list of weeks instead of one long page. What you open is kept (FOLDS) across re-renders
+   and tab switches. Only the week you're in, and a week hiding a defaulted video, start open. */
+let CMAP_UNIT=null;   // the unit picked in the dropdown; null = the one your plan is on
+function cmapUnitId(){
+  if(CMAP_UNIT&&brodyBlockById(CMAP_UNIT))return CMAP_UNIT;
+  const c=S.cfg,id=c&&c.brody?(c.brody===SEQ_ID?c.seqUnit:c.brody):null;
+  return (id&&brodyBlockById(id))?id:brodyCurrentBlockId();
+}
+function cmapOpen(k,def){return FOLDS[k]!=null?FOLDS[k]:!!def;}
+function cmapFold(cls,k,open,sum,inner){
+  return '<details class="'+cls+'" data-fold="'+escAttr(k)+'"'+(open?' open':'')+'><summary class="ca-sum">'+sum+'</summary>'+inner+'</details>';}
+function renderContentMap(){
+  const again=()=>{if(document.getElementById("ca_root"))renderKeepScroll(()=>{renderContentMap();wireChrome();});};
+  if(!catReady()){loadCatalog(again);
+    app.innerHTML=chrome("cmap")+'<div class="wrap" id="ca_root"><p class="cfmsg">Loading the catalog…</p></div>';return;}
+  if(!COV_DATA&&!COV_ERR)loadCoverage(again);
+  const blk=brodyBlockById(cmapUnitId()),id=blk.id,t=todayISO();
   const keyMap={};catVideos().forEach(v=>{keyMap[brodyKey(v)]=v;});
-  let body='<div class="wrap" id="ca_root"><button class="link pmback" id="ca_back">‹ Back</button><h1 class="pmhd">Content audit</h1>'
-    +'<p class="muted small" style="margin:-6px 0 18px;max-width:62ch">Read-only. For each Brody week you’ll see that week’s lectures, and beneath them the third-party videos and articles mapped to that week — so you can see exactly what’s scheduled where. Where a unit’s lecture coverage has been written, tap any lecture to see what teaches it, and the lectures no resource covers are listed up front. Spot something that looks off? Send it to Dylan; the map is edited in code.</p>';
-  BRODY_BLOCKS.forEach(blk=>{
-    const a=auditBlock(blk);const issues=a.unmapped.length+a.orphans.length+a.bcOrphans.length;
-    const cov=unitCoverage(blk.id);const pdf=CONTENT_MAPS[blk.id];
-    const nArt=a.weeks.reduce((n,w)=>n+w.vids.filter(v=>v.res==="uwlib").length,0);
-    body+='<div class="card"><div class="cardhd">'+escHTML(blk.name)+' <span class="pill">'+(a.total-nArt)+' videos'+(nArt?' · '+nArt+' articles':'')+'</span>'
-      +(pdf?'<a class="btn ghost sm" href="'+escAttr(pdf)+'" target="_blank" rel="noopener" style="margin-left:auto">Content map (PDF)</a>':'')
-      +'<button class="btn ghost sm" data-cacsv="'+escAttr(blk.id)+'"'+(pdf?'':' style="margin-left:auto"')+'>Export CSV</button></div>';
-    body+='<div class="status '+(issues?"warn":"ok")+'">'+(issues
-      ?('⚠ '+issues+' item'+(issues===1?"":"s")+' need attention — see below.')
-      :'✓ Every video is mapped to a week, and every mapping points at a real video. Nothing auto-defaulted.')+'</div>';
-    // Lecture coverage — the other half of the map: not "where does each video go" but
-    // "what teaches each lecture", including the lectures nothing in the resources teaches.
-    if(cov){const sm=cov.summary;
-      body+='<div class="ca-cov"><b>'+sm.total+' Brody lectures</b> — '+sm.covered+' covered'+(sm.partial?' · '+sm.partial+' partly':'')
-        +(sm.gap?' · '+sm.gap+' that no resource teaches':'')+(sm.none?' · '+sm.none+' not board material (PBL, PDRs, cases)':'')+'. Tap a lecture below to see what teaches it.</div>';
-      const flagged=cov.lectures.filter(l=>l.status==="gap"||l.status==="partial");
-      if(flagged.length)body+='<div class="ca-covnote"><div class="ca-flaghd">Gaps and partial coverage ('+flagged.length+')</div>'
-        +flagged.map(l=>'<div class="ca-covrow"><span class="ca-sc">Wk '+l.w+'</span><b>'+escHTML(l.title)+'</b> — '+escHTML(l.note||"")+'</div>').join('')+'</div>';
-    } else if(COV_DATA||COV_ERR)body+='<div class="ca-cov">Lecture-by-lecture coverage hasn’t been written for this unit yet — the week-level map below is complete, but which resource teaches each individual lecture isn’t recorded.</div>';
-    if(a.unmapped.length)body+='<div class="ca-flag"><div class="ca-flaghd">Not mapped to a week — dumped into the last week ('+a.unmapped.length+')</div>'
-      +a.unmapped.map(v=>'<div class="ca-row">'+resBadge(v.res)+'<span class="ca-sc">'+escHTML(v.sys)+' · '+escHTML(v.cat)+'</span>'+escHTML(v.name)+'</div>').join('')+'</div>';
-    if(a.orphans.length)body+='<div class="ca-flag"><div class="ca-flaghd">Orphaned mappings — video no longer in the catalog ('+a.orphans.length+')</div>'
-      +a.orphans.map(k=>'<div class="ca-row mono">'+escHTML(k)+'</div>').join('')+'</div>';
-    if(a.bcOrphans.length)body+='<div class="ca-flag"><div class="ca-flaghd">Orphaned Bootcamp sections ('+a.bcOrphans.length+')</div>'
-      +a.bcOrphans.map(k=>'<div class="ca-row mono">'+escHTML(k)+'</div>').join('')+'</div>';
-    a.weeks.forEach(w=>{
-      body+='<div class="ca-wk"><div class="ca-wkhd"><span class="ca-wkn">Week '+w.n+'</span><span class="ca-wklab">'+escHTML(w.label)+'</span><span class="ca-wkct">'+w.vids.length+' videos · '+fmtShort(w.start)+'</span></div>';
-      body+='<div class="ca-lects"><div class="ca-lecthd">Brody topics this week</div>';
-      if(w.lectures&&w.lectures.length){
-        const discOrder=[];const byDisc={};
-        w.lectures.forEach(l=>{const d=l.disc||"";if(!byDisc[d]){byDisc[d]=[];discOrder.push(d);}byDisc[d].push(l);});
-        discOrder.forEach(d=>{
-          body+='<div class="ca-lectgrp">'+(d?'<span class="ca-lectdisc">'+escHTML(d)+'</span>':'<span></span>')
-            +'<div class="ca-lecttopics">'+byDisc[d].map(l=>covLectHTML(cov,w.n,l,keyMap)).join('')+'</div></div>';});
-      } else body+='<div class="ca-lect muted">Not entered yet — the Brody topics for this week haven’t been added to the map.</div>';
-      body+='</div>';
-      const byRes={};w.vids.forEach(v=>{(byRes[v.res]=byRes[v.res]||[]).push(v);});
-      RES_ORDER.forEach(r=>{if(!byRes[r])return;
-        const hasDef=byRes[r].some(v=>!v.exp);   // auto-open a group that hides a flagged video
-        body+='<details class="ca-resgrp"'+(hasDef?' open':'')+'><summary class="ca-reslab">'+resBadge(r)+' '+escHTML(resLabel(r))+' <span class="ca-resct">'+byRes[r].length+'</span></summary>';
-        const byCat={};byRes[r].forEach(v=>{(byCat[v.cat]=byCat[v.cat]||[]).push(v);});
-        Object.keys(byCat).forEach(cat=>{
-          body+='<div class="ca-cat">'+(cat?'<div class="ca-catnm">'+escHTML(cat)+'</div>':'')
-            +byCat[cat].map(v=>'<div class="ca-v'+(v.exp?"":" def")+'">'+escHTML(v.name)+(v.exp?"":' <span class="ca-deftag">defaulted</span>')+'</div>').join('')+'</div>';});
-        body+='</details>';});
-      body+='</div>';});
-    body+='</div>';});
-  body+='</div>';
-  app.innerHTML=chrome("")+body;
-  const bk=document.getElementById("ca_back");if(bk)bk.onclick=()=>render();
+  const a=auditBlock(blk);const issues=a.unmapped.length+a.orphans.length+a.bcOrphans.length;
+  const cov=unitCoverage(id);const pdf=CONTENT_MAPS[id];
+  const nArtOf=vs=>vs.filter(v=>v.res==="uwlib").length;
+  const nArt=a.weeks.reduce((n,w)=>n+nArtOf(w.vids),0);
+  const counts=(n,na)=>(n-na)+' videos'+(na?' · '+na+' articles':'');
+  let body='<div class="wrap" id="ca_root"><h1 class="pmhd">Content map</h1>'
+    +'<p class="muted small ca-intro">Every third-party video and article in a Brody unit, under the week it’s scheduled, with that week’s lectures. Tap a week to open it. Read-only: spot something off? Send it to Dylan.</p>'
+    +'<label class="ca-pick"><span>Unit</span><select id="ca_unit">'
+    +BRODY_BLOCKS.map(b=>'<option value="'+escAttr(b.id)+'"'+(b.id===id?' selected':'')+'>'+escHTML(b.name)+'</option>').join('')+'</select></label>';
+  body+='<div class="card"><div class="cardhd">'+escHTML(blk.name)+' <span class="pill">'+counts(a.total,nArt)+'</span>'
+    +(pdf?'<a class="btn ghost sm" href="'+escAttr(pdf)+'" target="_blank" rel="noopener" style="margin-left:auto">Content map (PDF)</a>':'')
+    +'<button class="btn ghost sm" data-cacsv="'+escAttr(id)+'"'+(pdf?'':' style="margin-left:auto"')+'>Export CSV</button></div>';
+  body+='<div class="status '+(issues?"warn":"ok")+'">'+(issues
+    ?('⚠ '+issues+' item'+(issues===1?"":"s")+' need attention — see below.')
+    :'✓ Every video is mapped to a week, and every mapping points at a real video. Nothing auto-defaulted.')+'</div>';
+  // Lecture coverage — the other half of the map: not "where does each video go" but
+  // "what teaches each lecture", including the lectures nothing in the resources teaches.
+  if(cov){const sm=cov.summary;
+    body+='<div class="ca-cov"><b>'+sm.total+' Brody lectures</b> — '+sm.covered+' covered'+(sm.partial?' · '+sm.partial+' partly':'')
+      +(sm.gap?' · '+sm.gap+' that no resource teaches':'')+(sm.none?' · '+sm.none+' not board material (PBL, PDRs, cases)':'')+'. Open a week’s lectures and tap one to see what teaches it.</div>';
+    const flagged=cov.lectures.filter(l=>l.status==="gap"||l.status==="partial");
+    if(flagged.length){const k='cmap:'+id+':gaps';
+      body+=cmapFold('ca-covnote',k,cmapOpen(k,false),'<span class="ca-flaghd">Gaps and partial coverage</span> <span class="ca-resct">'+flagged.length+'</span>',
+        flagged.map(l=>'<div class="ca-covrow"><span class="ca-sc">Wk '+l.w+'</span><b>'+escHTML(l.title)+'</b> — '+escHTML(l.note||"")+'</div>').join(''));}
+  } else if(COV_DATA||COV_ERR)body+='<div class="ca-cov">Lecture-by-lecture coverage hasn’t been written for this unit yet — the week-level map below is complete, but which resource teaches each individual lecture isn’t recorded.</div>';
+  if(a.unmapped.length)body+='<div class="ca-flag"><div class="ca-flaghd">Not mapped to a week — dumped into the last week ('+a.unmapped.length+')</div>'
+    +a.unmapped.map(v=>'<div class="ca-row">'+resBadge(v.res)+'<span class="ca-sc">'+escHTML(v.sys)+' · '+escHTML(v.cat)+'</span>'+escHTML(v.name)+'</div>').join('')+'</div>';
+  if(a.orphans.length)body+='<div class="ca-flag"><div class="ca-flaghd">Orphaned mappings — video no longer in the catalog ('+a.orphans.length+')</div>'
+    +a.orphans.map(k=>'<div class="ca-row mono">'+escHTML(k)+'</div>').join('')+'</div>';
+  if(a.bcOrphans.length)body+='<div class="ca-flag"><div class="ca-flaghd">Orphaned Bootcamp sections ('+a.bcOrphans.length+')</div>'
+    +a.bcOrphans.map(k=>'<div class="ca-row mono">'+escHTML(k)+'</div>').join('')+'</div>';
+  a.weeks.forEach((w,i)=>{
+    const nx=a.weeks[i+1],now=t>=w.start&&(nx?t<nx.start:t<=blk.shelf);
+    const wk='cmap:'+id+':w'+w.n,hasDef=w.vids.some(v=>!v.exp);
+    // the lectures
+    let lec='';
+    if(w.lectures&&w.lectures.length){
+      const discOrder=[];const byDisc={};
+      w.lectures.forEach(l=>{const d=l.disc||"";if(!byDisc[d]){byDisc[d]=[];discOrder.push(d);}byDisc[d].push(l);});
+      discOrder.forEach(d=>{
+        lec+='<div class="ca-lectgrp">'+(d?'<span class="ca-lectdisc">'+escHTML(d)+'</span>':'<span></span>')
+          +'<div class="ca-lecttopics">'+byDisc[d].map(l=>covLectHTML(cov,w.n,l,keyMap)).join('')+'</div></div>';});
+    } else lec='<div class="ca-lect muted">Not entered yet — the Brody topics for this week haven’t been added to the map.</div>';
+    const wc=cov?cov.lectures.filter(l=>l.w===w.n&&(l.status==="gap"||l.status==="partial")).length:0;
+    const lk=wk+':lects';
+    let inner=cmapFold('ca-lects',lk,cmapOpen(lk,false),'<span class="ca-lecthd">Brody lectures this week</span> <span class="ca-resct">'+((w.lectures||[]).length)+'</span>'
+      +(wc?' <span class="ca-gapct">'+wc+' not fully covered</span>':''),lec);
+    // the resources
+    const byRes={};w.vids.forEach(v=>{(byRes[v.res]=byRes[v.res]||[]).push(v);});
+    RES_ORDER.forEach(r=>{if(!byRes[r])return;
+      const rk=wk+':'+r,def=byRes[r].some(v=>!v.exp);   // a group hiding a flagged video opens on its own
+      const byCat={};byRes[r].forEach(v=>{(byCat[v.cat]=byCat[v.cat]||[]).push(v);});
+      inner+='<details class="ca-resgrp" data-fold="'+escAttr(rk)+'"'+(cmapOpen(rk,def)?' open':'')+'><summary class="ca-reslab">'+resBadge(r)+' '+escHTML(resLabel(r))+' <span class="ca-resct">'+byRes[r].length+'</span></summary>'
+        +Object.keys(byCat).map(cat=>'<div class="ca-cat">'+(cat?'<div class="ca-catnm">'+escHTML(cat)+'</div>':'')
+          +byCat[cat].map(v=>'<div class="ca-v'+(v.exp?"":" def")+'">'+escHTML(v.name)+(v.exp?"":' <span class="ca-deftag">defaulted</span>')+'</div>').join('')+'</div>').join('')
+        +'</details>';});
+    body+='<details class="ca-wk" data-fold="'+escAttr(wk)+'"'+(cmapOpen(wk,now||hasDef)?' open':'')+'><summary class="ca-sum ca-wkhd"><span class="ca-wkn">Week '+w.n+'</span>'
+      +(now?'<span class="ca-now">This week</span>':'')+'<span class="ca-wklab">'+escHTML(w.label)+'</span>'
+      +'<span class="ca-wkct">'+counts(w.vids.length,nArtOf(w.vids))+' · '+fmtShort(w.start)+'</span></summary><div class="ca-wkb">'+inner+'</div></details>';});
+  body+='</div></div>';
+  app.innerHTML=chrome("cmap")+body;
+  const us=document.getElementById("ca_unit");if(us)us.onchange=()=>{CMAP_UNIT=us.value;renderContentMap();wireChrome();};
   document.querySelectorAll("[data-cacsv]").forEach(b=>b.onclick=()=>auditCSV(b.dataset.cacsv));
-  wireChrome();
 }
 /* One lecture in the audit. Without coverage data it is just the title; with it, a status
    mark and a tap-to-open list of what teaches it (and, for a gap, why nothing does). */
