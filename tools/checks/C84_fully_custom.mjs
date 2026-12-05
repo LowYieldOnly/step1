@@ -12,7 +12,8 @@
  *     Plan keeps each pass's checkmarks;
  *   - NBME practice exams and review days on chosen dates hold no videos, rest days included;
  *     they show on the calendar and can be added and removed from any future day, with undo;
- *     on and after an exam day its score can be logged into Step 1 Dedicated;
+ *     on and after an exam day its score can be logged with the plan's practice exams (DSCOPE,
+ *     shown in its Stats since Step 1 Dedicated folded into the plan, 2026-12-05);
  *   - the plan carries all of this through an edit, a fresh plan of another type drops it,
  *     and the other plan types and sync are unaffected;
  *   - What's new says so.
@@ -226,7 +227,7 @@ const s5 = await p.evaluate(() => {
   return out;
 });
 chk('C84-21 before an exam day there\'s nothing to log', s5.before, '');
-chk('C84-22 on the day, Study leads with the exam, and its score goes into Step 1 Dedicated',
+chk('C84-22 on the day, Study leads with the exam, and its score is logged with your practice exams',
   /^Practice exam/.test(s5.card[0]) && s5.rejected === 0 && J(s5.logged) === J([['UWSA 1', '2026-12-20', 66]]) && s5.after && s5.inDed, J({ card: s5.card, logged: s5.logged }));
 
 // ---------- 6. the plan, edits and other types ----------
@@ -365,7 +366,7 @@ chk('C84-41 setup offers daily AnKing tags', s8.anki, '');
 // ---------- 9. one Step date, a countdown and a tracker ----------
 const s9 = await p.evaluate(() => {
   const out = {};
-  // setup starts from the Step date already set in Step 1 Dedicated, and calls it that
+  // setup starts from the Step date already set, and calls it that
   __setup('2026-12-02'); S.settings.stepExamISO = '2027-03-05'; _ob.examISO = ''; _ob.step = 0; renderOnboard();
   document.querySelector('[data-oplan="exam"]').click(); document.querySelector('[data-oplan="custom"]').click();
   out.prefill = _ob.examISO;
@@ -386,10 +387,9 @@ const s9 = await p.evaluate(() => {
   todayISO = () => '2026-12-02'; reflow(); VIEW = 'adjust'; ADJ_VIEW = 'edit'; render();
   out.planLabel = /Step 1 date/.test(document.body.innerText);
   document.getElementById('f_exam').click(); PICK_CB('2027-03-12'); out.fromPlan = [S.cfg.examISO, S.settings.stepExamISO];
-  // Step 1 Dedicated: moving the date there moves the plan's
-  VIEW = 'today'; render(); document.getElementById('cp_stepd').click(); out.inHub = S.active;
-  document.getElementById('sd_date').click(); PICK_CB('2027-03-19');
-  out.fromHub = [S.cfgs.nbme.examISO, S.settings.stepExamISO];
+  // the tracker leads to the trends in Stats (the Step 1 Dedicated hub it used to open is gone)
+  VIEW = 'today'; render(); document.getElementById('cp_trends').click(); out.trends = [S.active, VIEW];
+  out.days = daysBetween(todayISO(), S.cfgs.nbme.examISO);
   renderWelcome(); out.home = [...document.querySelectorAll('.hubcard .hubsub')].map(e => e.textContent).filter(t => /days to Step 1/.test(t));
   // a Custom schedule leaves the Step date alone
   __base('2026-12-02'); S.settings.stepExamISO = '2027-03-19';
@@ -400,14 +400,14 @@ const s9 = await p.evaluate(() => {
   VIEW = 'today'; render(); out.plainTracker = !![...document.querySelectorAll('.cardhd')].find(e => /Step 1 tracker/.test(e.textContent));
   return out;
 });
-chk('C84-42 setup calls the date the Step 1 date, starts from the one set in Step 1 Dedicated, and building sets it there',
+chk('C84-42 setup calls the date the Step 1 date, starts from the one already set, and building sets it',
   s9.prefill === '2027-03-05' && s9.label && s9.built === '2027-02-26', J({ prefill: s9.prefill, built: s9.built }));
 chk('C84-43 Study counts down to Step 1 and tracks the next practice exam, the latest NBME and exams taken',
   /^86 days to Step 1/.test(s9.hero) && /10d Next exam NBME 26 · Dec 12/.test(s9.tracker) && /0\/2 Exams taken/.test(s9.tracker)
     && /63% Latest NBME/.test(s9.tracker2) && /1\/2 Exams taken/.test(s9.tracker2) && /26d Next exam NBME 27/.test(s9.tracker2), s9.hero + ' | ' + s9.tracker.slice(0, 120) + ' | ' + s9.tracker2.slice(0, 120));
-chk('C84-44 one Step date: changing it in Plan or in Step 1 Dedicated moves both, and the home screen agrees',
-  s9.planLabel && J(s9.fromPlan) === '["2027-03-12","2027-03-12"]' && s9.inHub === 'stepd' && J(s9.fromHub) === '["2027-03-19","2027-03-19"]' && s9.home.length === 2 && s9.home[0] === s9.home[1],
-  J({ plan: s9.fromPlan, hub: s9.fromHub, home: s9.home }));
+chk('C84-44 one Step date: changing it in Plan moves the Step date too; the tracker leads to Stats, and the home screen counts down once, to it',
+  s9.planLabel && J(s9.fromPlan) === '["2027-03-12","2027-03-12"]' && J(s9.trends) === '["nbme","stats"]' && s9.home.length === 1 && s9.home[0] === s9.days + ' days to Step 1',
+  J({ plan: s9.fromPlan, trends: s9.trends, home: s9.home, days: s9.days }));
 chk('C84-45 a Custom schedule keeps its own exam date and has no Step tracker',
   s9.plainLabel && s9.plainStep === '2027-03-19' && !s9.plainTracker, J({ step: s9.plainStep, tracker: s9.plainTracker }));
 

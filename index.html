@@ -322,6 +322,43 @@ b{color:var(--ink)}
 .apct{font-family:var(--mono);font-weight:700;font-size:14px}
 .adate{font-family:var(--mono);font-size:11px;color:var(--faint)}
 .alink{background:none;border:0;color:var(--faint);font-size:11px;cursor:pointer;padding:2px 4px;font-family:inherit}
+.alink.caedit{color:var(--phos);font-weight:700}
+.catabs{margin:2px 0 4px}
+.catabs .tog{padding:7px 12px;font-size:12.5px}
+.cawk{font-size:13px;line-height:1.5;color:var(--ink);margin:10px 0 4px}
+.catwrap{overflow-x:auto;margin:6px -4px 8px;padding:0 4px;-webkit-overflow-scrolling:touch}
+.catable{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:100%}
+.catable th,.catable td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-family:var(--mono);font-size:12px;color:var(--ink)}
+.catable thead th{font-family:var(--sans);font-size:11px;font-weight:700;color:var(--text-2);vertical-align:bottom;line-height:1.25}
+.catable thead th span{display:block;font-family:var(--mono);font-weight:500;font-size:10px;color:var(--faint)}
+.catable th[scope=row],.catable thead th:first-child{position:sticky;left:0;z-index:1;background:var(--panel);text-align:left;font-family:var(--sans);font-size:12.5px;font-weight:500;white-space:normal;min-width:128px;max-width:190px;line-height:1.3}
+.catable thead th:first-child{font-size:11px;font-weight:700;color:var(--text-2)}
+.catable tr.caall th,.catable tr.caall td{font-weight:700;color:var(--text-2);background:var(--bg2)}
+.catable tr.caall th[scope=row]{background:var(--bg2)}
+.catable td.lo{background:var(--warning-bg)}
+.catable td.nil{color:var(--faint)}
+.calo{color:var(--warning);margin-right:2px;font-size:10px}
+.casheet{max-width:520px}
+.cahint{margin:0 14px 8px}
+.casec{margin:0 6px;border-top:1px solid var(--line);padding:6px 8px}
+.casec>.ca-sum{font-size:13px;font-weight:700;color:var(--ink);padding:6px 0}
+.carow{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px;color:var(--ink)}
+.carow span{flex:1;min-width:0;line-height:1.3}
+.carow input{flex:0 0 74px;width:74px;background:var(--bg2);border:1px solid var(--line2);color:var(--ink);border-radius:9px;padding:8px 9px;font-size:15px;font-family:var(--mono);text-align:right}
+.carow input:focus,.caadd input:focus{outline:none;border-color:var(--phos);box-shadow:0 0 0 3px var(--phos-soft)}
+.caadd{display:flex;gap:8px;padding:6px 0 8px}
+.caadd input{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line2);color:var(--ink);border-radius:9px;padding:8px 9px;font-size:14px;font-family:inherit}
+.carow2{display:flex;gap:8px;padding:12px 14px 10px;border-top:1px solid var(--line);position:sticky;bottom:-8px;background:var(--surface-overlay)}
+.qbrow{padding:10px 0 9px;border-top:1px solid var(--line)}
+.qbhd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;color:var(--ink)}
+.qbhd span{font-family:var(--mono);font-size:12px;color:var(--text-2)}
+.qbspark{display:block;width:100%;height:auto;margin:6px 0 4px;overflow:visible}
+.qbspark .qbl{stroke:var(--phos);stroke-width:2;stroke-linecap:round}
+.qbspark .qbp{fill:var(--phos);stroke:var(--panel);stroke-width:1.5}
+.qbspark .qbhit{fill:transparent;cursor:default}
+.qbspark .qbbase{stroke:var(--line);stroke-width:1}
+.qbsplit{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--text-2)}
+.qbsplit b{color:var(--ink);font-family:var(--mono)}
 .alink:hover{color:var(--red)}
 .uwtop{display:flex;align-items:baseline;justify-content:space-between;margin:2px 0 10px}
 .uwbig{font-family:var(--mono);font-weight:700;font-size:26px;color:var(--phos)}
@@ -2261,9 +2298,11 @@ function cpDayHTML(row){
   if(row.nbme){const form=row.nbme.form||"NBME";const done=row.iso<=todayISO();
     const logged=assessList(DSCOPE).find(a=>a.dateISO===row.iso);   // one score per exam day, whatever the form is called now
     let h='<p class="muted small">'+escHTML(form)+' practice exam. No new videos this day.</p>';
-    if(logged)h+='<p class="small">Logged: <b>'+escHTML(String(logged.pct))+'%</b> on '+escHTML(logged.form||form)+', in Step 1 Dedicated.</p>';
+    if(logged){const na=Object.keys(logged.areas||{}).length;
+      h+='<p class="small">Logged: <b>'+escHTML(String(logged.pct))+'%</b> on '+escHTML(logged.form||form)+'. It’s in Stats with your other practice exams.</p>'
+        +'<div class="rowtools"><button type="button" class="btn ghost" data-caedit="'+escAttr(logged.id)+'">'+(na?('Content areas ('+na+')'):'Add content areas from your score report')+'</button></div>';}
     else if(done)h+='<div class="cpscore"><input type="number" id="cp_pct" min="0" max="100" step="1" inputmode="numeric" placeholder="Score %" aria-label="Score in percent"><button type="button" class="btn sm" id="cp_log" data-cplog="'+row.iso+'">Log score</button></div>'
-      +'<p class="muted small" style="margin:6px 0 0">Goes into Step 1 Dedicated with your other practice exams.</p>';
+      +'<p class="muted small" style="margin:6px 0 0">It joins your practice-exam trend in Stats.</p>';
     else h+='<p class="muted small">On the day you can log your score here.</p>';
     if(row.iso>=todayISO()){const r=cpRevDay(S.cfg,row.iso);
       if(r)h+='<p class="muted small">Review day after it: '+escHTML(fmtShort(r))+'.</p>';
@@ -2274,13 +2313,13 @@ function cpDayHTML(row){
   return '<p class="muted small">'+(after?('Review day after your '+escHTML((S.cfg.events[after]||{}).form||'practice exam')+' on '+escHTML(fmtShort(after))+'. No new videos: go through the exam, then questions, Anki and weak spots.')
       :'Review day. No new videos: questions, Anki and weak spots.')+'</p>'+uwDayBarHTML(row.iso,false)
     +(row.iso>=todayISO()?'<div class="rowtools"><button class="btn ghost" data-cpset="'+row.iso+'|">Not a review day</button></div>':'');}
-/* One Step date. A Dedicated plan's exam date is the Step 1 date the Step 1 Dedicated hub
-   counts down to (S.settings.stepExamISO): setting either sets both, so the plan, its Study
-   countdown, the hub and the home screen never disagree. */
+/* One Step date. A Dedicated plan's exam date is the Step 1 date (S.settings.stepExamISO, which
+   the Step 1 Command Center counts down to too): setting either sets both, so the plan, its Study
+   countdown and the home screen never disagree. */
 function cpSyncStepDate(iso){if(!iso)return;S.settings=S.settings||{};S.settings.stepExamISO=iso;
   const n=S.cfgs&&S.cfgs.nbme;if(isCustomPlan(n)&&n.examISO!==iso&&(!n.startISO||iso>n.startISO))n.examISO=iso;}
 /* The Step 1 tracker on a Dedicated plan's Study page: the next practice exam and how far
-   off it is, the latest score and its range, and the way into Step 1 Dedicated. */
+   off it is, the latest score and its range, and the way to the trends in Stats. */
 function cpTrackerHTML(){if(!isCustomPlan())return '';const c=S.cfg,t=todayISO();
   const next=cpEventDates(c,"nbme").find(iso=>iso>=t);const left=next?daysBetween(t,next):null;
   const list=assessList(DSCOPE);const la=list.length?list[list.length-1]:null;const v=readinessVerdict(la?la.pct:null);
@@ -2291,7 +2330,7 @@ function cpTrackerHTML(){if(!isCustomPlan())return '';const c=S.cfg,t=todayISO()
     +tile("Latest NBME",la?(la.pct+"%"):"—",la?v.cls:"",la?(la.form+" · "+fmtShort(la.dateISO)):"")
     +tile("Exams taken",planned.length?(taken+"/"+planned.length):String(list.length),"",planned.length?"of those you planned":"logged")
     +'</div><p class="muted small" style="margin:0 0 8px">'+(la?('Latest: '+escHTML(la.form)+' — '+escHTML(v.text)+'. '):'')+'Bands are common guidance, not guarantees; the trend matters more than any one score.</p>'
-    +'<button type="button" class="btn ghost" id="cp_stepd">Open Step 1 Dedicated</button></div>';}
+    +'<button type="button" class="btn ghost" id="cp_trends">See your trends in Stats</button></div>';}
 /* the two buttons a future day of a fully custom plan offers */
 function cpDayTools(iso,examOnly){if(!isCustomPlan()||iso<todayISO())return '';
   return '<button class="btn ghost" data-cpset="'+iso+'|nbme">Practice exam this day</button>'+(examOnly?'':'<button class="btn ghost" data-cpset="'+iso+'|review">Review day</button>');}
@@ -2307,7 +2346,7 @@ function bindCpDay(){
       ()=>{if(on)delete e.rev;else e.rev=true;save();reflow();render();});});
   const lg=document.getElementById("cp_log");if(lg)lg.onclick=()=>{const iso=lg.dataset.cplog;const e=cpEvent(S.cfg,iso);const inp=document.getElementById("cp_pct");
     const pct=parseFloat(inp&&inp.value);if(!e||isNaN(pct)||pct<0||pct>100){toast("Enter a % between 0 and 100");return;}
-    addAssessment({form:e.form||"Other",dateISO:iso,pct:pct},DSCOPE);toast("Score logged in Step 1 Dedicated ✓");render();};}
+    addAssessment({form:e.form||"Other",dateISO:iso,pct:pct},DSCOPE);toast("Score logged ✓");render();};}
 /* setup's "plan at a glance" for a fully custom plan */
 function cpPreviewHTML(ob){
   if(!catReady())return '<p class="muted small" style="margin:0">Loading the video catalog…</p>';
@@ -3719,6 +3758,7 @@ function wireChrome(){
   const bb=document.getElementById("brandBtn");if(bb)bb.onclick=renderWelcome;
   document.querySelectorAll("[data-goready]").forEach(b=>b.onclick=()=>{VIEW="stats";render();});
   document.querySelectorAll("[data-gostep]").forEach(b=>b.onclick=()=>{VIEW="step";render();});
+  document.querySelectorAll("[data-caedit]").forEach(b=>b.onclick=()=>openAreasSheet(b.dataset.caedit));
   scrollNavToActive();
   bindFolds();
 }
@@ -3753,7 +3793,7 @@ function renderKeepScroll(fn){
 function render(){
   if(S.active==="m1"){renderM1();return;}
   if(S.active==="m3"){renderM3();return;}
-  if(S.active==="stepd"){renderStepHub();return;}
+  if(S.active==="stepd"){leaveStepD();if(!S.active){renderWelcome();return;}}
   if(!S.cfg){renderWelcome();return;}
   if(!catReady()){loadCatalog();renderCatLoading();return;}   // fetch the video catalog before planning
   reflow();
@@ -4011,6 +4051,8 @@ function setAmbossTotal(n){setPracticeTotal("amboss",n);}
 function setScholarrxTotal(n){setPracticeTotal("scholarrx",n);}
 function setBnbqTotal(n){setPracticeTotal("bnbq",n);}
 function isPracticeSrc(src){return PRACTICE_KEYS.indexOf(src)>=0;}
+/* the systems a question block can be tagged with: a Dedicated plan covers everything */
+function logSystems(){return isCustomPlan()?SYS_ORDER_DEFAULT.slice():planSystems();}
 function practiceSrcOf(src){return isPracticeSrc(src)?src:"uworld";}
 /* the state slot for a source, created on demand so an older profile that
    predates a source reads as an empty log rather than throwing */
@@ -4025,7 +4067,7 @@ function practiceTotalOf(src){return practiceLog(src).total||"";}
 function practiceBankPlaceholder(src){const m=PRACTICE_SOURCES.find(o=>o.key===src);return (m&&m.bank)||"";}
 function practiceRollupOf(src,scope){scope=scope||S.active;
   const u=practiceLog(src);const blocks=u.blocks||{};
-  const mine=Object.keys(blocks).map(k=>blocks[k]).filter(b=>b&&b.hub===scope);
+  const mine=Object.keys(blocks).map(k=>blocks[k]).filter(b=>b&&(scope==="*"||b.hub===scope));   // "*": every hub (a Dedicated plan's Stats)
   let done=0,correct=0;const bySys={};
   mine.forEach(b=>{const q=+b.q||0,c=+b.correct||0;done+=q;correct+=c;
     if(b.test)return;   // a UWorld test's score counts in the totals, never in a subject (uwSetScore)
@@ -4083,7 +4125,7 @@ function weeklyGoalChip(){if(S.active!=="nbme")return '';const goal=qGoal();if(!
 /* inline quick-logger (Today). Feeds addUworldBlock / addAmbossBlock, so it
    flows into the weekly tally AND the Stats subject-confidence ratings. */
 function weeklyQuickLogHTML(dayISO){   // dayISO: log to that day (a Dedicated plan's day on Study); else today
-  const sysOpts=['<option value="">System…</option>'].concat(planSystems().map(s=>'<option'+(WQDRAFT.sys===s?' selected':'')+'>'+escHTML(s)+'</option>')).join('');
+  const sysOpts=['<option value="">System…</option>'].concat(logSystems().map(s=>'<option'+(WQDRAFT.sys===s?' selected':'')+'>'+escHTML(s)+'</option>')).join('');
   return '<div class="wqlog">'
     +'<select id="wq_src" class="wqsel" aria-label="source">'+practiceSrcOptions(WQDRAFT.src||"uworld")+'</select>'
     +'<select id="wq_sys" class="wqsel" aria-label="system">'+sysOpts+'</select>'
@@ -4162,11 +4204,11 @@ function scoreTrend(list){
   let svg='<svg viewBox="0 0 '+W+' '+H+'" class="pacesvg">';
   [65,70].forEach(t=>{if(t>=minY&&t<=maxY){const y=iy(t);svg+='<line x1="'+padL+'" y1="'+y.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+y.toFixed(1)+'" class="pgrid"/><text x="'+(padL-3)+'" y="'+(y+3).toFixed(1)+'" class="pax" text-anchor="end">'+t+'</text>';}});
   svg+='<polyline points="'+list.map((x,i)=>ix(i).toFixed(1)+","+iy(x.pct).toFixed(1)).join(" ")+'" class="pactual"/>';
-  list.forEach((x,i)=>{svg+='<circle cx="'+ix(i).toFixed(1)+'" cy="'+iy(x.pct).toFixed(1)+'" r="2.7" fill="var(--phos)"/>';});
+  list.forEach((x,i)=>{svg+='<circle cx="'+ix(i).toFixed(1)+'" cy="'+iy(x.pct).toFixed(1)+'" r="2.7" fill="var(--phos)"><title>'+escHTML(x.form+' · '+fmtShort(x.dateISO)+' · '+x.pct+'%')+'</title></circle>';});
   svg+='</svg>';return svg;
 }
 function uworldForm(){
-  const sysOpts=['<option value="">System (optional)…</option>'].concat(planSystems().map(s=>'<option'+(UDRAFT.sys===s?' selected':'')+'>'+s+'</option>')).join('');
+  const sysOpts=['<option value="">System (optional)…</option>'].concat(logSystems().map(s=>'<option'+(UDRAFT.sys===s?' selected':'')+'>'+s+'</option>')).join('');
   return '<div class="form2">'
     +'<label>Source<select id="u_src">'+practiceSrcOptions(UDRAFT.src||"uworld")+'</select></label>'
     +'<label>System<select id="u_sys">'+sysOpts+'</select></label>'
@@ -4207,9 +4249,9 @@ function practiceCard(){
     +(hasData?'<p class="muted small">Pick <b>'+escHTML(practiceSrcList())+'</b> on each block. Per-subject accuracy is in <b>Accuracy by subject</b> above.</p>':'<p class="muted small">Log a block and choose <b>'+escHTML(practiceSrcList())+'</b> — it flows straight into your accuracy by subject above.</p>')
     +'</div>';
 }
-function reviewCard(){
+function reviewCard(scope){
   const shaky=[];buildBacklog().forEach(it=>{if(isShaky(it.id))shaky.push(it);});
-  const weak=lowestSystems();
+  const weak=lowestSystems(scope);
   if(!shaky.length&&!weak.length)return '';
   let body='<div class="card soft"><div class="cardhd">Review queue'+(shaky.length?'<button class="hdreset" id="rst_flags" title="Clear every review flag">Reset</button>':'')+'</div>';
   if(weak.length)body+='<p class="muted small">Your lowest accuracy right now: '+weak.map(w=>escHTML(w.sys)+' <b>'+w.pct+'%</b>').join(', ')+'</p>';
@@ -4218,8 +4260,8 @@ function reviewCard(){
 }
 /* Accuracy by subject — combined accuracy per subject across every source.
    Answers "am I actually ready in this subject, or just doing questions?" */
-function confidenceCard(){
-  const list=subjectConfidence();
+function confidenceCard(scope){
+  const list=subjectConfidence(scope);
   if(!list.length)return '<div class="card"><div class="cardhd">Accuracy by subject</div>'
     +'<p class="muted small" style="margin-top:0">Log practice blocks with a <b>system</b> tagged and your accuracy per subject shows up here, weakest first. Nothing logged yet.</p></div>';
   const rated=list.filter(x=>x.rated).sort((a,b)=>a.pct-b.pct);
@@ -4234,7 +4276,7 @@ function confidenceCard(){
   if(pending.length)h+='<p class="muted small">Too few questions to show a percentage yet: '+pending.map(x=>escHTML(x.sys)+' <b>'+x.done+'</b>/'+CONF_MIN_Q).join(' · ')+'.</p>';
   return h+'</div>';
 }
-function readinessCards(){return S.active==="nbme"?brodyStatsCards():stepReadinessCards();}
+function readinessCards(){return S.active==="nbme"?(isCustomPlan()?dedStatsCards():brodyStatsCards()):stepReadinessCards();}
 /* Brody Stats — Subject confidence first, then the practice-question log that
    feeds it. NBME self-assessments live in the STEP dedicated hub, not here. */
 function brodyStatsCards(){
@@ -4395,7 +4437,10 @@ function clUpdateCounters(){
     if(k.length===1){const fl=document.querySelector('[data-clfill="'+k[0]+'"]');if(fl){fl.style.width=f2.p+'%';fl.style.background=f2.p>=100?'var(--success)':'';}}});
 }
 function renderStats(){
-  app.innerHTML=chrome("stats")+'<div class="wrap"><div class="cols"><div>'+videoCards()+pomoStatsCard()+'</div><div>'+uwTestStatsCard()+readinessCards()+'</div></div></div>';
+  // a Dedicated plan with no videos has no video progress to show: its exams lead instead
+  const cols=cpNoVideos()?[dedExamsCard()+dedAreasCard(),uwTestStatsCard()+dedQbankCard()+confidenceCard("*")+reviewCard("*")+pomoStatsCard()]
+    :[videoCards()+pomoStatsCard(),uwTestStatsCard()+readinessCards()];
+  app.innerHTML=chrome("stats")+'<div class="wrap"><div class="cols"><div>'+cols[0]+'</div><div>'+cols[1]+'</div></div></div>';
   bindReady();bindVlist();
 }
 function bindReady(){
@@ -4420,158 +4465,178 @@ function bindReady(){
   // hold the scroll: the toggle sits well down the page, and a full repaint would
   // otherwise snap you back to the top on every switch
   document.querySelectorAll("[data-progby]").forEach(b=>b.onclick=()=>{setProgBy(b.dataset.progby);renderKeepScroll(render);});
+  bindDedStats();
   wireChrome();
 }
 /* ============================================================
-   STEP DEDICATED TAB (Brody hub) — dedicated Step 1 prep.
-   Data is scoped to DSCOPE ("step1") so it stays separate from
-   block-phase (Brody/nbme) UWorld. AMBOSS is a new dedicated log.
+   DEDICATED PLAN — practice exams, content areas, question banks.
+   Practice-exam scores are scoped to DSCOPE ("step1"), as they were in the
+   Step 1 Dedicated hub this replaced (2026-12-05), so none were lost.
    ============================================================ */
 const DSCOPE="step1";
-let SRDRAFT={form:"NBME 28",dateISO:todayISO(),pct:"",estProb:""};
-/* One dedicated-hub qbank card per practice source. The DOM id prefix is pinned
-   per source rather than derived, so an existing card's element ids never shift
-   when a new source is added to the list. */
-const DQ_PFX={uworld:"su",amboss:"sa",scholarrx:"sx",bnbq:"sb"};
 /* "UWorld, AMBOSS, ScholarRx or Boards & Beyond" — built from the list so the
    copy can't fall out of step with what the dropdown actually offers. */
 function practiceSrcList(joiner){const l=PRACTICE_SOURCES.map(o=>o.label);
   return l.slice(0,-1).join(", ")+" "+(joiner||"or")+" "+l[l.length-1];}
-function dqPfx(src){return DQ_PFX[practiceSrcOf(src)]||("s_"+practiceSrcOf(src));}
-const DQ_DRAFTS={};
-function dqDraft(src){const k=practiceSrcOf(src);return DQ_DRAFTS[k]=DQ_DRAFTS[k]||{sys:"",q:"40",correct:""};}
-function dqSrcOfPfx(pfx){const m=PRACTICE_KEYS.find(k=>dqPfx(k)===pfx);return m||"uworld";}
-function stepScoreForm(){
+/* ---- a Dedicated plan's Stats (Dylan, 2026-12-05) ----
+   Practice exams and their trend; each exam's content areas lined up across exams; each
+   question bank's accuracy week by week, before dedicated and since; accuracy by subject over
+   every question logged, M2 included. */
+function dedStatsCards(){return dedExamsCard()+dedAreasCard()+dedQbankCard()+confidenceCard("*")+reviewCard("*");}
+let DXDRAFT={form:"NBME 26",dateISO:todayISO(),pct:"",estProb:""};
+function dxForm(){
   return '<div class="form2">'
-    +'<label>Form<select id="sr_form">'+NBME_FORMS.map(f=>'<option'+(SRDRAFT.form===f?' selected':'')+'>'+f+'</option>').join('')+'</select></label>'
-    +'<label>Date taken'+dateTriggerHTML("sr_date",SRDRAFT.dateISO,"Date")+'</label>'
-    +'<label>% correct<input id="sr_pct" type="number" inputmode="numeric" min="0" max="100" value="'+escAttr(SRDRAFT.pct)+'" placeholder="e.g. 72"></label>'
-    +'<label>Est. pass probability <span class="opt">(optional)</span><input id="sr_prob" type="number" inputmode="numeric" min="0" max="100" value="'+escAttr(SRDRAFT.estProb)+'" placeholder="%"></label>'
-    +'<button class="btn" id="sr_save">Save score</button></div>';
-}
-/* generic question-bank form + card, reused for dedicated UWorld and AMBOSS */
-function qbankForm(pfx,draft,total){
-  const sysOpts=['<option value="">System (optional)…</option>'].concat(SYS.map(x=>'<option'+(draft.sys===x?' selected':'')+'>'+x+'</option>')).join('');
-  return '<div class="form2">'
-    +'<label>System<select id="'+pfx+'_sys">'+sysOpts+'</select></label>'
-    +'<label>Questions<input id="'+pfx+'_q" type="number" inputmode="numeric" min="1" value="'+escAttr(draft.q)+'"></label>'
-    +'<label># correct<input id="'+pfx+'_c" type="number" inputmode="numeric" min="0" value="'+escAttr(draft.correct)+'" placeholder="in that block"></label>'
-    +'<label>Qbank size <span class="opt">(optional)</span><input id="'+pfx+'_total" type="number" inputmode="numeric" min="0" value="'+escAttr(total||"")+'" placeholder="e.g. 3300"></label>'
-    +'<button class="btn ghost" id="'+pfx+'_save">Log block</button></div>';
-}
-function qbankCard(title,pfx,roll,resetId){
-  const pctTxt=roll.pct!=null?roll.pct+'%':'—';const doneTxt=roll.done+(roll.total?(' / '+roll.total):'')+' Qs';
-  // overall progress through the bank (always shown once anything is logged)
-  const prog=roll.total?Math.min(100,Math.round(roll.done/roll.total*100)):null;
-  const progHtml=roll.done?('<div class="uwprog"><div class="uwproglab"><span><b>'+roll.done+'</b> questions done'+(roll.total?(' of '+roll.total):'')+'</span>'+(prog!=null?('<span>'+prog+'% of bank</span>'):'')+'</div>'+(prog!=null?('<div class="bartrack big"><div class="barfill" style="width:'+prog+'%"></div></div>'):'')+'</div>'):'';
-  // per-system accuracy — untagged blocks fall into an "Unspecified" bar, sorted last
-  let bars='';const sysList=Object.keys(roll.bySys).sort((a,b)=>{if(a==="Unspecified")return 1;if(b==="Unspecified")return -1;return (roll.bySys[a].pct||0)-(roll.bySys[b].pct||0);});
-  sysList.forEach(x=>{const e=roll.bySys[x];
-    bars+='<div class="bar"><div class="barlab">'+escHTML(x)+'</div><div class="bartrack"><div class="barfill" style="width:'+(e.pct||0)+'%"></div></div><div class="barpct">'+(e.pct==null?'—':e.pct+'%')+'</div></div>';});
-  const draft=dqDraft(dqSrcOfPfx(pfx));
-  return '<div class="card"><div class="cardhd">'+title+(roll.done?'<button class="hdreset" id="'+resetId+'">Reset</button>':'')+'</div>'
-    +'<div class="uwtop"><div class="uwbig">'+pctTxt+' <span>correct</span></div><div class="uwsub">'+doneTxt+'</div></div>'
-    +progHtml
-    +fold(pfx+"form","Log a block",qbankForm(pfx,draft,roll.total),roll.done===0)
-    +(bars?('<div class="uwhd">By system — accuracy</div><div class="bars">'+bars+'</div>'):'<p class="muted small">Log a block to start tracking per-system accuracy — pick the system on each block for a breakdown.</p>')
-    +'</div>';
-}
-/* Dedicated view blends the WHOLE semester: every UWorld/AMBOSS block from M2
-   (hub "nbme") plus dedicated (DSCOPE) rolls up per system, split by source so a
-   student can tell fresh dedicated accuracy from earlier M2 practice. This is the
-   weak-area signal — a semester of logged questions, not just the dedicated period. */
-function stepBlendAccuracy(){
-  const by={};
-  practiceLogs().forEach(log=>{const bl=(log&&log.blocks)||{};for(const k in bl){const b=bl[k];if(!b)continue;
-    const sys=b.sys||"Unspecified";if(sys==="Unspecified")continue;
-    const q=+b.q||0,c=+b.correct||0;const e=by[sys]=by[sys]||{done:0,correct:0,m2:0,ded:0};
-    e.done+=q;e.correct+=c;if(b.hub===DSCOPE)e.ded+=q;else e.m2+=q;}});
-  return Object.keys(by).map(s=>({sys:s,done:by[s].done,pct:by[s].done?Math.round(by[s].correct/by[s].done*100):null,m2:by[s].m2,ded:by[s].ded})).filter(x=>x.pct!=null);
-}
-/* combined practice-source totals across every hub — the dedicated headline snapshot */
-function stepBlendTotals(){let done=0,correct=0,m2=0,ded=0;
-  practiceLogs().forEach(log=>{const bl=(log&&log.blocks)||{};for(const k in bl){const b=bl[k];if(!b)continue;const q=+b.q||0;done+=q;correct+=+b.correct||0;if(b.hub===DSCOPE)ded+=q;else m2+=q;}});
-  return {done,correct,pct:done?Math.round(correct/done*100):null,m2,ded};}
-function stepFocusCard(){
-  const list=stepBlendAccuracy();
-  if(!list.length)return '<div class="card"><div class="cardhd">Where to focus</div><p class="muted small">Log practice blocks with a <b>system</b> tagged — in M2 all semester, or here — and your lowest-accuracy areas surface, weakest first. Every question you log during M2 counts toward this.</p></div>';
-  list.sort((a,b)=>(a.pct-b.pct)||(b.done-a.done));
-  // relative, not a pass mark: your own lowest systems, once there are enough to compare
-  const rated=list.filter(x=>x.done>=CONF_MIN_Q);
-  const weak=rated.length>=FOCUS_MIN_SYS?rated.slice(0,FOCUS_N):[];
-  const anyM2=list.some(x=>x.m2>0);
-  let h='<div class="card"><div class="cardhd">Where to focus</div>';
-  h+=weak.length
-    ? '<div class="status">Your lowest '+weak.length+' right now: '+weak.map(w=>escHTML(w.sys)+' <b>'+w.pct+'%</b>').join(' · ')+'. Worth prioritizing before your exam.</div>'
-    : '<div class="status ok">Log questions across at least '+FOCUS_MIN_SYS+' systems ('+CONF_MIN_Q+'+ each) and your lowest ones surface here.</div>';
-  h+='<div class="uwhd">Combined '+escHTML(PRACTICE_SOURCES.map(o=>o.label).join(' + '))+' · weakest first'+(anyM2?' · includes your M2 semester':'')+'</div><div class="bars">';
-  const focusSet=new Set(weak.map(w=>w.sys));
-  list.forEach(x=>{
-    const split=(x.m2>0&&x.ded>0)?(' <span class="srcsplit">'+x.m2+' M2·'+x.ded+' ded</span>'):(x.m2>0&&x.ded===0?' <span class="srcsplit">M2</span>':'');
-    h+='<div class="bar'+(focusSet.has(x.sys)?' focus':'')+'"><div class="barlab">'+escHTML(x.sys)+split+'</div><div class="bartrack"><div class="barfill" style="width:'+x.pct+'%"></div></div><div class="barpct">'+x.pct+'% <span class="muted small">('+x.done+')</span></div></div>';});
-  h+='</div>';
-  if(anyM2)h+='<p class="muted small"><b>M2</b> = logged during the block phase · <b>ded</b> = logged here in dedicated. Both count toward each system’s accuracy.</p>';
-  h+='</div>';return h;
-}
-function renderStepHub(){
-  S.settings=S.settings||{};const iso=S.settings.stepExamISO;
-  const left=iso?Math.max(0,daysBetween(todayISO(),iso)):null;
+    +'<label>Exam<select id="dx_form">'+NBME_FORMS.map(f=>'<option'+(DXDRAFT.form===f?' selected':'')+'>'+f+'</option>').join('')+'</select></label>'
+    +'<label>Date taken'+dateTriggerHTML("dx_date",DXDRAFT.dateISO,"Date")+'</label>'
+    +'<label>% correct<input id="dx_pct" type="number" inputmode="numeric" min="0" max="100" value="'+escAttr(DXDRAFT.pct)+'" placeholder="e.g. 72"></label>'
+    +'<label>Est. pass probability <span class="opt">(optional, from your report)</span><input id="dx_prob" type="number" inputmode="numeric" min="0" max="100" value="'+escAttr(DXDRAFT.estProb)+'" placeholder="%"></label>'
+    +'<button class="btn" id="dx_save">Save score</button></div>';}
+function dedExamsCard(){
   const list=assessList(DSCOPE);const la=list.length?list[list.length-1]:null;const v=readinessVerdict(la?la.pct:null);
-  const hero='<div class="hero"><div class="big">'+(left!=null?left:"—")+' <span>days to Step 1</span></div>'
-    +'<div class="sub">'+(iso?('Exam '+escHTML(fmtDate(iso))+' · <button class="link" id="sd_date">Change date</button>'):'<button class="link" id="sd_date">Set your exam date</button>')+'</div></div>';
-  // readiness snapshot — latest NBME plus the whole semester's practice accuracy and
-  // question count (M2 + dedicated blended), so the hub isn't empty on day one of dedicated
-  const blend=stepBlendTotals();
-  const rtile=(lab,val,cls,sub)=>'<div class="rtile '+(cls||"")+'"><div class="rtile-v">'+val+'</div><div class="rtile-l">'+lab+(sub?'<span class="rtile-s">'+sub+'</span>':'')+'</div></div>';
-  const snap='<div class="readysnap">'
-    +rtile("Latest NBME",la?la.pct+"%":"—",la?v.cls:"")
-    +rtile("Practice",blend.pct!=null?blend.pct+"%":"—","",blend.m2>0?"incl. M2":"")
-    +rtile("Questions",blend.done||"—","",blend.m2>0?(blend.m2+" M2 · "+blend.ded+" ded"):"")
-    +'</div>';
-  let colA='';
-  colA+='<div class="card"><div class="cardhd">NBME self-assessments'+(list.length?'<button class="hdreset" id="sst_scores">Reset</button>':'')+'</div>'
-    +'<div class="status '+v.cls+'">'+(la?('Latest: <b>'+la.pct+'%</b> on '+escHTML(la.form)+' ('+fmtShort(la.dateISO)+') — '+v.text+'.'):'No self-assessment logged yet. Your NBME forms are the single best predictor of your Step score.')+'</div>'
-    +(list.length>=2?scoreTrend(list)+'<div class="placeleg"><span class="pl pl-a">Your scores</span></div>':'')
-    +fold("sscoreform","Log a score",stepScoreForm(),!list.length)
-    +(list.length?('<div class="uwhd">Logged scores</div><div class="alist">'+list.slice().reverse().map(x=>{const vv=readinessVerdict(x.pct);return '<div class="arow"><span class="adot '+vv.cls+'"></span><span class="aform">'+escHTML(x.form)+'</span><span class="apct">'+x.pct+'%</span><span class="adate">'+fmtShort(x.dateISO)+'</span><button class="alink" data-sdel="'+escAttr(x.id)+'">remove</button></div>';}).join('')+'</div>'):'')
-    +'<p class="muted small">Bands (65 / 70) are common guidance, not guarantees — trend matters more than any one score.</p></div>';
-  let colB='';
-  PRACTICE_SOURCES.forEach(o=>{colB+=qbankCard(o.key==="uworld"?"UWorld — dedicated":o.label,dqPfx(o.key),practiceRollupOf(o.key,DSCOPE),"sst_"+dqPfx(o.key));});
-  app.innerHTML=chrome("")+'<div class="wrap">'+hero+snap+stepFocusCard()+'<div class="cols"><div>'+colA+'</div><div>'+colB+'</div></div></div>';
-  bindStep();
-  const sd=document.getElementById("sd_date");if(sd)sd.onclick=()=>openDatePicker({value:iso||"",min:todayISO(),title:"Step 1 exam date",onPick:(d)=>{S.settings.stepExamISO=d;cpSyncStepDate(d);save();render();}});
-}
-function bindQbank(pfx,draft,addFn,totalFn){
-  const sy=document.getElementById(pfx+"_sys");if(sy)sy.onchange=()=>{draft.sys=sy.value;};
-  const q=document.getElementById(pfx+"_q");if(q)q.onchange=()=>{draft.q=q.value;};
-  const c=document.getElementById(pfx+"_c");if(c)c.onchange=()=>{draft.correct=c.value;};
-  const t=document.getElementById(pfx+"_total");if(t)t.onchange=()=>{const n=parseInt(t.value,10);totalFn(isNaN(n)?0:n);};
-  const sv=document.getElementById(pfx+"_save");if(sv)sv.onclick=()=>{const qq=parseInt(q?q.value:draft.q,10),cc=parseInt(c?c.value:draft.correct,10);if(isNaN(qq)||qq<1){toast("How many questions in the block?");return;}if(isNaN(cc)||cc<0||cc>qq){toast("# correct can’t exceed the question count");return;}addFn({sys:(sy?sy.value:draft.sys),q:qq,correct:cc},DSCOPE);draft.q="40";draft.correct="";toast("Block logged ✓");render();};
-}
-function bindStep(){
-  const rf=document.getElementById("sr_form");if(rf)rf.onchange=()=>{SRDRAFT.form=rf.value;};
-  const rd=document.getElementById("sr_date");if(rd)rd.onclick=()=>openDatePicker({value:SRDRAFT.dateISO,title:"Date taken",onPick:(iso)=>{SRDRAFT.dateISO=iso;render();}});
-  const rp=document.getElementById("sr_pct");if(rp)rp.onchange=()=>{SRDRAFT.pct=rp.value;};
-  const rpr=document.getElementById("sr_prob");if(rpr)rpr.onchange=()=>{SRDRAFT.estProb=rpr.value;};
-  const rs=document.getElementById("sr_save");if(rs)rs.onclick=()=>{const pct=parseFloat(rp?rp.value:SRDRAFT.pct);if(isNaN(pct)||pct<0||pct>100){toast("Enter a % between 0 and 100");return;}const prob=parseFloat(rpr?rpr.value:SRDRAFT.estProb);addAssessment({form:(rf?rf.value:SRDRAFT.form),dateISO:SRDRAFT.dateISO,pct:Math.round(pct),estProb:isNaN(prob)?null:Math.round(prob)},DSCOPE);SRDRAFT={form:(rf?rf.value:SRDRAFT.form),dateISO:todayISO(),pct:"",estProb:""};toast("Score logged ✓");render();};
-  document.querySelectorAll("[data-sdel]").forEach(b=>b.onclick=()=>{delAssessment(b.dataset.sdel);render();});
-  PRACTICE_SOURCES.forEach(o=>{const k=o.key;
-    bindQbank(dqPfx(k),dqDraft(k),(blk,sc)=>addPracticeBlock(k,blk,sc),n=>setPracticeTotal(k,n));});
-  const z1=document.getElementById("sst_scores");if(z1)z1.onclick=()=>confirmClear("Clear dedicated NBME scores?","Removes every dedicated Step self-assessment. You'll get one chance to undo.",()=>clearScopedAssess(DSCOPE));
-  const z2=document.getElementById("sst_uw");if(z2)z2.onclick=()=>confirmClear("Clear dedicated UWorld?","Removes every dedicated UWorld block. You'll get one chance to undo.",()=>clearScopedUworld(DSCOPE));
-  const z3=document.getElementById("sst_am");if(z3)z3.onclick=()=>confirmClear("Clear AMBOSS log?","Removes every AMBOSS block. You'll get one chance to undo.",clearAmboss);
-  PRACTICE_SOURCES.forEach(o=>{if(o.key==="uworld"||o.key==="amboss")return;   // those two have their own wording above
-    const z=document.getElementById("sst_"+dqPfx(o.key));
-    if(z)z.onclick=()=>confirmClear("Clear dedicated "+o.label+"?","Removes every dedicated "+o.label+" block. You'll get one chance to undo.",()=>clearScopedSrc(o.key,DSCOPE));});
-  wireChrome();
-}
-function clearScopedAssess(scope){const snap=Object.assign({},S.assessments);Object.keys(S.assessments||{}).forEach(k=>{if(S.assessments[k].hub===scope)delete S.assessments[k];});bumpReset();save();render();toastUndo("Dedicated scores cleared.",()=>{S.assessments=snap;save();render();});}
-function clearScopedUworld(scope){const snap=JSON.parse(JSON.stringify(S.uworld||{total:null,blocks:{}}));const bl=(S.uworld||{}).blocks||{};Object.keys(bl).forEach(k=>{if(bl[k].hub===scope)delete bl[k];});bumpReset();save();render();toastUndo("Dedicated UWorld cleared.",()=>{S.uworld=snap;save();render();});}
-function clearScopedSrc(src,scope){const k=practiceSrcOf(src),lab=practiceSrcLabel(k);
-  const snap=JSON.parse(JSON.stringify(practiceLog(k)));const bl=practiceLog(k).blocks;
-  Object.keys(bl).forEach(x=>{if(bl[x].hub===scope)delete bl[x];});bumpReset();save();render();
-  toastUndo("Dedicated "+lab+" cleared.",()=>{S[k]=snap;save();render();});}
-function clearScopedScholarrx(scope){clearScopedSrc("scholarrx",scope);}
+  let h='<div class="card"><div class="cardhd">Practice exams'+(list.length?'<button class="hdreset" id="dx_reset">Reset</button>':'')+'</div>'
+    +'<div class="status '+v.cls+'">'+(la?('Latest: <b>'+la.pct+'%</b> on '+escHTML(la.form)+' ('+fmtShort(la.dateISO)+') — '+escHTML(v.text)+'.')
+      :'No practice exam logged yet. Log each NBME, UWSA or Free 120 here, or on its exam day in Study.')+'</div>';
+  if(list.length>=2)h+=scoreTrend(list)+'<div class="placeleg"><span class="pl pl-a">Your scores</span></div>';
+  if(list.length)h+='<div class="alist">'+list.slice().reverse().map(x=>{const vv=readinessVerdict(x.pct),n=Object.keys(x.areas||{}).length;
+    return '<div class="arow"><span class="adot '+vv.cls+'"></span><span class="aform">'+escHTML(x.form)+'</span><span class="apct">'+x.pct+'%</span><span class="adate">'+fmtShort(x.dateISO)+'</span>'
+      +'<button class="alink caedit" data-caedit="'+escAttr(x.id)+'">'+(n?('areas · '+n):'+ areas')+'</button>'
+      +'<button class="alink" data-dxdel="'+escAttr(x.id)+'">remove</button></div>';}).join('')+'</div>';
+  h+=fold("dxform","Log a practice exam",dxForm(),!list.length);
+  return h+'<p class="muted small">Bands (65 / 70) are common guidance, not guarantees; the trend across several forms matters more than any one score.</p></div>';}
+function bindDedStats(){
+  const f=document.getElementById("dx_form");if(f)f.onchange=()=>{DXDRAFT.form=f.value;};
+  const d=document.getElementById("dx_date");if(d)d.onclick=()=>openDatePicker({value:DXDRAFT.dateISO,title:"Date taken",onPick:(iso)=>{DXDRAFT.dateISO=iso;render();}});
+  const pc=document.getElementById("dx_pct");if(pc)pc.onchange=()=>{DXDRAFT.pct=pc.value;};
+  const pr=document.getElementById("dx_prob");if(pr)pr.onchange=()=>{DXDRAFT.estProb=pr.value;};
+  const sv=document.getElementById("dx_save");if(sv)sv.onclick=()=>{const pct=parseFloat(pc?pc.value:DXDRAFT.pct);if(isNaN(pct)||pct<0||pct>100){toast("Enter a % between 0 and 100");return;}
+    const prob=parseFloat(pr?pr.value:DXDRAFT.estProb);
+    addAssessment({form:(f?f.value:DXDRAFT.form),dateISO:DXDRAFT.dateISO,pct:Math.round(pct),estProb:isNaN(prob)?null:Math.round(prob)},DSCOPE);
+    DXDRAFT={form:(f?f.value:DXDRAFT.form),dateISO:todayISO(),pct:"",estProb:""};toast("Score logged ✓");render();};
+  document.querySelectorAll("[data-dxdel]").forEach(b=>b.onclick=()=>{const id=b.dataset.dxdel,was=S.assessments&&S.assessments[id];if(!was)return;
+    delAssessment(id);render();toastUndo('Removed '+was.form+'.',()=>{S.assessments[id]=was;save();render();});});
+  const z=document.getElementById("dx_reset");if(z)z.onclick=()=>confirmClear("Clear your practice exams?","Removes every practice-exam score, and the content areas logged with them. You’ll get one chance to undo.",()=>clearScopedAssess(DSCOPE));
+  document.querySelectorAll("[data-cacat]").forEach(b=>b.onclick=()=>{CA_CAT=b.dataset.cacat;renderKeepScroll(render);});}
+
+/* NBME content areas across exams. Each NBME score report breaks the exam down by discipline,
+   system and competency; NBME's own portal shows them one exam at a time. Logged here per exam
+   (assessment.areas, "cat|name" → percent), they line up across exams. The names follow the
+   USMLE Step 1 content outline; an area a report names differently can be added under its own
+   name, and is offered again for every exam after. */
+const CA_CATS=[
+  {k:"d",label:"Discipline",areas:["Pathology","Physiology","Pharmacology","Biochemistry & Nutrition","Microbiology","Immunology","Gross Anatomy & Embryology","Histology & Cell Biology","Behavioral Sciences","Genetics"]},
+  {k:"s",label:"System",areas:["General Principles","Behavioral Health & Nervous Systems/Special Senses","Respiratory & Renal/Urinary Systems","Reproductive & Endocrine Systems","Blood & Lymphoreticular/Immune Systems","Multisystem Processes & Disorders","Musculoskeletal, Skin & Subcutaneous Tissue","Cardiovascular System","Gastrointestinal System","Biostatistics & Epidemiology/Population Health","Social Sciences: Communication and Ethics"]},
+  {k:"c",label:"Competency",areas:["Medical Knowledge: Applying Foundational Science Concepts","Patient Care: Diagnosis","Communication and Interpersonal Skills","Practice-based Learning & Improvement"]},
+];
+let CA_CAT="d";
+function caKey(cat,name){return cat+"|"+name;}
+function caSplit(k){const i=k.indexOf("|");return {cat:k.slice(0,i),name:k.slice(i+1)};}
+function caAreasOf(cat,extra){   // the outline's names, then any added since, in the order first used
+  const out=(CA_CATS.find(x=>x.k===cat)||{areas:[]}).areas.slice(),seen=new Set(out);
+  const add=n=>{if(n&&!seen.has(n)){seen.add(n);out.push(n);}};
+  assessList(DSCOPE).forEach(a=>Object.keys(a.areas||{}).forEach(k=>{const x=caSplit(k);if(x.cat===cat)add(x.name);}));
+  (extra||[]).forEach(add);return out;}
+function caExams(cat){return assessList(DSCOPE).filter(a=>a.areas&&Object.keys(a.areas).some(k=>caSplit(k).cat===cat));}
+function caDelta(d){return d>0?('▲ +'+d):(d<0?('▼ −'+(-d)):'0');}
+function dedAreasCard(){
+  const all=assessList(DSCOPE),cat=CA_CAT,def=CA_CATS.find(x=>x.k===cat)||CA_CATS[0];
+  let h='<div class="card"><div class="cardhd">Content areas across exams</div>';
+  if(!all.some(a=>a.areas&&Object.keys(a.areas).length)){
+    const la=all[all.length-1];
+    h+='<p class="muted small" style="margin-top:0">Each NBME score report breaks the exam down by discipline, system and competency, one exam at a time. Add those percentages for each exam and they line up here, so you can see which areas stay low from one exam to the next.</p>';
+    return h+(la?'<button class="btn ghost" data-caedit="'+escAttr(la.id)+'">Add content areas for '+escHTML(la.form)+'</button>':'<p class="muted small">Log a practice exam first.</p>')+'</div>';}
+  h+='<div class="togrow catabs">'+CA_CATS.map(x=>'<button type="button" class="tog '+(x.k===cat?'on':'')+'" data-cacat="'+x.k+'">'+x.label+'</button>').join('')+'</div>';
+  const ex=caExams(cat).slice(-6);
+  if(!ex.length)return h+'<p class="muted small">No '+def.label.toLowerCase()+' scores yet. Add them from a score report: tap <b>+ areas</b> beside an exam under Practice exams.</p></div>';
+  const rows=caAreasOf(cat).map(n=>{const k=caKey(cat,n);const vals=ex.map(a=>a.areas[k]==null?null:+a.areas[k]);
+    const got=vals.map((v,i)=>({v,i})).filter(x=>x.v!=null);if(!got.length)return null;
+    const last=got[got.length-1].v,first=got[0].v;
+    return {n,vals,last,delta:got.length>=2?last-first:null,seen:got.length,below:got.filter(x=>x.v<ex[x.i].pct).length,avg:got.reduce((t,x)=>t+x.v,0)/got.length};}).filter(Boolean);
+  rows.sort((a,b)=>(a.last-b.last)||(a.avg-b.avg));
+  const stuck=ex.length>=2?rows.filter(r=>r.seen>=2&&r.below===r.seen):[];
+  const gain=rows.filter(r=>r.delta!=null&&r.delta>=5).sort((a,b)=>b.delta-a.delta)[0];
+  h+='<p class="cawk">Lowest, by each area’s latest score: '+rows.slice(0,3).map(r=>escHTML(r.n)+' <b>'+r.last+'%</b>').join(' · ')+'.'
+    +(stuck.length?' Below your overall score on every exam: '+stuck.map(r=>escHTML(r.n)).join(', ')+'.':'')
+    +(gain?' Biggest gain: '+escHTML(gain.n)+' <b>+'+gain.delta+'</b>.':'')+'</p>';
+  const two=ex.length>=2;
+  h+='<div class="catwrap"><table class="catable"><thead><tr><th scope="col">'+escHTML(def.label)+'</th>'
+    +ex.map(a=>'<th scope="col" title="'+escAttr(a.form+' · '+fmtShort(a.dateISO)+' · overall '+a.pct+'%')+'">'+escHTML(a.form)+'<span>'+fmtShort(a.dateISO)+'</span></th>').join('')
+    +(two?'<th scope="col">Change</th>':'')+'</tr></thead><tbody>'
+    +'<tr class="caall"><th scope="row">Overall</th>'+ex.map(a=>'<td>'+a.pct+'</td>').join('')+(two?'<td>'+caDelta(ex[ex.length-1].pct-ex[0].pct)+'</td>':'')+'</tr>'
+    +rows.map(r=>'<tr><th scope="row">'+escHTML(r.n)+'</th>'
+      +r.vals.map((v,i)=>{if(v==null)return '<td class="nil">–</td>';const lo=v<ex[i].pct;
+        return '<td'+(lo?' class="lo"':'')+' title="'+escAttr(r.n+': '+v+'% on '+ex[i].form+(lo?(', below your overall '+ex[i].pct+'%'):''))+'">'+(lo?'<span class="calo" aria-label="below your overall">▾</span>':'')+v+'</td>';}).join('')
+      +(two?'<td>'+(r.delta==null?'–':caDelta(r.delta))+'</td>':'')+'</tr>').join('')
+    +'</tbody></table></div>';
+  return h+'<p class="muted small">Percent correct in each area, from your score reports. ▾ marks an area below your overall score on that exam. Each area is only a slice of the exam, so one form can swing; an area that stays low across exams is the one to work on.</p></div>';}
+
+/* the sheet that takes one exam's content areas */
+let CA_EDIT=null;
+function openAreasSheet(id){const a=(S.assessments||{})[id];if(!a)return;
+  CA_EDIT={id,vals:Object.assign({},a.areas||{}),extra:{d:[],s:[],c:[]},open:{d:true}};drawAreasSheet();}
+function closeAreasSheet(){CA_EDIT=null;const ov=document.getElementById("casheet");if(ov)ov.remove();}
+function drawAreasSheet(){const ed=CA_EDIT;const a=ed&&(S.assessments||{})[ed.id];if(!a){closeAreasSheet();return;}
+  let ov=document.getElementById("casheet");
+  if(!ov){ov=document.createElement("div");ov.className="overlay";ov.id="casheet";ov.onclick=e=>{if(e.target===ov)closeAreasSheet();};document.body.appendChild(ov);}
+  const sec=x=>{const names=caAreasOf(x.k,ed.extra[x.k].concat(Object.keys(ed.vals).map(caSplit).filter(y=>y.cat===x.k).map(y=>y.name)));
+    const filled=names.filter(n=>ed.vals[caKey(x.k,n)]!=null&&ed.vals[caKey(x.k,n)]!=="").length;
+    return '<details class="casec" data-casec="'+x.k+'"'+(ed.open[x.k]?' open':'')+'><summary class="ca-sum">'+escHTML(x.label)+' <span class="ca-resct">'+filled+' of '+names.length+'</span></summary>'
+      +names.map(n=>{const k=caKey(x.k,n),v=ed.vals[k];return '<label class="carow"><span>'+escHTML(n)+'</span><input type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="%" data-ca="'+escAttr(k)+'" value="'+(v==null?'':escAttr(String(v)))+'"></label>';}).join('')
+      +'<div class="caadd"><input type="text" maxlength="80" placeholder="An area named differently on your report" data-caaddin="'+x.k+'" aria-label="Another '+escAttr(x.label.toLowerCase())+' area"><button type="button" class="btn ghost sm" data-caadd="'+x.k+'">Add</button></div></details>';};
+  ov.innerHTML='<div class="sheet casheet"><div class="sheethd">Content areas · '+escHTML(a.form)+' · '+escHTML(fmtShort(a.dateISO))+'</div>'
+    +'<p class="muted small cahint">From your score report: your percent correct in each area (overall '+a.pct+'%). Leave out any your report doesn’t show.</p>'
+    +CA_CATS.map(sec).join('')
+    +'<div class="carow2"><button type="button" class="btn" id="ca_save">Save</button><button type="button" class="btn ghost" id="ca_cancel">Cancel</button></div></div>';
+  ov.querySelectorAll("[data-ca]").forEach(i=>i.oninput=()=>{ed.vals[i.dataset.ca]=i.value;});
+  ov.querySelectorAll("[data-casec]").forEach(d=>d.ontoggle=()=>{ed.open[d.dataset.casec]=d.open;});
+  ov.querySelectorAll("[data-caadd]").forEach(b=>b.onclick=()=>{const k=b.dataset.caadd,inp=ov.querySelector('[data-caaddin="'+k+'"]');const n=(inp&&inp.value||"").replace(/\s+/g," ").trim().replace(/\|/g,"/");
+    if(!n){toast("Type the area’s name as your report shows it");return;}
+    if(caAreasOf(k,ed.extra[k]).some(x=>x.toLowerCase()===n.toLowerCase())){toast("That area is already in the list");return;}
+    ed.extra[k].push(n);ed.open[k]=true;drawAreasSheet();const f=document.querySelector('[data-ca="'+CSS.escape(caKey(k,n))+'"]');if(f)f.focus();});
+  document.getElementById("ca_cancel").onclick=closeAreasSheet;
+  document.getElementById("ca_save").onclick=()=>{const out={};
+    for(const k of Object.keys(ed.vals)){const raw=String(ed.vals[k]==null?"":ed.vals[k]).trim();if(raw==="")continue;const v=Number(raw);
+      if(!isFinite(v)||v<0||v>100){const x=caSplit(k);toast(x.name+": enter a % between 0 and 100");return;}out[k]=Math.round(v);}
+    const was=a.areas?Object.assign({},a.areas):null;
+    if(Object.keys(out).length)a.areas=out;else delete a.areas;
+    save();closeAreasSheet();render();
+    toastUndo(Object.keys(out).length?('Content areas saved for '+a.form+'.'):('Content areas cleared for '+a.form+'.'),()=>{if(was)a.areas=was;else delete a.areas;save();render();});};}
+
+/* Question banks over time: every block logged, in M2 and in dedicated, week by week on one
+   scale, with what came before the plan began and since. One small line per bank. */
+function dedQbankCard(){
+  const c=S.cfg,start=c.startISO||todayISO(),t=todayISO();
+  const srcs=PRACTICE_SOURCES.map(o=>{const bl=Object.values(practiceLog(o.key).blocks||{}).filter(b=>b&&(+b.q||0)>0&&b.dateISO&&b.dateISO<=t);
+    const sum=f=>{let q=0,k=0;bl.filter(f).forEach(b=>{q+=+b.q||0;k+=+b.correct||0;});return {q,pct:q?Math.round(k/q*100):null};};
+    return {o,bl,all:sum(()=>true),before:sum(b=>b.dateISO<start),since:sum(b=>b.dateISO>=start)};}).filter(x=>x.all.q>0);
+  let h='<div class="card"><div class="cardhd">Question banks over time</div>';
+  if(!srcs.length)h+='<p class="muted small" style="margin-top:0">Log UWorld, AMBOSS or ScholarRx blocks, on Study each day or below, and each bank’s accuracy shows here week by week, before dedicated and since.</p>';
+  else{
+    const wkNow=weekStartISO(t),weeks=[];for(let i=9;i>=0;i--)weeks.push(isoFromDate(addDays(isoToDate(wkNow),-7*i)));
+    let series=srcs.map(x=>weeks.map(w=>{const end=isoFromDate(addDays(isoToDate(w),7));let q=0,k=0;
+      x.bl.forEach(b=>{if(b.dateISO>=w&&b.dateISO<end){q+=+b.q||0;k+=+b.correct||0;}});return {w,q,pct:q?Math.round(k/q*100):null};}));
+    while(weeks.length>1&&series.every(sr=>sr[0].q===0)){weeks.shift();series=series.map(sr=>sr.slice(1));}   // start at the first week with anything logged
+    const vals=[].concat(...series).filter(p=>p.pct!=null).map(p=>p.pct);
+    if(vals.length){let lo=Math.max(0,Math.floor((Math.min(...vals)-5)/10)*10),hi=Math.min(100,Math.ceil((Math.max(...vals)+5)/10)*10);
+      if(hi-lo<20){if(hi<=80)hi=lo+20;else lo=hi-20;}
+      h+='<p class="muted small" style="margin-top:0">Weekly accuracy since '+escHTML(fmtShort(weeks[0]))+', every bank on the same '+lo+'–'+hi+'% scale. “Before” is before your plan began on '+escHTML(fmtShort(start))+'.</p>';
+      srcs.forEach((x,i)=>{h+='<div class="qbrow"><div class="qbhd"><b>'+escHTML(x.o.label)+'</b><span>'+x.all.q+' Qs · '+x.all.pct+'%</span></div>'
+        +qbSpark(series[i],lo,hi,x.o.label)
+        +'<div class="qbsplit"><span>Before <b>'+(x.before.pct==null?'—':x.before.pct+'%')+'</b>'+(x.before.q?' · '+x.before.q+' Qs':'')+'</span>'
+        +'<span>Since <b>'+(x.since.pct==null?'—':x.since.pct+'%')+'</b>'+(x.since.q?' · '+x.since.q+' Qs':'')+'</span></div></div>';});}
+    else h+='<p class="muted small" style="margin-top:0">Nothing logged in the last 10 weeks.</p>';}
+  h+=fold("uwform","Log a block",uworldForm(),!srcs.length);
+  return h+'</div>';}
+function qbSpark(pts,lo,hi,label){
+  const W=300,H=46,pl=4,pr=4,pt=5,pb=5,n=pts.length;
+  const x=i=>pl+(n<=1?(W-pl-pr)/2:i/(n-1)*(W-pl-pr)),y=v=>pt+(1-(v-lo)/(hi-lo))*(H-pt-pb);
+  let svg='<svg class="qbspark" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+escAttr(label+' weekly accuracy')+'">'
+    +'<line class="qbbase" x1="'+pl+'" y1="'+(H-pb)+'" x2="'+(W-pr)+'" y2="'+(H-pb)+'"/>';
+  for(let i=1;i<n;i++)if(pts[i-1].pct!=null&&pts[i].pct!=null)svg+='<line class="qbl" x1="'+x(i-1).toFixed(1)+'" y1="'+y(pts[i-1].pct).toFixed(1)+'" x2="'+x(i).toFixed(1)+'" y2="'+y(pts[i].pct).toFixed(1)+'"/>';
+  pts.forEach((p,i)=>{if(p.pct==null)return;const tt='<title>'+escHTML(label+' · week of '+fmtShort(p.w)+': '+p.pct+'% of '+p.q+' Qs')+'</title>';
+    svg+='<circle class="qbp" cx="'+x(i).toFixed(1)+'" cy="'+y(p.pct).toFixed(1)+'" r="3">'+tt+'</circle>'
+      +'<circle class="qbhit" cx="'+x(i).toFixed(1)+'" cy="'+y(p.pct).toFixed(1)+'" r="11">'+tt+'</circle>';});
+  return svg+'</svg>';}
+function clearScopedAssess(scope){const snap=Object.assign({},S.assessments);Object.keys(S.assessments||{}).forEach(k=>{if(S.assessments[k].hub===scope)delete S.assessments[k];});bumpReset();save();render();toastUndo("Practice exams cleared.",()=>{S.assessments=snap;save();render();});}
 /* clear this hub's whole practice log — every source's blocks (M2) */
 function clearScopedPractice(scope){scope=scope||S.active;
   const snaps={};PRACTICE_KEYS.forEach(k=>{snaps[k]=JSON.parse(JSON.stringify(practiceLog(k)));});
@@ -4845,7 +4910,7 @@ function renderToday(){
   const bhb=document.getElementById("brodyHelpBtn");if(bhb)bhb.onclick=()=>showBrodyHelp(false);
   document.querySelectorAll("[data-cal]").forEach(b=>b.onclick=()=>{CAL_SEL=b.dataset.cal;render();});
   bindCpDay();
-  const csd=document.getElementById("cp_stepd");if(csd)csd.onclick=enterStepD;
+  const ctr=document.getElementById("cp_trends");if(ctr)ctr.onclick=()=>{VIEW="stats";render();window.scrollTo(0,0);};
   const psw=document.getElementById("planSwitch");if(psw)psw.onclick=openPastUnits;
 }
 function toggleShakyItems(ids){ids=realItemIds(ids||[]);if(!ids.length)return;const all=ids.every(isShaky);S.vshaky=S.vshaky||{};ids.forEach(id=>{if(all)delete S.vshaky[id];else S.vshaky[id]=true;});save();}
@@ -5549,15 +5614,12 @@ function m1HubCard(){
   return '<button class="hubcard set" data-m1enter="1"><div class="hubname">M1 Resource Hub</div>'
     +'<div class="hubsub">'+sub+'</div><div class="hubgo">Enter →</div></button>';
 }
-function enterStepD(){S.active="stepd";S.cfg=null;save();render();}
-function stepDHubCard(){
-  S.settings=S.settings||{};const iso=S.settings.stepExamISO;
-  const left=iso?Math.max(0,daysBetween(todayISO(),iso)):null;
-  const list=assessList(DSCOPE);const la=list.length?list[list.length-1]:null;
-  const sub=(left!=null)?(left+" days to Step 1"):(la?("Latest NBME "+la.pct+"%"):"Dedicated NBME · UWorld · AMBOSS · ScholarRx tracking");
-  return '<button class="hubcard set" data-stepd="1"><div class="hubname">Step 1 Dedicated</div>'
-    +'<div class="hubsub">'+escHTML(sub)+'</div><div class="hubgo">Enter →</div></button>';
-}
+/* Step 1 Dedicated was a hub of its own until 2026-12-05, when Dylan folded it into the Dedicated
+   plan: its scores, question logs and Step date were always shared with it (DSCOPE, stepExamISO),
+   and its Stats now show all of it. A profile still on the old hub lands in its M2 plan instead,
+   on Stats when that's a Dedicated plan; with no plan, on the home screen. */
+function leaveStepD(){const n=S.cfgs&&S.cfgs.nbme;
+  if(n){activate("nbme");VIEW=isCustomPlan(n)?"stats":"today";}else{S.active=null;S.cfg=null;}save();}
 function m1CourseStat(c){let t=0,d=0;c.collections.forEach(C=>C.sets.forEach(s=>s.bricks.forEach(b=>{t++;if(S.vdone[b.id])d++;})));return {total:t,done:d,pct:t?Math.round(d/t*100):0};}
 function m1Overall(){let t=0,d=0;if(M1DATA)M1DATA.courses.forEach(c=>c.collections.forEach(C=>C.sets.forEach(s=>s.bricks.forEach(b=>{t++;if(S.vdone[b.id])d++;}))));return {total:t,done:d,pct:t?Math.round(d/t*100):0};}
 function toggleM1(id){S.vdone=S.vdone||{};if(S.vdone[id])markUndone(id);
@@ -5992,14 +6054,13 @@ function renderWelcome(){
   if(S.active){S.active=null;S.cfg=null;save();}
   let body='<div class="welcome"><div class="wbrand">BRODY MODE</div>'
     +'<div class="wservire"><span>SERVIRE</span></div>'
-    +'<div class="hubs">'+hubCard("nbme")+m3HubCard()+m1HubCard()+stepDHubCard()+'</div>'
+    +'<div class="hubs">'+hubCard("nbme")+m3HubCard()+m1HubCard()+'</div>'
     +'<div class="wfoot">'+((Cloud.user&&Cloud.user.email)?('<div class="acct">Signed in as '+escHTML(Cloud.user.email)+'</div>'):'')+'<button class="wfootlink" id="w_about">Governing Body</button><button class="wfootlink" id="w_step1">Step 1 Command Center (legacy)</button><button class="wfootlink" id="w_restore">Restore a backup</button>'+((Cloud.user&&Cloud.user.email)?'<button class="wfootlink" id="w_signout">Sign out</button>':'')+'</div>'
     +'</div>';
   app.innerHTML='<div class="wrap welcomewrap">'+body+'</div>';
   document.querySelectorAll("[data-enter]").forEach(b=>b.onclick=()=>enterHub(b.dataset.enter));
   document.querySelectorAll("[data-setup]").forEach(b=>b.onclick=()=>startOnboard(b.dataset.setup));
   document.querySelectorAll("[data-m1enter]").forEach(b=>b.onclick=enterM1);
-  document.querySelectorAll("[data-stepd]").forEach(b=>b.onclick=enterStepD);
   document.querySelectorAll("[data-m3enter]").forEach(b=>b.onclick=enterM3);
   const wso=document.getElementById("w_signout");if(wso)wso.onclick=confirmSignOut;
   const ws=document.getElementById("w_step1");if(ws)ws.onclick=()=>enterHub("step1");
@@ -6721,11 +6782,17 @@ function doResetAll(){
     S.cfgs=snap.cfgs;S.active=snap.active;S.cfg=S.active?S.cfgs[S.active]:null;_prevSig=progressSig();save();
     if(S.cfg){reflow();render();}else renderWelcome();toast("Restored ✓");});
 }
-const BUILD="2026-12-05c";
+const BUILD="2026-12-05d";
 /* ---------- What's new (changelog) ----------
    Newest entry first. Bump the top entry's id whenever you add one and the
    pop-up shows once per person (tracked in synced settings.seenUpdate). */
 const CHANGELOG=[
+  {id:"2026-12-05d", date:"December 2026", title:"Step 1 Dedicated is now part of your Dedicated plan", items:[
+    "The separate Step 1 Dedicated hub is gone. What it tracked is in your Dedicated plan’s Stats, and everything you logged there is still there.",
+    "Practice exams: log each NBME, UWSA or Free 120 in Stats, or on its exam day in Study, and see the trend.",
+    "Content areas across exams: add the discipline, system and competency percentages from each NBME score report, and see which areas stay low from one exam to the next. NBME’s own portal shows one exam at a time.",
+    "Question banks over time: UWorld, AMBOSS and ScholarRx accuracy week by week, with what you did before dedicated and since.",
+  ]},
   {id:"2026-12-05c", date:"December 2026", title:"The Content map has its own tab", items:[
     "The Content audit is now the Content map, a tab next to Resource Library / Question IDs.",
     "It shows one unit at a time. Pick the unit from the dropdown; it opens on the one your plan is on.",

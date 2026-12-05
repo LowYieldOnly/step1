@@ -176,8 +176,9 @@ const sync = await p.evaluate(() => {
 });
 chk('C91-24 the picked unit and the folds aren’t saved to your account; mergeState(x,x) === x', sync.same && sync.idem, J(sync));
 
-const news = await p.evaluate(() => { const e = CHANGELOG.find(x => x.title === 'The Content map has its own tab'); return { e: !!e, latest: e && CHANGELOG[0] === e }; });
-chk('C91-25 What’s new says so', news.e && news.latest, J(news));
+// found by title: a later entry goes above it, and that mustn't fail this check
+const news = await p.evaluate(() => { const e = CHANGELOG.find(x => x.title === 'The Content map has its own tab'); return { e: !!e, items: e ? e.items.length : 0 }; });
+chk('C91-25 What’s new says so', news.e && news.items >= 3, J(news));
 
 // ---------- 9. phone ----------
 const m = await mobilePage();
