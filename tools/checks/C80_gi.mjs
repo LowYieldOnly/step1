@@ -1,8 +1,9 @@
 /* C80 · The GI, Nutrition & Multisystem Brody block (SYST 9500, Term 3, Nov 9 – Dec 11).
  *
- * The fifth block, and the first without Bootcamp: Bootcamp leaves the repertoire after
- * Musculoskeletal & Skin (Dylan, 2026-10-22), so the block carries noRes:["bootcamp"] —
- * none of Bootcamp's 229 GI videos is scheduled, and its switch isn't offered for the unit.
+ * The fifth block. Built without Bootcamp (it left the repertoire after MSK, Dylan 2026-10-22) or
+ * UWorld Videos; both came back as switches on 2026-12-05 (Dylan), off to start: Bootcamp's 229 GI
+ * videos by section, UWorld's 58 by the map. A plan holding a Bootcamp switch it was never shown
+ * (carried over from an earlier unit) starts with it off, once.
  *
  * Gastroenterology is the one system; "Nutrition and Multisystem" is lectures, served by
  * targeted includes: the sixteen cancer drugs Hematology & Renal excluded so they could land
@@ -31,6 +32,7 @@ await p.evaluate(() => { window.__mk = (opts) => {
     systems: blk.systems.slice(), brodyReviewDays: 3,
     brodyJoinWk: opts.join || 1, brodyJoinDate: blk.weeks[(opts.join || 1) - 1].start };
   if (opts.off) S.cfgs.nbme.contentOff = opts.off;
+  if (opts.bc) S.cfgs.nbme.bcBack = 1;   // a switch chosen since Bootcamp came back
   if (opts.ed !== null) S.cfgs.nbme.catEd = opts.ed || CAT_CURRENT_ED;   // a new plan is on the current catalog; null = a plan from before editions
   normalizeCfg(S.cfgs.nbme, 'nbme'); activate('nbme'); S.active = 'nbme'; VIEW = 'today';
   delete S.cfg.brodyPace; reflow();
@@ -51,7 +53,7 @@ const reg = await p.evaluate(() => {
 });
 chk('C80-1 the block is registered, named, and in shelf order (Endocrine & Reproductive follows it, C90)',
   reg.found && reg.name === 'GI, Nutrition & Multisystem' && reg.ids.includes('gi-multisystem') && reg.sorted && !reg.dupes, J(reg.ids));
-chk('C80-2 one system, Gastroenterology, and no Bootcamp (nor UWorld Videos, until they are mapped)', J(reg.systems) === '["Gastroenterology"]' && J(reg.noRes) === '["bootcamp","uwvid"]', J([reg.systems, reg.noRes]));
+chk('C80-2 one system, Gastroenterology; Bootcamp and UWorld Videos carried (behind their switches)', J(reg.systems) === '["Gastroenterology"]' && !(reg.noRes && reg.noRes.length), J([reg.systems, reg.noRes]));
 chk('C80-3 five weeks, each starting on a Monday, numbered 1-5',
   J(reg.starts) === '["2026-11-09","2026-11-16","2026-11-23","2026-11-30","2026-12-07"]' && reg.allMon && J(reg.ns) === '[1,2,3,4,5]', J(reg.starts));
 chk('C80-4 the exam is Friday 2026-12-11 (Exam 5)', reg.shelf === '2026-12-11' && reg.shelfDow === 5, reg.shelf);
@@ -72,19 +74,27 @@ const other = await p.evaluate(() => BRODY_BLOCKS.filter(b => b.id !== 'gi-multi
   const a = auditBlock(b); return { id: b.id, bad: a.unmapped.length + a.orphans.length + a.bcOrphans.length }; }));
 chk('C80-10 adding a fifth block left the others audit-clean', other.length >= 4 && other.every(o => o.bad === 0), J(other));
 
-// ---------- 3. no Bootcamp ----------
+// ---------- 3. Bootcamp, back behind its switch ----------
 const bc = await p.evaluate(() => {
-  window.__mk({});
+  window.__mk({});   // bootcamp:true in resources, but never shown on this unit: reset once
+  const reset = { on: !!S.cfg.resources.bootcamp, n: SCHED.planItems.filter(v => v.res === 'bootcamp').length, stamp: S.cfg.bcBack };
+  window.__mk({ bc: true });
+  const b = brodyBlockById('gi-multisystem'), sec = {};
+  SCHED.planItems.filter(v => v.res === 'bootcamp').forEach(v => { sec[v.sys + '|' + v.fa] = v.wk; });
+  const atWeek = Object.entries(sec).every(([k, w]) => b.bcWeek[k] === w);
+  const named = ['Esophagus', 'Large Intestine', 'Liver', 'Biliary System', 'Pancreas'].map(c => sec['Gastroenterology|' + c]);   // the tract, then liver and biliary, then pancreas
   const inPlan = SCHED.planItems.filter(v => v.res === 'bootcamp').length;
   const catGI = catVideos().filter(v => v.res === 'bootcamp' && v.sys === 'Gastroenterology').length;
   VIEW = 'adjust'; ADJ_VIEW = 'edit'; render();
   const editorOffers = !!document.querySelector('[data-res="bootcamp"]');
+  const uwOffers = !!document.querySelector('[data-res="uwvid"]');
   const others = BRODY_BLOCKS.filter(b => b.shelf < blk0Shelf()).map(b => blkHasRes(b, 'bootcamp'));   // the units before GI; none after it carries Bootcamp
   ADJ_VIEW = null; VIEW = 'today'; render();
-  return { inPlan, catGI, editorOffers, othersKeep: others.every(Boolean), resAttr: !!document.querySelector('[data-res]') || true };
+  return { reset, atWeek, named, inPlan, catGI, editorOffers, uwOffers, othersKeep: others.every(Boolean) };
 });
-chk('C80-11 with Bootcamp switched on, none of its ' + bc.catGI + ' GI videos is scheduled', bc.inPlan === 0 && bc.catGI > 200, J(bc));
-chk('C80-12 the Plan editor does not offer Bootcamp for this unit; the earlier units still carry it', !bc.editorOffers && bc.othersKeep, J(bc));
+chk('C80-11 switched on, all ' + bc.catGI + ' GI Bootcamp videos are scheduled, each at its section\'s week', bc.inPlan === bc.catGI && bc.catGI > 200 && bc.atWeek && J(bc.named) === '[1,1,2,2,3]', J(bc));
+chk('C80-11b a Bootcamp switch carried over unseen from an earlier unit is turned off, once, and schedules nothing', bc.reset.on === false && bc.reset.n === 0 && bc.reset.stamp === 1, J(bc.reset));
+chk('C80-12 the Plan editor offers Bootcamp and UWorld Videos for this unit; the earlier units still carry Bootcamp', bc.editorOffers && bc.uwOffers && bc.othersKeep, J(bc));
 
 // ---------- 4. the lectures from outside Gastroenterology ----------
 const inc = await p.evaluate(() => {
@@ -123,7 +133,7 @@ const sch = await p.evaluate(() => {
   const dayOf = {}; SCHED.days.forEach(d => d.items.forEach(i => dayOf[i.id] = d.iso));
   const b = brodyBlockById('gi-multisystem');
   return { n: SCHED.stats.totalItems, h: Math.round(SCHED.stats.totalMin / 6) / 10,
-    expect: catVideos().filter(v => !isArticle(v) && brodyInBlock(b, v)).length,
+    expect: catVideos().filter(v => !isArticle(v) && brodyInBlock(b, v) && ['bnb', 'pathoma', 'skpharm', 'skmicro'].includes(v.res)).length,   // the plan's resources
     placed: SCHED.planItems.filter(i => dayOf[i.id]).length,
     pace: SCHED.brodyPace, feasible: SCHED.stats.feasible, heavy: SCHED.weekLoad.filter(w => w.heavy).map(w => w.n),
     onOrAfterShelf: SCHED.planItems.filter(i => dayOf[i.id] && dayOf[i.id] >= b.shelf).length,

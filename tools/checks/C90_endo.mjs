@@ -1,8 +1,8 @@
 /* C90 · The Endocrine & Reproductive Brody block (SYST 9600, Term 3, Jan 4 – Jan 25, 2027).
  *
  * The sixth block (Dylan, 2026-12-05), from the M2 2026-2027 Term 3 calendar. Two systems,
- * Endocrinology and Reproductive; no Bootcamp (retired after MSK) and no UWorld Videos (picked
- * in Add videos, never scheduled on their own). Three teaching weeks after the winter break:
+ * Endocrinology and Reproductive. It went live without Bootcamp or UWorld Videos; both came back as
+ * switches the same day (Dylan, 2026-12-05), off to start: Bootcamp by section, UWorld by the map. Three teaching weeks after the winter break:
  * week 1 endocrine, week 2 MEN, the female tract and pregnancy, week 3 genetics, breast, the
  * male tract and the STIs. Extended Quizzes 12 and 13 (Fri Jan 8, Jan 15); Exam 6 Mon Jan 25.
  * Lectures outside the two systems are served by targeted includes: cytogenetics (B&B
@@ -28,6 +28,7 @@ await p.evaluate(() => { window.__mk = (opts) => {
     systems: blk.systems.slice(), brodyReviewDays: 3,
     brodyJoinWk: opts.join || 1, brodyJoinDate: blk.weeks[(opts.join || 1) - 1].start };
   if (opts.off) S.cfgs.nbme.contentOff = opts.off;
+  if (opts.bc) S.cfgs.nbme.bcBack = 1;   // a switch chosen since Bootcamp came back
   if (opts.ed !== null) S.cfgs.nbme.catEd = opts.ed || CAT_CURRENT_ED;
   normalizeCfg(S.cfgs.nbme, 'nbme'); activate('nbme'); S.active = 'nbme'; VIEW = 'today';
   delete S.cfg.brodyPace; reflow();
@@ -47,8 +48,8 @@ const reg = await p.evaluate(() => {
 });
 chk('C90-1 the block is registered, named, and last in shelf order',
   reg.found && reg.name === 'Endocrine & Reproductive' && reg.last === 'endo-repro' && reg.sorted && !reg.dupes, J(reg.ids));
-chk('C90-2 two systems, Endocrinology and Reproductive; no Bootcamp and no UWorld Videos',
-  J(reg.systems) === '["Endocrinology","Reproductive"]' && J(reg.noRes) === '["bootcamp","uwvid"]', J([reg.systems, reg.noRes]));
+chk('C90-2 two systems, Endocrinology and Reproductive; Bootcamp and UWorld Videos carried (behind their switches)',
+  J(reg.systems) === '["Endocrinology","Reproductive"]' && !(reg.noRes && reg.noRes.length), J([reg.systems, reg.noRes]));
 chk('C90-3 three weeks after the winter break, each starting on a Monday', J(reg.starts) === '["2027-01-04","2027-01-11","2027-01-18"]' && reg.allMon && J(reg.ns) === '[1,2,3]', J(reg.starts));
 chk('C90-4 the exam is Monday 2027-01-25 (Exam 6)', reg.shelf === '2027-01-25' && reg.shelfDow === 1, reg.shelf);
 chk('C90-5 two Friday checkpoints, Extended Quizzes 12 and 13', J(reg.cps) === '["2027-01-08","2027-01-15"]' && reg.cpDow.every(d => d === 5), J(reg.cps));
@@ -66,19 +67,27 @@ const other = await p.evaluate(() => BRODY_BLOCKS.filter(b => b.id !== 'endo-rep
   const a = auditBlock(b); return { id: b.id, bad: a.unmapped.length + a.orphans.length + a.bcOrphans.length }; }));
 chk('C90-10 adding a sixth block left the first five audit-clean', other.length === 5 && other.every(o => o.bad === 0), J(other));
 
-// ---------- 3. no Bootcamp, no UWorld Videos ----------
+// ---------- 3. Bootcamp and UWorld Videos, behind their switches ----------
 const nr = await p.evaluate(() => {
-  window.__mk({ res: { bootcamp: true, uwvid: true } });
+  window.__mk({ res: { bootcamp: true } });   // a Bootcamp switch never shown on this unit: reset once
+  const reset = { on: !!S.cfg.resources.bootcamp, n: SCHED.planItems.filter(v => v.res === 'bootcamp').length };
+  window.__mk({ res: { bootcamp: true, uwvid: true }, bc: true });
+  const b = brodyBlockById('endo-repro'), wkOf = n => (SCHED.planItems.find(v => v.name === n && (v.res === 'uwvid' || v.res === 'bootcamp')) || {}).wk;
+  const bcSec = {}; SCHED.planItems.filter(v => v.res === 'bootcamp').forEach(v => { bcSec[v.sys + '|' + v.fa] = v.wk; });
   const out = { bc: SCHED.planItems.filter(v => v.res === 'bootcamp').length, uw: SCHED.planItems.filter(v => v.res === 'uwvid').length,
     catBc: catVideos().filter(v => v.res === 'bootcamp' && ['Endocrinology', 'Reproductive'].includes(v.sys)).length,
-    catUw: catVideos().filter(v => v.res === 'uwvid' && ['Endocrinology', 'Reproductive'].includes(v.sys)).length };
+    catUw: catVideos().filter(v => v.res === 'uwvid' && ['Endocrinology', 'Reproductive'].includes(v.sys)).length, reset,
+    bcAtWeek: Object.entries(bcSec).every(([k, w]) => b.bcWeek[k] === w), endoBc: [...new Set(Object.entries(bcSec).filter(([k]) => k.startsWith('Endocrinology|')).map(([, w]) => w))],
+    uwWeeks: ['Sheehan syndrome', 'Graves disease', 'Normal labor', 'Placenta previa', 'Prostate cancer', 'Bacterial vaginosis'].map(wkOf) };
   VIEW = 'adjust'; ADJ_VIEW = 'edit'; render();
   out.bcBtn = !!document.querySelector('[data-res="bootcamp"]'); out.uwBtn = !!document.querySelector('[data-res="uwvid"]');
   out.addCard = [...document.querySelectorAll('.cardhd')].some(h => h.textContent === 'Add videos');
   ADJ_VIEW = null; VIEW = 'today'; render(); return out;
 });
-chk('C90-11 even switched on, none of its ' + nr.catBc + ' Bootcamp or ' + nr.catUw + ' UWorld videos is scheduled', nr.bc === 0 && nr.uw === 0 && nr.catBc > 150 && nr.catUw > 50, J(nr));
-chk('C90-12 Plan offers neither switch for this unit, and has Add videos for picking UWorld ones', !nr.bcBtn && !nr.uwBtn && nr.addCard, J(nr));
+chk('C90-11 switched on, all ' + nr.catBc + ' Bootcamp and ' + nr.catUw + ' UWorld videos are scheduled: Bootcamp by section (the endocrine ones week 1), UWorld beside its topic',
+  nr.bc === nr.catBc && nr.uw === nr.catUw && nr.catBc > 150 && nr.catUw > 50 && nr.bcAtWeek && J(nr.endoBc) === '[1]' && J(nr.uwWeeks) === '[1,1,2,2,3,3]', J(nr));
+chk('C90-12 Plan offers both switches and Add videos; a Bootcamp switch carried over unseen is turned off, once',
+  nr.bcBtn && nr.uwBtn && nr.addCard && nr.reset.on === false && nr.reset.n === 0, J({ b: nr.bcBtn, u: nr.uwBtn, reset: nr.reset }));
 
 // ---------- 4. the weeks ----------
 const wk = await p.evaluate(() => {
@@ -187,16 +196,22 @@ chk('C90-25 the current unit is GI through its Dec 11 exam, then this one to Jan
   roll['2026-12-11'] === 'gi-multisystem' && roll['2026-12-12'] === 'endo-repro' && roll['2027-01-04'] === 'endo-repro' && roll['2027-01-25'] === 'endo-repro', J(roll));
 const setup = await p.evaluate(() => {
   window.__mk({ today: '2026-12-05' });
+  S.cfgs = { step1: null, nbme: null }; S.cfg = null; S.active = null;   // a first plan: nothing carried over
   startOnboard('nbme', true); _ob.step = 0; renderOnboard();
   const plan = document.querySelector('[data-oplan="brody"]'); if (plan) plan.click();
   _ob.step = obSteps(_ob).indexOf('block'); renderOnboard();
   const chip = document.querySelector('[data-oblk="endo-repro"]'); const out = { chip: !!chip, label: chip ? chip.textContent : '' };
   if (chip) chip.click();
-  out.picked = _ob.brody; _ob.resources = { bnb: true, pathoma: true }; _ob.step = obSteps(_ob).length - 1; renderOnboard(); commitOnboard();
+  _ob.step = obSteps(_ob).indexOf('resources'); renderOnboard(); out.setupSw = ['bootcamp', 'uwvid'].map(k => !!document.querySelector('[data-ores="' + k + '"]'));
+  out.picked = _ob.brody; _ob.resources = { bnb: true, pathoma: true, bootcamp: true }; _ob.step = obSteps(_ob).length - 1; renderOnboard(); commitOnboard();
   const first = SCHED.days.find(d => d.items.length); out.first = first && first.iso; out.unit = S.cfg.brody;
+  normalizeCfg(S.cfgs.nbme, 'nbme'); reflow();   // and after the app next loads it
+  out.bcKept = !!S.cfg.resources.bootcamp && SCHED.planItems.some(v => v.res === 'bootcamp');
   return out;
 });
-chk('C90-26 setup offers it as a unit; made today, its videos start on Jan 4', setup.chip && setup.label === 'Endocrine & Reproductive' && setup.picked === 'endo-repro' && setup.unit === 'endo-repro' && setup.first === '2027-01-04', J(setup));
+chk('C90-26 setup offers it as a unit, with both switches; made today with Bootcamp on, it keeps Bootcamp, and its videos start on Jan 4',
+  setup.chip && setup.label === 'Endocrine & Reproductive' && setup.picked === 'endo-repro' && setup.unit === 'endo-repro' && setup.first === '2027-01-04'
+    && J(setup.setupSw) === '[true,true]' && setup.bcKept, J(setup));
 const late = await p.evaluate(() => {
   const b = brodyBlockById('endo-repro'); window.__mk({ today: b.weeks[1].start, join: 2 });
   const first = SCHED.days.find(d => d.items.length);

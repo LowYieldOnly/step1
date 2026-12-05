@@ -9,17 +9,19 @@
  * THE MAP is data/uworld-videos-map.txt, reviewed by Dylan: each video once, under the B&B
  * system and chapter it matches (that is the catalog's sys and cat), at the Brody week whose
  * lecture teaches it — beside the B&B, Pathoma, Sketchy or Library item on the same topic.
- *   HR1-4 / CP1-4 / NS1-3 / MSK1-3   a built unit's week
+ *   HR1-4 / CP1-4 / NS1-3 / MSK1-3 / GI1-5 / ER1-3   a built unit's week
  *   A+B                               both (Psychiatry: Brody's psych lecture in another unit,
  *                                     and Nervous & Sensory, which owns Psychiatry — as B&B's are)
- *   GI / T4E / T4R / M1 / IMM         no built unit yet; the catalog row is there, unscheduled
+ *   M1 / IMM                          no built unit yet; the catalog row is there, unscheduled
  *                                     in Brody plans until that unit is built
  * Catalog rows follow the map's order: system, then B&B's chapter order, then teaching order.
  * Runtimes are rounded to whole minutes, like every other resource.
  *
- * Writes catalog.json (the uwvid rows, replaced in full) and splices the four unit blocks in
+ * Writes catalog.json (the uwvid rows, replaced in full) and splices the six unit blocks in
  * index.html (their uwvid keys only, replaced in full), so a re-run is byte-identical.
- * The MSK and Neuro generators rebuild their blocks: run this after them, then mk_editions.js.
+ * The MSK, Neuro, GI and Endocrine & Reproductive generators rebuild their blocks: run this after
+ * them, then mk_editions.js. (GI and Endocrine & Reproductive were mapped 2026-12-05, when Dylan
+ * brought UWorld Videos back as a switch.)
  *
  *   node tools/generators/mk_uwvid.js
  */
@@ -34,8 +36,9 @@ const SRC = JSON.parse(fs.readFileSync(path.join(REPO, 'tools/generators/data/uw
 const MAP = fs.readFileSync(path.join(REPO, 'tools/generators/data/uworld-videos-map.txt'), 'utf8');
 
 const RES = 'uwvid';
-const UNITS = { HR: ['heme-renal', 'BRODY_HEME_RENAL'], CP: ['cardiopulm', 'BRODY_CARDIOPULM'], NS: ['neuro-sensory', 'BRODY_NEURO'], MSK: ['msk-skin', 'BRODY_MSK'] };
-const LATER = ['GI', 'T4E', 'T4R', 'M1', 'IMM'];
+const UNITS = { HR: ['heme-renal', 'BRODY_HEME_RENAL'], CP: ['cardiopulm', 'BRODY_CARDIOPULM'], NS: ['neuro-sensory', 'BRODY_NEURO'], MSK: ['msk-skin', 'BRODY_MSK'],
+  GI: ['gi-multisystem', 'BRODY_GI'], ER: ['endo-repro', 'BRODY_ENDO'] };
+const LATER = ['M1', 'IMM'];
 const K = v => v.res + '|' + v.sys + '|' + (v.cat || '') + '|' + v.name;
 const problems = [];
 
@@ -56,7 +59,7 @@ MAP.split('\n').forEach((ln, i) => {
   if (parts.length !== 3 || !sec) { problems.push('line ' + (i + 1) + ': expected "Title | home | note" under a heading'); return; }
   const [name, home] = parts;
   const homes = home.split('+').map(h => {
-    const m = h.match(/^(HR|CP|NS|MSK)(\d)$/);
+    const m = h.match(/^(HR|CP|NS|MSK|GI|ER)(\d)$/);
     if (m) return { code: m[1], week: +m[2] };
     if (LATER.includes(h)) return { later: h };
     problems.push('line ' + (i + 1) + ': unknown home "' + h + '"'); return null;
