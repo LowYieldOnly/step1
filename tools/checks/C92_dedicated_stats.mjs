@@ -266,7 +266,7 @@ const sync = await p.evaluate(() => {
   const remote = JSON.parse(a); remote.assessments[L[1].id].areas = { 'd|Genetics': 59 }; remote._updatedAt = Date.now() + 5;
   const merged = mergeState(JSON.parse(a), remote);
   const e = CHANGELOG.find(x => x.title === 'Step 1 Dedicated is now part of your Dedicated plan');
-  return { idem: a === m, kept: JSON.stringify(merged.assessments[L[0].id].areas), remote: JSON.stringify(merged.assessments[L[1].id].areas), news: !!e && CHANGELOG[0] === e };
+  return { idem: a === m, kept: JSON.stringify(merged.assessments[L[0].id].areas), remote: JSON.stringify(merged.assessments[L[1].id].areas), news: !!e && e.items.length >= 3 };   // found by title, wherever later entries put it
 });
 chk('C92-30 content areas sync: mergeState(x,x) === x, and an exam’s areas from another device arrive', sync.idem && sync.kept === J({ 'd|Pathology': 58, 's|Nervous System': 61 }) && sync.remote === J({ 'd|Genetics': 59 }), J(sync));
 chk('C92-31 What’s new says so', sync.news, '');
