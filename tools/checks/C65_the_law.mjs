@@ -22,7 +22,7 @@ const { page: p, errors, close } = await openApp();
 const { chk, report } = checker('The #1 law — lectures mapped, every resource video scheduled in its system');
 
 // GI is built after the law's retirement (2026-10-24): its lectures are mapped in mk_gi.js, with no coverage file
-const COVERAGE_PENDING = ['heme-renal', 'cardiopulm', 'neuro-sensory', 'gi-multisystem'];   // remove an id as its file lands
+const COVERAGE_PENDING = ['heme-renal', 'cardiopulm', 'neuro-sensory', 'gi-multisystem', 'endo-repro'];   // remove an id as its file lands
 
 const units = await p.evaluate(()=>BRODY_BLOCKS.map(b=>b.id));
 

@@ -239,6 +239,32 @@ const ITEMS = [
   ['bnb','Gastroenterology','GI Physiology','Gastrointestinal Hormones','physio'],
   ['bnb','Gastroenterology','GI Physiology','Bile','physio'],
   ['bnb','Gastroenterology','GI Physiology','Exocrine Pancreas','physio'],
+  // ---- Boards & Beyond · Endocrinology and Reproductive ----
+  // Normal structure and function only. Kept (untagged): Thyroid Hormone Synthesis & Labs and
+  // Glucagon & Hypoglycemia (the labs and the hypoglycemias are clinical), Contraceptives (drugs),
+  // the amenorrheas, and in Reproductive's embryology Errors in Morphogenesis, the Teratogens and
+  // Cleft Lip and Palate, which are malformations.
+  ['bnb','Endocrinology','Thyroid','Thyroid Anatomy & Physiology','physio'],
+  ['bnb','Endocrinology','Adrenals','Adrenal Glands','physio'],
+  ['bnb','Endocrinology','Pancreas','Insulin','physio'],
+  ['bnb','Endocrinology','Reproductive','Reproductive Hormones','physio'],
+  ['bnb','Endocrinology','Reproductive','Male Reproductive Hormones','physio'],
+  ['bnb','Endocrinology','Reproductive','Female Reproductive Hormones','physio'],
+  ['bnb','Endocrinology','Reproductive','Menstrual Cycle','physio'],
+  ['bnb','Endocrinology','Other Topics','Pituitary Anatomy & Physiology','physio'],
+  ['bnb','Endocrinology','Other Topics','Parathyroid Glands','physio'],
+  ['bnb','Endocrinology','Other Topics','Signaling Pathways','physio'],
+  ['bnb','Reproductive','Embryology','Embryonic Genes','embryo'],
+  ['bnb','Reproductive','Embryology','Embryogenesis','embryo'],
+  ['bnb','Reproductive','Embryology','Germ Layers','embryo'],
+  ['bnb','Reproductive','Embryology','Pharyngeal Arches','embryo'],
+  ['bnb','Reproductive','Embryology','Pharyngeal Pouches and Clefts','embryo'],
+  ['bnb','Reproductive','Embryology','Genital Embryology','embryo'],
+  ['bnb','Reproductive','Pregnancy','Spermatogenesis and Oogenesis','embryo'],
+  ['bnb','Reproductive','Pregnancy','Twins','embryo'],
+  ['bnb','Reproductive','Pregnancy','Placenta','physio'],
+  ['bnb','Reproductive','Pregnancy','Pregnancy','physio'],
+  ['bnb','Reproductive','Breast','Breast Tissue','hist'],
 
   // ---- UWorld Videos · the normal-structure-and-function videos ----
   // UWorld's videos are almost all disease. These are the few on normal anatomy, histology,
@@ -312,6 +338,7 @@ const UNITS = {
   'Nervous & Sensory': ['Neurology', 'Psychiatry', 'Ophthalmology'],
   'Musculoskeletal & Skin': ['Musculoskeletal', 'Dermatology'],
   'GI, Nutrition & Multisystem': ['Gastroenterology'],
+  'Endocrine & Reproductive': ['Endocrinology', 'Reproductive'],
 };
 const tagFor = v => { const r = RULES.find(rr => ruleHit(v, rr)); return r ? r.tag : (tagOf[K(v)] || null); };
 console.log(RULES.length + ' section rules + ' + ITEMS.length + ' per-item tags spliced into index.html');
