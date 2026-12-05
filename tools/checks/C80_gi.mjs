@@ -35,6 +35,7 @@ await p.evaluate(() => { window.__mk = (opts) => {
   normalizeCfg(S.cfgs.nbme, 'nbme'); activate('nbme'); S.active = 'nbme'; VIEW = 'today';
   delete S.cfg.brodyPace; reflow();
 };
+window.blk0Shelf = () => brodyBlockById('gi-multisystem').shelf;
 window.__hero = () => paceHero().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); });
 const J = o => JSON.stringify(o);
 
@@ -48,8 +49,8 @@ const reg = await p.evaluate(() => {
     last: ids[ids.length - 1], sorted: shelves.every((s, i) => i === 0 || shelves[i - 1] < s), dupes: ids.length !== new Set(ids).size, ids,
     lect: b && b.weeks.map(w => w.lectures.length), titled: b && b.weeks.every(w => w.lectures.every(l => l.title && l.disc)) };
 });
-chk('C80-1 the block is registered, named, and last in shelf order',
-  reg.found && reg.name === 'GI, Nutrition & Multisystem' && reg.last === 'gi-multisystem' && reg.sorted && !reg.dupes, J(reg.ids));
+chk('C80-1 the block is registered, named, and in shelf order (Endocrine & Reproductive follows it, C90)',
+  reg.found && reg.name === 'GI, Nutrition & Multisystem' && reg.ids.includes('gi-multisystem') && reg.sorted && !reg.dupes, J(reg.ids));
 chk('C80-2 one system, Gastroenterology, and no Bootcamp (nor UWorld Videos, until they are mapped)', J(reg.systems) === '["Gastroenterology"]' && J(reg.noRes) === '["bootcamp","uwvid"]', J([reg.systems, reg.noRes]));
 chk('C80-3 five weeks, each starting on a Monday, numbered 1-5',
   J(reg.starts) === '["2026-11-09","2026-11-16","2026-11-23","2026-11-30","2026-12-07"]' && reg.allMon && J(reg.ns) === '[1,2,3,4,5]', J(reg.starts));
@@ -69,7 +70,7 @@ chk('C80-9 weeks 1-4 carry the content; week 5 is laboratory medicine, nearly no
   audit.perWeek.slice(0, 4).every(n => n >= 10) && audit.perWeek[4] <= 3, J(audit.perWeek));
 const other = await p.evaluate(() => BRODY_BLOCKS.filter(b => b.id !== 'gi-multisystem').map(b => {
   const a = auditBlock(b); return { id: b.id, bad: a.unmapped.length + a.orphans.length + a.bcOrphans.length }; }));
-chk('C80-10 adding a fifth block left the first four audit-clean', other.length === 4 && other.every(o => o.bad === 0), J(other));
+chk('C80-10 adding a fifth block left the others audit-clean', other.length >= 4 && other.every(o => o.bad === 0), J(other));
 
 // ---------- 3. no Bootcamp ----------
 const bc = await p.evaluate(() => {
@@ -78,7 +79,7 @@ const bc = await p.evaluate(() => {
   const catGI = catVideos().filter(v => v.res === 'bootcamp' && v.sys === 'Gastroenterology').length;
   VIEW = 'adjust'; ADJ_VIEW = 'edit'; render();
   const editorOffers = !!document.querySelector('[data-res="bootcamp"]');
-  const others = BRODY_BLOCKS.filter(b => b.id !== 'gi-multisystem').map(b => blkHasRes(b, 'bootcamp'));
+  const others = BRODY_BLOCKS.filter(b => b.shelf < blk0Shelf()).map(b => blkHasRes(b, 'bootcamp'));   // the units before GI; none after it carries Bootcamp
   ADJ_VIEW = null; VIEW = 'today'; render();
   return { inPlan, catGI, editorOffers, othersKeep: others.every(Boolean), resAttr: !!document.querySelector('[data-res]') || true };
 });

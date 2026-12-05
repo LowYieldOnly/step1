@@ -92,7 +92,7 @@ const current = new Set(cat.videos.map(K));
    its edition) sees those rows under their old keys. So a block built after an edition also
    names each row as the older editions had it. Only those blocks: adding old keys to a block
    that was live before would change the plans already on it. */
-const BOTH_WAYS = ['BRODY_GI'];
+const BOTH_WAYS = ['BRODY_GI', 'BRODY_ENDO'];
 const revMap = {};                     // the current key → every older key of the same row
 Object.entries(keyMap).forEach(([o, c]) => { (revMap[c] = revMap[c] || []).push(o); });
 const dual = [];
