@@ -19,14 +19,12 @@ export const RETIRED = {
 };
 
 export const WAITING = {
-  'Endocrinology': { unit: 'Term 4 endocrine unit', from: null,
-    note: 'Term 4 calendar not supplied yet' },
-  'Reproductive': { unit: 'Term 4 reproductive unit', from: null,
-    note: 'Term 4 calendar not supplied yet' },
+  // Endocrinology and Reproductive: owned by Endocrine & Reproductive (SYST 9600, from
+  // 2027-01-04; built 2026-12-05 from the Term 3 calendar), so they are no longer waiting.
   'Biochemistry': { unit: 'M1 section (planned) — B&B comprehensive', from: null,
     note: 'B&B is M1 scope (decided 2026-10-22); GI pulls in the vitamins, ethanol and inborn errors its lectures teach' },
   'Genetics': { unit: 'M1 section (planned)', from: null,
-    note: 'MBOM teaches it; comprehensive or lecture-by-lecture is open (D12)' },
+    note: 'MBOM teaches it; comprehensive or lecture-by-lecture is open (D12). Endocrine & Reproductive pulls in the cytogenetics its lectures teach (Down, trisomies, Turner and Klinefelter, deletions, meiosis, imprinting)' },
   'Cell Biology': { unit: 'M1 section (planned)', from: null,
     note: 'MBOM teaches it; comprehensive or lecture-by-lecture is open (D12)' },
   'Immunology': { unit: 'no Brody unit identified', from: null,
@@ -41,7 +39,7 @@ export const WAITING = {
     note: 'general pathology (Pathoma 1–3, B&B General Topics); M1 Pathology course — decision needed' },
   // Brody has no Infectious Disease unit: infections are taught inside the system units, and
   // each unit pulls in the organisms its own lectures teach (MSK's infection week, GI's gut and
-  // liver infections). Giving every ID video a home was set aside (Dylan, 2026-11-08).
+  // liver infections, Endocrine & Reproductive's STIs). Giving every ID video a home was set aside (Dylan, 2026-11-08).
   'Infectious Disease': { unit: 'no Brody unit; pulled in lecture by lecture', from: null,
     note: 'each unit includes the organisms its lectures name; the rest has no home' },
 };
