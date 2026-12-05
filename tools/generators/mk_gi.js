@@ -9,9 +9,9 @@
  *
  * WHAT IS UNLIKE THE OTHER UNITS.
  *
- * 1. No Bootcamp. Bootcamp leaves the repertoire after Musculoskeletal & Skin (Dylan,
- *    2026-10-22), so this block carries `noRes:["bootcamp"]`: its 229 GI videos are not
- *    in the unit, and the Bootcamp switch is not offered for it.
+ * 1. Bootcamp and UWorld Videos. Built without them (Bootcamp left the repertoire after MSK,
+ *    Dylan 2026-10-22); both were brought back as switches on 2026-12-05 (Dylan), off to start:
+ *    Bootcamp's 229 GI videos by section (bcWeek), UWorld's 58 from mk_uwvid.js.
  *
  * 2. Gastroenterology is the only system. "Nutrition and Multisystem" is lectures, not a
  *    system: nutrition, inborn errors of metabolism, ethanol, cancer drugs, substance use,
@@ -46,7 +46,10 @@ const K = v => v.res + '|' + v.sys + '|' + (v.cat || '') + '|' + v.name;
 const SYS = ["Gastroenterology"];
 // UWorld Videos too, until its GI-coded videos are mapped to these weeks (they are "GI" in
 // data/uworld-videos-map.txt, held for a built unit): left in, they would all fall to week 5.
-const NO_RES = ["bootcamp", "uwvid"];
+/* Bootcamp and UWorld Videos are carried again (Dylan, 2026-12-05), each behind its own switch,
+   off to start. Bootcamp is placed by section (bcWeek, below); UWorld Videos by mk_uwvid.js from
+   data/uworld-videos-map.txt, so they are left out of the checks here. */
+const NO_RES = [];
 
 /* ---- weeks, straight off the printed calendar (Term 3, SYST 9500) ----
    Exams, quizzes, make-ups, sim labs and feedback sessions are left out, as in the other
@@ -181,6 +184,29 @@ const skpharm = {
   "Antiemetic Agents":1, "H2 Receptor Blockers & PPIs":1, "Laxatives":1, "Antidiarrheal Agents":1,
 };
 
+/* ---- Bootcamp, by section: each with the lectures on the same organ ---- */
+const bcWeek = {
+  "Gastroenterology|Embryology":1,
+  "Gastroenterology|Oral Cavity":1,
+  "Gastroenterology|Esophagus":1,
+  "Gastroenterology|Stomach":1,
+  "Gastroenterology|Small Intestine":1,
+  "Gastroenterology|Large Intestine":1,
+  "Gastroenterology|Hernias":1,
+  "Gastroenterology|Liver":2,
+  "Gastroenterology|Biliary System":2,
+  "Gastroenterology|Pancreas":3,
+  "Gastroenterology|Anatomy — Pharynx":1,
+  "Gastroenterology|Anatomy — Tongue & Floor of the Mouth":1,
+  "Gastroenterology|Anatomy — Abdominal Wall & Viscera in situ":1,
+  "Gastroenterology|Anatomy — Hepatoduodenal Ligament, Celiac Trunk, Stomach, Spleen, Liver, & Gallbladder":2,
+  "Gastroenterology|Anatomy — Superior Mesenteric Artery, Inferior Mesenteric Artery, Small Intestine, Pancreas, Large Intestine":1,
+  "Gastroenterology|Anatomy — Posterior Abdominal Viscera, Muscles & Diaphragm":1,
+  "Gastroenterology|Histology — Oral Cavity":1,
+  "Gastroenterology|Histology — Gastrointestinal Tract":1,
+  "Gastroenterology|Histology — Liver, Gallbladder, & Pancreas":2,
+};
+
 /* ---- videos pulled in from OUTSIDE Gastroenterology ----
    Each one answers to a named lecture. */
 const include = {
@@ -267,13 +293,15 @@ const include = {
 const exclude = [];
 
 /* ================= build + validate ================= */
-const inBlock = cat.videos.filter(v => SYS.includes(v.sys) && !NO_RES.includes(v.res) && v.res !== 'uwlib');
+const inBlock = cat.videos.filter(v => SYS.includes(v.sys) && !NO_RES.includes(v.res) && v.res !== 'uwlib' && v.res !== 'uwvid');
 const maps = { bnb, pathoma, skpharm };
 const videoWeek = {};
 const used = { bnb:new Set(), pathoma:new Set(), skpharm:new Set() };
 const missed = [];
 
+const usedBc = new Set();
 inBlock.forEach(v => {
+  if (v.res === 'bootcamp') { const c = v.sys + '|' + (v.cat || ''); if (bcWeek[c] != null) usedBc.add(c); else missed.push(K(v)); return; }
   const m = maps[v.res];
   if (m && m[v.name] != null) { videoWeek[K(v)] = m[v.name]; used[v.res].add(v.name); }
   else missed.push(K(v));
@@ -287,7 +315,8 @@ const pairs = microPairs(cat.videos, videoWeek);
 if (pairs.problems.length) { console.error('MICRO PAIRING:', pairs.problems); process.exit(1); }
 Object.entries(pairs.add).forEach(([k, w]) => { include[k] = w; videoWeek[k] = w; });
 
-const stale = Object.entries(maps).flatMap(([r, m]) => Object.keys(m).filter(n => !used[r].has(n)).map(n => r + ': ' + n));
+const stale = Object.entries(maps).flatMap(([r, m]) => Object.keys(m).filter(n => !used[r].has(n)).map(n => r + ': ' + n))
+  .concat(Object.keys(bcWeek).filter(c => !usedBc.has(c)).map(c => 'bootcamp section: ' + c));
 if (missed.length) {
   console.error('VIDEOS WITH NO WEEK (' + missed.length + '):');
   missed.slice(0, 25).forEach(m => console.error('  ' + m));
@@ -295,12 +324,12 @@ if (missed.length) {
 }
 if (stale.length) { console.error('MAPPINGS THAT MATCH NOTHING:', stale); process.exit(1); }
 const weekNums = new Set(weeks.map(w => w.n));
-const bad = Object.entries(videoWeek).filter(([, w]) => !weekNums.has(w));
+const bad = Object.entries(videoWeek).concat(Object.entries(bcWeek)).filter(([, w]) => !weekNums.has(w));
 if (bad.length) { console.error('MAPPINGS POINTING AT A WEEK THAT DOES NOT EXIST:', bad); process.exit(1); }
 
-const blk = { id:"gi-multisystem", name:"GI, Nutrition & Multisystem", systems:SYS, noRes:NO_RES, weeks,
+const blk = { id:"gi-multisystem", name:"GI, Nutrition & Multisystem", systems:SYS, weeks,
   shelf:"2026-12-11", checkpoints:["2026-11-13","2026-11-20","2026-12-04"],
-  videoWeek, exclude, include:Object.keys(include), bcWeek:{} };
+  videoWeek, exclude, include:Object.keys(include), bcWeek };
 
 /* ---- splice into index.html, and register the block ---- */
 let app = fs.readFileSync(APP, 'utf8');
@@ -322,7 +351,7 @@ fs.writeFileSync(APP, app);
 /* ---- report ---- */
 const all = inBlock.concat(Object.keys(include).map(k => cat.videos.find(v => K(v) === k)));
 const tally = {};
-all.forEach(v => { const w = videoWeek[K(v)]; (tally[w] = tally[w] || { n:0, m:0 }); tally[w].n++; tally[w].m += v.min; });
+all.forEach(v => { const w = v.res === 'bootcamp' ? bcWeek[v.sys + '|' + (v.cat || '')] : videoWeek[K(v)]; (tally[w] = tally[w] || { n:0, m:0 }); tally[w].n++; tally[w].m += v.min; });
 console.log('GI, Nutrition & Multisystem — spliced into index.html and registered\n');
 weeks.forEach(w => {
   const t = tally[w.n] || { n:0, m:0 };
@@ -338,7 +367,7 @@ console.log('\n  by resource:');
 Object.keys(byRes).sort().forEach(r => console.log('    ' + r.padEnd(10) + String(byRes[r].n).padStart(4)
   + (byRes[r].m / 60).toFixed(1).padStart(8) + ' h'));
 console.log('\n  ' + Object.keys(include).length + ' videos pulled in from outside Gastroenterology for named lectures');
-console.log('  not carried: ' + cat.videos.filter(v => SYS.includes(v.sys) && NO_RES.includes(v.res)).length + ' Bootcamp GI videos (Bootcamp retired after MSK)');
+console.log('  Bootcamp by section: ' + Object.keys(bcWeek).length + ' sections; UWorld Videos: placed by mk_uwvid.js (run it next, then mk_editions.js)');
 console.log('  B&B microbiology paired with Sketchy Micro: ' + Object.entries(pairs.add).map(([k, w]) => k.split('|').pop() + ' (wk ' + w + ')').join(', ')
   + (pairs.kept.length ? '; already placed by a lecture: ' + pairs.kept.map(k => k.split('|').pop()).join(', ') : ''));
 if (pairs.unpaired.length) console.log('  Sketchy Micro with no B&B home yet: ' + pairs.unpaired.join(', '));

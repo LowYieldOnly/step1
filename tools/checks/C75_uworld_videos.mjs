@@ -9,7 +9,8 @@
  *       same as on a catalog without them. New plans start with it off.
  *   (d) Switched on: a Brody unit schedules exactly its mapped videos, Minimal drops the
  *       tagged foundations, a Step 1 plan gets all 514, and the switch is offered on every
- *       Brody unit, in the plan editor and at setup. The Resource Library lists them.
+ *       Brody unit, in the plan editor and at setup (gone 2026-12-03, back 2026-12-05, when GI and
+ *       Endocrine & Reproductive were mapped too). The Resource Library lists them.
  */
 import { openApp, checker, REPO } from '../harness.mjs';
 import { spawnSync } from 'child_process';
@@ -30,7 +31,7 @@ DATA('uworld-videos-map.txt').split('\n').forEach(ln => {
   const [name, home] = ln.split('|').map(s => s.trim());
   MAP.push({ sys: sec[0], cat: sec[1], name, homes: home.split('+') });
 });
-const CODE = { HR: 'heme-renal', CP: 'cardiopulm', NS: 'neuro-sensory', MSK: 'msk-skin' };
+const CODE = { HR: 'heme-renal', CP: 'cardiopulm', NS: 'neuro-sensory', MSK: 'msk-skin', GI: 'gi-multisystem', ER: 'endo-repro' };
 const homesIn = id => MAP.flatMap(r => r.homes.map(h => [r, h])).filter(([, h]) => { const m = h.match(/^([A-Z]+)(\d)$/); return m && CODE[m[1]] === id; })
   .map(([r, h]) => ({ name: r.name, sys: r.sys, cat: r.cat, week: +h.slice(-1) }));
 
@@ -133,7 +134,7 @@ const on = await p.evaluate(({ want }) => {
   out.tabs = [...document.querySelectorAll('[data-cprtab]')].map(b => b.dataset.cprtab);
   const uv = catVideos().find(v => v.res === 'uwvid' && v.sys === 'Gastroenterology') || catVideos().find(v => v.res === 'uwvid');
   out.addAns = cpAdd(S.cfg, { r: 'uwvid', s: uv.sys, c: uv.cat || '', n: uv.name }); save(); reflow();
-  out.addWk = (SCHED.byId[itemId(uv)] || {}).wk; out.uwOn = !!S.cfg.resources.uwvid; out.uwN = SCHED.planItems.filter(i => i.res === 'uwvid').length;
+  out.addWk = (SCHED.byId[itemId(uv)] || {}).wk; out.mapWk = brodyBlockById('gi-multisystem').videoWeek[brodyKey(uv)]; out.uwOn = !!S.cfg.resources.uwvid; out.uwN = SCHED.planItems.filter(i => i.res === 'uwvid').length;
   out.nUnits = BRODY_BLOCKS.length; ADJ_VIEW = null;
   __plan('brody', { bnb: true }); VIEW = 'checklist'; render();
   out.library = [...document.querySelectorAll('#app summary')].map(e => e.textContent.replace(/\s+/g, ' ').trim()).find(t => /^UWorld Videos/.test(t)) || '';
@@ -150,10 +151,12 @@ chk('C75-8 Minimal drops the five Cardiopulm foundation videos and keeps the oth
   on.minimal.length === homesIn('cardiopulm').length - 5 && cpTagged.every(n => !on.minimal.includes(n)), on.minimal.length + ' kept');
 chk('C75-9 a Step 1 plan with UWorld Videos on schedules all 514', on.step1 === 514, String(on.step1));
 // GI carries no UWorld Videos until its 58 GI-coded videos are mapped to its weeks (mk_gi.js NO_RES)
-chk('C75-10 UWorld Videos has no switch: not on any Brody unit, a custom schedule or setup (selectable only, Dylan 2026-12-03)',
-  Object.values(on.toggle).every(v => v === false) && Object.keys(on.toggle).length === on.nUnits + 2, JSON.stringify(on.toggle));
-chk('C75-10b GI\'s Add videos lists UWorld Videos; one added is scheduled in the week you\'re in (4), with nothing else of UWorld\'s and no switch on',
-  on.tabs.includes('uwvid') && on.addAns === 'added' && on.addWk === 4 && !on.uwOn && on.uwN === 1, JSON.stringify({ tabs: on.tabs, a: on.addAns, wk: on.addWk, on: on.uwOn, n: on.uwN }));
+chk('C75-10 the switch is offered on every Brody unit, a custom schedule and at setup (back 2026-12-05)',
+  Object.values(on.toggle).every(v => v === true) && Object.keys(on.toggle).length === on.nUnits + 2, JSON.stringify(on.toggle));
+chk('C75-10b with the switch off, GI\'s Add videos still lists them; one added goes in its own mapped week, alone',
+  on.tabs.includes('uwvid') && on.addAns === 'added' && on.addWk === on.mapWk && on.mapWk >= 1 && !on.uwOn && on.uwN === 1, JSON.stringify({ tabs: on.tabs, a: on.addAns, wk: on.addWk, on: on.uwOn, n: on.uwN }));
+const wn = await p.evaluate(() => { const e = CHANGELOG.find(z => /UWorld Videos and Bootcamp/.test(z.title)) || { title: '', items: [] }; return e.title + ' | ' + e.items.join(' '); });
+chk('C75-10c What\'s new says the switches are back, GI and Endocrine & Reproductive included', /back on your schedule/.test(wn) && /switches for UWorld Videos and Bootcamp/.test(wn) && /GI and Endocrine & Reproductive/.test(wn) && /Add videos/.test(wn), wn.slice(0, 160));
 chk('C75-11 the Resource Library lists UWorld Videos, all 514', /^UWorld Videos.*514/.test(on.library) && on.label === 'UWorld Videos', on.library + ' · ' + on.label);
 
 chk('C75-12 no uncaught page errors', errors.length === 0, errors.slice(0, 3).join(' | '));

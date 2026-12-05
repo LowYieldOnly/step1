@@ -12,8 +12,9 @@
  *    endocrine; week 2 opens with MEN and turns to the female tract and pregnancy; week 3 is
  *    genetics and development, breast, the male tract and the STIs.
  *
- * 2. No Bootcamp (it left after Musculoskeletal & Skin) and no UWorld Videos: those are picked
- *    one by one in Add videos and never scheduled on their own (Dylan, 2026-12-03).
+ * 2. Bootcamp and UWorld Videos, each behind its own switch, off to start (Dylan brought both
+ *    back on 2026-12-05, the day this unit went live without them): Bootcamp by section
+ *    (bcWeek), UWorld's 72 from mk_uwvid.js.
  *
  * 3. Lectures outside the two systems are served by targeted includes, each answering to a
  *    named lecture: cytogenetics (B&B Genetics, scheduled by no earlier unit), the STIs (Sketchy
@@ -44,7 +45,10 @@ const cat = JSON.parse(fs.readFileSync(path.join(REPO, 'catalog.json'), 'utf8'))
 const K = v => v.res + '|' + v.sys + '|' + (v.cat || '') + '|' + v.name;
 
 const SYS = ["Endocrinology", "Reproductive"];
-const NO_RES = ["bootcamp", "uwvid"];
+/* Bootcamp and UWorld Videos are carried again (Dylan, 2026-12-05), each behind its own switch,
+   off to start. Bootcamp is placed by section (bcWeek, below); UWorld Videos by mk_uwvid.js from
+   data/uworld-videos-map.txt, so they are left out of the checks here. */
+const NO_RES = [];
 
 /* ---- weeks, straight off the printed calendar (Term 3, SYST 9600) ----
    Exams, quizzes, make-ups, the final OSCE, sim labs, feedback sessions, the distinction-track
@@ -178,6 +182,29 @@ const skpharm = {
   "Non-Steroidal Antiandrogens (NSAAs)":3,
 };
 
+/* ---- Bootcamp, by section: each with the lectures on the same organ ---- */
+const bcWeek = {
+  "Endocrinology|Fundamental Principles of Endocrinology":1,
+  "Endocrinology|Hypothalamus":1,
+  "Endocrinology|Anterior and Posterior Pituitary":1,
+  "Endocrinology|Thyroid":1,
+  "Endocrinology|Parathyroids":1,
+  "Endocrinology|Adrenal Glands":1,
+  "Endocrinology|Pancreas":1,
+  "Endocrinology|Histology — Endocrine System":1,
+  "Reproductive|Fetal Development":2,
+  "Reproductive|Pregnancy and Menstruation":2,
+  "Reproductive|Pathologies of Pregnancy":2,
+  "Reproductive|Female Pathology":2,
+  "Reproductive|Pharmacology":2,
+  "Reproductive|Anatomy — Perineum & External Genitalia":2,
+  "Reproductive|Anatomy — Pelvic Cavity":2,
+  "Reproductive|Histology — Female Reproductive System":2,
+  "Reproductive|Male Pathology":3,
+  "Reproductive|Anatomy — Posterior Abdominal Wall, Inguinal Region, Scrotum, Testis, & Spermatic Cord":3,
+  "Reproductive|Histology — Male Reproductive System":3,
+};
+
 /* ---- videos pulled in from OUTSIDE the two systems ----
    Each one answers to a named lecture. */
 const include = {
@@ -213,13 +240,15 @@ const include = {
 const exclude = [];
 
 /* ================= build + validate ================= */
-const inBlock = cat.videos.filter(v => SYS.includes(v.sys) && !NO_RES.includes(v.res) && v.res !== 'uwlib');
+const inBlock = cat.videos.filter(v => SYS.includes(v.sys) && !NO_RES.includes(v.res) && v.res !== 'uwlib' && v.res !== 'uwvid');
 const maps = { bnb, pathoma, skpharm };
 const videoWeek = {};
 const used = { bnb:new Set(), pathoma:new Set(), skpharm:new Set() };
 const missed = [];
 
+const usedBc = new Set();
 inBlock.forEach(v => {
+  if (v.res === 'bootcamp') { const c = v.sys + '|' + (v.cat || ''); if (bcWeek[c] != null) usedBc.add(c); else missed.push(K(v)); return; }
   const m = maps[v.res];
   if (m && m[v.name] != null) { videoWeek[K(v)] = m[v.name]; used[v.res].add(v.name); }
   else missed.push(K(v));
@@ -233,7 +262,8 @@ const pairs = microPairs(cat.videos, videoWeek);
 if (pairs.problems.length) { console.error('MICRO PAIRING:', pairs.problems); process.exit(1); }
 Object.entries(pairs.add).forEach(([k, w]) => { include[k] = w; videoWeek[k] = w; });
 
-const stale = Object.entries(maps).flatMap(([r, m]) => Object.keys(m).filter(n => !used[r].has(n)).map(n => r + ': ' + n));
+const stale = Object.entries(maps).flatMap(([r, m]) => Object.keys(m).filter(n => !used[r].has(n)).map(n => r + ': ' + n))
+  .concat(Object.keys(bcWeek).filter(c => !usedBc.has(c)).map(c => 'bootcamp section: ' + c));
 if (missed.length) {
   console.error('VIDEOS WITH NO WEEK (' + missed.length + '):');
   missed.slice(0, 25).forEach(m => console.error('  ' + m));
@@ -241,12 +271,12 @@ if (missed.length) {
 }
 if (stale.length) { console.error('MAPPINGS THAT MATCH NOTHING:', stale); process.exit(1); }
 const weekNums = new Set(weeks.map(w => w.n));
-const bad = Object.entries(videoWeek).filter(([, w]) => !weekNums.has(w));
+const bad = Object.entries(videoWeek).concat(Object.entries(bcWeek)).filter(([, w]) => !weekNums.has(w));
 if (bad.length) { console.error('MAPPINGS POINTING AT A WEEK THAT DOES NOT EXIST:', bad); process.exit(1); }
 
-const blk = { id:"endo-repro", name:"Endocrine & Reproductive", systems:SYS, noRes:NO_RES, weeks,
+const blk = { id:"endo-repro", name:"Endocrine & Reproductive", systems:SYS, weeks,
   shelf:"2027-01-25", checkpoints:["2027-01-08","2027-01-15"],
-  videoWeek, exclude, include:Object.keys(include), bcWeek:{} };
+  videoWeek, exclude, include:Object.keys(include), bcWeek };
 
 /* ---- splice into index.html, and register the block ---- */
 let app = fs.readFileSync(APP, 'utf8');
@@ -268,7 +298,7 @@ fs.writeFileSync(APP, app);
 /* ---- report ---- */
 const all = inBlock.concat(Object.keys(include).map(k => cat.videos.find(v => K(v) === k)));
 const tally = {};
-all.forEach(v => { const w = videoWeek[K(v)]; (tally[w] = tally[w] || { n:0, m:0 }); tally[w].n++; tally[w].m += v.min; });
+all.forEach(v => { const w = v.res === 'bootcamp' ? bcWeek[v.sys + '|' + (v.cat || '')] : videoWeek[K(v)]; (tally[w] = tally[w] || { n:0, m:0 }); tally[w].n++; tally[w].m += v.min; });
 console.log('Endocrine & Reproductive — spliced into index.html and registered\n');
 weeks.forEach(w => {
   const t = tally[w.n] || { n:0, m:0 };
@@ -284,8 +314,7 @@ console.log('\n  by resource:');
 Object.keys(byRes).sort().forEach(r => console.log('    ' + r.padEnd(10) + String(byRes[r].n).padStart(4)
   + (byRes[r].m / 60).toFixed(1).padStart(8) + ' h'));
 console.log('\n  ' + Object.keys(include).length + ' videos pulled in from outside the two systems for named lectures');
-console.log('  not carried: ' + cat.videos.filter(v => SYS.includes(v.sys) && v.res === 'bootcamp').length + ' Bootcamp videos (retired after MSK), '
-  + cat.videos.filter(v => SYS.includes(v.sys) && v.res === 'uwvid').length + ' UWorld Videos (picked in Add videos, never scheduled on their own)');
+console.log('  Bootcamp by section: ' + Object.keys(bcWeek).length + ' sections; UWorld Videos: placed by mk_uwvid.js (run it next, then mk_editions.js)');
 console.log('  B&B microbiology paired with Sketchy Micro: ' + Object.entries(pairs.add).map(([k, w]) => k.split('|').pop() + ' (wk ' + w + ')').join(', ')
   + (pairs.kept.length ? '; already placed by a lecture: ' + pairs.kept.map(k => k.split('|').pop()).join(', ') : ''));
 if (pairs.unpaired.length) console.log('  Sketchy Micro with no B&B home yet: ' + pairs.unpaired.join(', '));

@@ -1,6 +1,6 @@
 # UWorld Medical Videos → B&B system › chapter, and the Brody week that teaches each. Reviewed by Dylan (2026-10-24); mk_uwvid.js builds the catalog rows and unit weeks from this file.
 # Home codes: HR1-4 Heme & Renal, CP1-4 Cardiopulm, NS1-3 Nervous & Sensory, MSK1-3 MSK & Skin;
-# GI = SYST 9500 (from Nov 9, calendar pending); T4E/T4R = Term 4 endocrine/reproductive (calendar pending);
+# GI1-5 GI, Nutrition & Multisystem; ER1-3 Endocrine & Reproductive (both mapped 2026-12-05, each video at the week of the item its note names);
 # M1 = M1 section (planned); IMM = Immunology (no Brody unit — decision pending).
 # "A+B" = scheduled in both (psych: Brody's psych lecture in another unit, and the Nervous & Sensory unit that holds Psychiatry).
 # Line: Title | home | note   (note: the lecture it sits with, and any judgment call — "?" marks one to check)
@@ -440,155 +440,155 @@ Delivering bad news | HR2 | The psychiatric interview ?
 Stages of behavioral change | NS2 | Substance use (motivational interviewing) ?
 
 ## Gastroenterology › Anatomy
-Annular pancreas | GI | GI embryology
-Duodenal atresia | GI | GI embryology
-Malrotation | GI | GI embryology
-Meckel diverticulum | GI | GI embryology
-Gastroschisis | GI | GI embryology
-Omphalocele | GI | GI embryology
-Pyloric stenosis | GI | GI embryology
-Hirschsprung disease | GI | GI embryology
-Biliary atresia | GI | GI embryology
-Hiatal hernias | GI | with B&B Hernias
-Groin hernias | GI | with B&B Hernias
+Annular pancreas | GI1 | GI embryology
+Duodenal atresia | GI1 | GI embryology
+Malrotation | GI1 | GI embryology
+Meckel diverticulum | GI1 | GI embryology
+Gastroschisis | GI1 | GI embryology
+Omphalocele | GI1 | GI embryology
+Pyloric stenosis | GI1 | GI embryology
+Hirschsprung disease | GI1 | GI embryology
+Biliary atresia | GI1 | GI embryology
+Hiatal hernias | GI1 | with B&B Hernias
+Groin hernias | GI1 | with B&B Hernias
 ## Gastroenterology › GI Physiology
-Hereditary hyperbilirubinemias | GI | with B&B Bilirubin
+Hereditary hyperbilirubinemias | GI2 | with B&B Bilirubin
 ## Gastroenterology › Clinical Gastroenterology
-Achalasia | GI | Esophagus
-Zenker diverticulum | GI | Esophagus
-Esophagitis | GI | Esophagus
-Eosinophilic esophagitis | GI | Esophagus
-Barrett esophagus | GI | Esophagus
-Esophageal cancer | GI | Esophagus
-Peptic ulcer disease | GI | Stomach
-Gastric cancer | GI | Stomach
-Celiac disease | GI | Malabsorption
-Lactose intolerance | GI | Malabsorption
-Whipple disease | GI | Malabsorption (UWorld: also Infectious Diseases)
-Inflammatory bowel disease | GI | Intestine
-Appendicitis | GI | Intestine
-Intussusception | GI | Intestine
-Necrotizing enterocolitis | GI | Intestine
-Acute mesenteric ischemia | GI | Intestine
-Diverticular disease | GI | Colon
-Hemorrhoids | GI | Colon
-Colorectal cancer | GI | Colon
-Anal cancer | GI | Colon
-Acute cholecystitis | GI | Gallbladder and biliary tract
-Acute cholangitis | GI | Gallbladder and biliary tract
-Primary biliary cholangitis | GI | Gallbladder and biliary tract
-Primary sclerosing cholangitis | GI | Gallbladder and biliary tract
-Cholangiocarcinoma | GI | Gallbladder and biliary tract
-Acute pancreatitis | GI | Pancreas
-Chronic pancreatitis | GI | Pancreas
-Pancreatic cancer | GI | Pancreas
-Metabolic dysfunction-associated steatotic liver disease (MASLD) | GI | Liver
-Autoimmune hepatitis | GI | Liver
-Acute liver failure | GI | Liver
-Cirrhosis | GI | Liver
-Pyogenic liver abscess | GI | Liver
-Wilson disease | GI | Liver (with B&B Wilson Disease and Hemochromatosis; the Library article is NS2) ?
-Hereditary hemochromatosis | GI | Liver (with B&B Wilson Disease and Hemochromatosis; UWorld: Heme/Onc) ?
+Achalasia | GI1 | Esophagus
+Zenker diverticulum | GI1 | Esophagus
+Esophagitis | GI1 | Esophagus
+Eosinophilic esophagitis | GI1 | Esophagus
+Barrett esophagus | GI1 | Esophagus
+Esophageal cancer | GI1 | Esophagus
+Peptic ulcer disease | GI1 | Stomach
+Gastric cancer | GI1 | Stomach
+Celiac disease | GI1 | Malabsorption
+Lactose intolerance | GI1 | Malabsorption
+Whipple disease | GI1 | Malabsorption (UWorld: also Infectious Diseases)
+Inflammatory bowel disease | GI1 | Intestine
+Appendicitis | GI1 | Intestine
+Intussusception | GI1 | Intestine
+Necrotizing enterocolitis | GI1 | Intestine
+Acute mesenteric ischemia | GI1 | Intestine
+Diverticular disease | GI1 | Colon
+Hemorrhoids | GI1 | Colon
+Colorectal cancer | GI1 | Colon
+Anal cancer | GI1 | Colon
+Acute cholecystitis | GI2 | Gallbladder and biliary tract
+Acute cholangitis | GI2 | Gallbladder and biliary tract
+Primary biliary cholangitis | GI2 | Gallbladder and biliary tract
+Primary sclerosing cholangitis | GI2 | Gallbladder and biliary tract
+Cholangiocarcinoma | GI2 | Gallbladder and biliary tract
+Acute pancreatitis | GI3 | Pancreas
+Chronic pancreatitis | GI3 | Pancreas
+Pancreatic cancer | GI3 | Pancreas
+Metabolic dysfunction-associated steatotic liver disease (MASLD) | GI2 | Liver
+Autoimmune hepatitis | GI2 | Liver
+Acute liver failure | GI1 | Liver
+Cirrhosis | GI2 | Liver
+Pyogenic liver abscess | GI2 | Liver
+Wilson disease | GI2 | Liver (with B&B Wilson Disease and Hemochromatosis; the Library article is NS2) ?
+Hereditary hemochromatosis | GI2 | Liver (with B&B Wilson Disease and Hemochromatosis; UWorld: Heme/Onc) ?
 ## Infectious Disease › Bacteria
-Escherichia coli | GI | the enteric organisms wait for GI (as Sketchy)
-Salmonella | GI | as Sketchy
-Shigella infection (shigellosis) | GI | as Sketchy
-Campylobacter | GI | as Sketchy
-Cholera | GI | as Sketchy (Vibrio)
-Clostridioides difficle infection | GI | as Sketchy
+Escherichia coli | GI1 | the enteric organisms wait for GI (as Sketchy)
+Salmonella | GI1 | as Sketchy
+Shigella infection (shigellosis) | GI1 | as Sketchy
+Campylobacter | GI1 | as Sketchy
+Cholera | GI1 | as Sketchy (Vibrio)
+Clostridioides difficle infection | GI1 | as Sketchy
 ## Infectious Disease › Viruses
-Norovirus | GI | as Sketchy
-Rotavirus | GI | as Sketchy
-Hepatitis C virus infection | GI | as Sketchy (hepatitis viruses wait for GI)
+Norovirus | GI1 | as Sketchy
+Rotavirus | GI1 | as Sketchy
+Hepatitis C virus infection | GI2 | as Sketchy (hepatitis viruses wait for GI)
 ## Infectious Disease › Parasites and Helminths
-Giardiasis | GI | as Sketchy
-Entamoeba histolytica | GI | as Sketchy
+Giardiasis | GI1 | as Sketchy
+Entamoeba histolytica | GI1 | as Sketchy
 
 ## Endocrinology › Thyroid
-Thyroid physiology | T4E | Term 4 endocrine
-Hyperthyroidism | T4E | Term 4 endocrine
-Graves disease | T4E | Term 4 endocrine
-Hypothyroidism | T4E | Term 4 endocrine
-Thyroid nodules | T4E | Term 4 endocrine
-Thyroid cancers | T4E | Term 4 endocrine (UWorld: also Heme/Onc)
+Thyroid physiology | ER1 | Term 4 endocrine
+Hyperthyroidism | ER1 | Term 4 endocrine
+Graves disease | ER1 | Term 4 endocrine
+Hypothyroidism | ER1 | Term 4 endocrine
+Thyroid nodules | ER1 | Term 4 endocrine
+Thyroid cancers | ER1 | Term 4 endocrine (UWorld: also Heme/Onc)
 ## Endocrinology › Adrenals
-Adrenal insufficiency | T4E | Term 4 endocrine
-Cushing syndrome | T4E | Term 4 endocrine
-Congenital adrenal hyperplasia | T4E | Term 4 endocrine
-Pheochromocytoma | T4E | Term 4 endocrine (B&B Adrenal Tumors; UWorld: also Cardiovascular) ?
+Adrenal insufficiency | ER1 | Term 4 endocrine
+Cushing syndrome | ER1 | Term 4 endocrine
+Congenital adrenal hyperplasia | ER1 | Term 4 endocrine
+Pheochromocytoma | ER1 | Term 4 endocrine (B&B Adrenal Tumors; UWorld: also Cardiovascular) ?
 ## Endocrinology › Pancreas
-Type 1 diabetes mellitus | T4E | Term 4 endocrine
-Type 2 diabetes mellitus | T4E | Term 4 endocrine
-Macrovascular and microvascular complications of diabetes | T4E | Term 4 endocrine (UWorld: also Renal)
+Type 1 diabetes mellitus | ER1 | Term 4 endocrine
+Type 2 diabetes mellitus | ER1 | Term 4 endocrine
+Macrovascular and microvascular complications of diabetes | ER1 | Term 4 endocrine (UWorld: also Renal)
 ## Endocrinology › Reproductive
-The menstrual cycle | T4E | with B&B Menstrual Cycle
-Precocious puberty | T4E | Term 4 endocrine
-Hypothalamic amenorrhea | T4E | with B&B Secondary Amenorrhea
-Primary ovarian insufficiency | T4E | with B&B Secondary Amenorrhea ?
+The menstrual cycle | ER2 | with B&B Menstrual Cycle
+Precocious puberty | ER2 | Term 4 endocrine
+Hypothalamic amenorrhea | ER2 | with B&B Secondary Amenorrhea
+Primary ovarian insufficiency | ER2 | with B&B Secondary Amenorrhea ?
 ## Endocrinology › Other Topics
-Sheehan syndrome | T4E | with B&B Pituitary Pathology
+Sheehan syndrome | ER1 | with B&B Pituitary Pathology
 
 ## Reproductive › Embryology
-Cleft lip and palate | T4R | with B&B Cleft Lip and Palate (UWorld: ENT)
-Müllerian agenesis | T4R | with B&B Genital Embryology
-Hypospadias | T4R | with B&B Genital Embryology
-Epispadias | T4R | with B&B Genital Embryology
-Cryptorchidism | T4R | with B&B Genital Embryology
+Cleft lip and palate | ER3 | with B&B Cleft Lip and Palate (UWorld: ENT)
+Müllerian agenesis | ER3 | with B&B Genital Embryology
+Hypospadias | ER3 | with B&B Genital Embryology
+Epispadias | ER3 | with B&B Genital Embryology
+Cryptorchidism | ER3 | with B&B Genital Embryology
 ## Reproductive › Pregnancy
-Oogenesis | T4R | with B&B Spermatogenesis and Oogenesis
-Spermatogenesis | T4R | with B&B Spermatogenesis and Oogenesis
-Normal labor | T4R | Term 4 reproductive
-Fetal heart rate tracings | T4R | Term 4 reproductive
-Abnormal labor | T4R | Term 4 reproductive
-Shoulder dystocia | T4R | Term 4 reproductive
-Twin gestation | T4R | with B&B Twins
-Ectopic pregnancy | T4R | Term 4 reproductive
-Hyperemesis gravidarum | T4R | Term 4 reproductive
-Gestational diabetes mellitus | T4R | with B&B Maternal-Fetal Disorders (UWorld: also Endocrine)
-Placenta previa | T4R | with B&B Placental Complications
-Placenta accreta | T4R | with B&B Placental Complications
-Vasa previa | T4R | with B&B Placental Complications
-Abruptio placentae (placental abruption) | T4R | with B&B Placental Complications
-Hydatidiform mole | T4R | with B&B Gestational Tumors
-Acute fatty liver of pregnancy | T4R | Term 4 reproductive
-Intrahepatic cholestasis of pregnancy | T4R | Term 4 reproductive
-Amniotic fluid embolism | T4R | Term 4 reproductive
-Intraamniotic infection | T4R | Term 4 reproductive
-Uterine rupture | T4R | Term 4 reproductive
-Uterine inversion | T4R | Term 4 reproductive
-Postpartum hemorrhage | T4R | Term 4 reproductive
-Postpartum endometritis | T4R | Term 4 reproductive
+Oogenesis | ER2 | with B&B Spermatogenesis and Oogenesis
+Spermatogenesis | ER2 | with B&B Spermatogenesis and Oogenesis
+Normal labor | ER2 | Term 4 reproductive
+Fetal heart rate tracings | ER2 | Term 4 reproductive
+Abnormal labor | ER2 | Term 4 reproductive
+Shoulder dystocia | ER2 | Term 4 reproductive
+Twin gestation | ER2 | with B&B Twins
+Ectopic pregnancy | ER2 | Term 4 reproductive
+Hyperemesis gravidarum | ER2 | Term 4 reproductive
+Gestational diabetes mellitus | ER2 | with B&B Maternal-Fetal Disorders (UWorld: also Endocrine)
+Placenta previa | ER2 | with B&B Placental Complications
+Placenta accreta | ER2 | with B&B Placental Complications
+Vasa previa | ER2 | with B&B Placental Complications
+Abruptio placentae (placental abruption) | ER2 | with B&B Placental Complications
+Hydatidiform mole | ER2 | with B&B Gestational Tumors
+Acute fatty liver of pregnancy | ER2 | Term 4 reproductive
+Intrahepatic cholestasis of pregnancy | ER2 | Term 4 reproductive
+Amniotic fluid embolism | ER2 | Term 4 reproductive
+Intraamniotic infection | ER2 | Term 4 reproductive
+Uterine rupture | ER2 | Term 4 reproductive
+Uterine inversion | ER2 | Term 4 reproductive
+Postpartum hemorrhage | ER2 | Term 4 reproductive
+Postpartum endometritis | ER2 | Term 4 reproductive
 ## Reproductive › Vagina, Cervix, Uterus
-Bartholin gland cyst and abscess | T4R | Term 4 reproductive
-Bacterial vaginosis | T4R | with Sketchy Gardnerella
-Acute cervicitis | T4R | the sexually transmitted organisms wait for Term 4 (as Sketchy)
-Pelvic inflammatory disease | T4R | as Sketchy (UWorld: also Infectious Diseases)
-Vulvar cancer | T4R | with Pathoma Vulva
-Cervical cancer | T4R | with B&B Cervical Cancer
-Intrauterine adhesions | T4R | with B&B Endometrial Disorders
-Endometrial polyps | T4R | with B&B Endometrial Disorders
-Adenomyosis | T4R | with B&B Endometriosis
-Endometriosis | T4R | with B&B Endometriosis
-Uterine fibroids | T4R | Term 4 reproductive
-Endometrial cancer | T4R | with B&B Endometrial Cancer
-Pelvic organ prolapse | T4R | Term 4 reproductive
+Bartholin gland cyst and abscess | ER2 | Term 4 reproductive
+Bacterial vaginosis | ER3 | with Sketchy Gardnerella
+Acute cervicitis | ER3 | the sexually transmitted organisms wait for Term 4 (as Sketchy)
+Pelvic inflammatory disease | ER3 | as Sketchy (UWorld: also Infectious Diseases)
+Vulvar cancer | ER2 | with Pathoma Vulva
+Cervical cancer | ER2 | with B&B Cervical Cancer
+Intrauterine adhesions | ER2 | with B&B Endometrial Disorders
+Endometrial polyps | ER2 | with B&B Endometrial Disorders
+Adenomyosis | ER2 | with B&B Endometriosis
+Endometriosis | ER2 | with B&B Endometriosis
+Uterine fibroids | ER2 | Term 4 reproductive
+Endometrial cancer | ER2 | with B&B Endometrial Cancer
+Pelvic organ prolapse | ER2 | Term 4 reproductive
 ## Reproductive › Ovary
-Polycystic ovary syndrome | T4R | with B&B Ovarian Cysts
-Ovarian torsion | T4R | Term 4 reproductive
-Epithelial ovarian cancer | T4R | with B&B Ovarian Epithelial Tumors
+Polycystic ovary syndrome | ER2 | with B&B Ovarian Cysts
+Ovarian torsion | ER2 | Term 4 reproductive
+Epithelial ovarian cancer | ER2 | with B&B Ovarian Epithelial Tumors
 ## Reproductive › Breast
-Inflammatory breast cancer | T4R | with B&B Breast Carcinoma
-Paget disease of the breast | T4R | with B&B Breast Carcinoma
+Inflammatory breast cancer | ER3 | with B&B Breast Carcinoma
+Paget disease of the breast | ER3 | with B&B Breast Carcinoma
 ## Reproductive › Male Disorders
-Infectious urethritis | T4R | as Sketchy (UWorld: also Infectious Diseases)
-Acute epididymitis | T4R | with B&B Scrotal Disorders
-Testicular torsion | T4R | with B&B Scrotal Disorders
-Varicocele | T4R | with B&B Scrotal Disorders
-Acute bacterial prostatitis | T4R | with B&B Prostate
-Benign prostatic hyperplasia | T4R | with B&B Prostate (UWorld: also Renal)
-Prostate cancer | T4R | with B&B Prostate
+Infectious urethritis | ER3 | as Sketchy (UWorld: also Infectious Diseases)
+Acute epididymitis | ER3 | with B&B Scrotal Disorders
+Testicular torsion | ER3 | with B&B Scrotal Disorders
+Varicocele | ER3 | with B&B Scrotal Disorders
+Acute bacterial prostatitis | ER3 | with B&B Prostate
+Benign prostatic hyperplasia | ER3 | with B&B Prostate (UWorld: also Renal)
+Prostate cancer | ER3 | with B&B Prostate
 ## Reproductive › Other Topics
-Androgen insensitivity syndrome | T4R | with B&B Disorders of Sexual Development
+Androgen insensitivity syndrome | ER3 | with B&B Disorders of Sexual Development
 
 ## Biochemistry › Metabolism
 Glycogen metabolism | M1 | with B&B Glycogen
