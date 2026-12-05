@@ -10,13 +10,10 @@
  *   note   why, in a sentence
  */
 
-/* Resources that have left the repertoire. Their videos are no longer owed a home: the units
-   already built keep the ones they hold (students mid-plan still use them), but nothing new
-   is mapped. GI, Nutrition & Multisystem, the first unit after, carries noRes:["bootcamp"]. */
-export const RETIRED = {
-  bootcamp: { since: '2026-10-22',
-    note: 'leaves the repertoire after the Musculoskeletal & Skin unit (Dylan, 2026-10-22); the four units before it keep theirs' },
-};
+/* Resources that have left the repertoire. Their videos are no longer owed a home.
+   Bootcamp was here from 2026-10-22 (GI went live without it) until 2026-12-05, when Dylan
+   brought it back: GI and Endocrine & Reproductive now carry it by section, behind its switch. */
+export const RETIRED = {};
 
 export const WAITING = {
   // Endocrinology and Reproductive: owned by Endocrine & Reproductive (SYST 9600, from
