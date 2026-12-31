@@ -16,6 +16,10 @@
  *    back on 2026-12-05, the day this unit went live without them): Bootcamp by section
  *    (bcWeek), UWorld's 72 from mk_uwvid.js.
  *
+ * 2b. The Sketchy preclinical courses (mk_sketchy.js, 2026-12-31), each behind its own switch, off
+ *    to start: Sketchy Pathophysiology, Physiology and Anatomy by title within the two systems,
+ *    and Sketchy Biochemistry by include for the cytogenetics and collagen lectures.
+ *
  * 3. Lectures outside the two systems are served by targeted includes, each answering to a
  *    named lecture: cytogenetics (B&B Genetics, scheduled by no earlier unit), the STIs (Sketchy
  *    Micro's organisms, with their B&B pairs from lib/micro_pairs.js), CF for "Congenital
@@ -182,6 +186,49 @@ const skpharm = {
   "Non-Steroidal Antiandrogens (NSAAs)":3,
 };
 
+/* ---- Sketchy Pathophysiology, by title within the two systems ---- */
+const skpath = {
+  // PATH 106-112, CLINAPP 59-64: pituitary, thyroid, adrenal, parathyroid, pancreas (week 1)
+  "Hypothalamic & Pituitary Dysfunction: Etiologies":1, "Hypothalamic & Pituitary Dysfunction: Clinical Manifestations":1,
+  "Hyperpituitarism":1, "Diabetes Insipidus & SIADH":1,
+  "Hypothyroidism Overview & Hashimoto's Thyroiditis":1, "Hypothyroidism: Other Causes":1,
+  "Hyperthyroidism Overview & Graves' Disease":1, "Thyroid Nodules & Cancer":1,
+  "Adrenal Insufficiency":1, "Congenital Adrenal Hyperplasia (CAH)":1,
+  "Adrenocortical Hyperfunction: Hyperaldosteronism & Hypercortisolism":1, "Cushing's Syndrome":1,
+  "Pheochromocytoma & Neuroblastoma":1,                       // with the adrenal medulla (Pathoma 15.11)
+  "Parathyroid Gland Disorders":1,
+  "Diabetes Mellitus: Pathogenesis & Acute Clinical Manifestations":1,
+  "Diabetic Ketoacidosis (DKA) & Hyperosmolar Hyperglycemic State (HHS)":1, "Diabetes Mellitus: Chronic Complications":1,
+  // PATH 113 · MEN / Syndromes (Mon of week 2)
+  "Multiple Endocrine Neoplasia (MEN)":2,
+  // the female tract, PATH 114-117, CLINAPP 66 and 68 (week 2)
+  "Vulvar & Vaginal Lesions":2, "Cervical Neoplasia":2, "Abnormal Uterine Bleeding (AUB) & Endometriosis":2,
+  "Reproductive Hormones Overview & Polycystic Ovary Syndrome (PCOS)":2, "Amenorrhea":2,
+  "Ovarian Cysts & Epithelial Ovarian Cancer":2, "Ovarian Tumors (Germ Cell & Stromal)":2,
+  // pregnancy, PATH 118-121 and CLINAPP 69 (week 2)
+  "Hydatidiform Mole & Choriocarcinoma":2, "Gestational Disorders":2, "Polyhydramnios & Oligohydramnios":2,
+  // PATH 126-129 · breast, penis, scrotum, testis, prostate (week 3)
+  "Benign Breast Disorders":3, "Breast Cancer":3,
+  "Testicular Disorders & Cancer":3, "Benign Prostatic Hyperplasia (BPH) & Prostate Cancer":3, "Bladder Cancer & Penile Disorders":3,
+};
+
+/* ---- Sketchy Physiology, by title within the two systems ---- */
+const skphys = {
+  // the hormones of week 1's glands
+  "Anatomic Relationships of Hypothalamic-Pituitary Axis":1, "Anterior Lobe of the Pituitary":1, "Posterior Lobe of the Pituitary":1,
+  "Regulation & Actions of Thyroid Hormones":1, "Pathophysiology of Thyroid Hormones":1,
+  "Parathyroid Hormone (PTH)":1, "Vitamin D & Calcitonin":1, "Insulin":1,
+  // with B&B's Spermatogenesis and Oogenesis and Menstrual Cycle (week 2)
+  "Spermatogenesis":2, "Oogenesis":2, "Menstrual Cycle":2,
+};
+
+/* ---- Sketchy Anatomy, by title within the two systems ---- */
+const skanat = {
+  "Branches of Internal & External Iliac Arteries":2,          // with Bootcamp's pelvic cavity (week 2)
+  "Breast & Axilla":3,                                          // PATH 126 · Breast (week 3)
+  "Inguinal Canal":3,                                           // with the scrotum, testis and spermatic cord (week 3)
+};
+
 /* ---- Bootcamp, by section: each with the lectures on the same organ ---- */
 const bcWeek = {
   "Endocrinology|Fundamental Principles of Endocrinology":1,
@@ -212,11 +259,17 @@ const include = {
   "bnb|Renal|Electrolytes|Calcium, Phosphate and Magnesium":1,
   "bnb|Musculoskeletal|Pathology|Osteoporosis":1,
   "bnb|Musculoskeletal|Pathology|Osteoporosis Drugs":1,
+  "skpath|Renal|Volume, Electrolyte, Acid-Base Disorders|Calcium Disorders":1,
+  "skpath|Musculoskeletal|Bone|Osteoporosis & Paget Disease of Bone":1,
+  "skpath|Musculoskeletal|Bone|Osteomalacia & Rickets":1,
   // PATH 111 · Pancreas – Neoplastic; Carcinoid & Paraganglion Tumors (week 1)
   "bnb|Gastroenterology|Clinical Gastroenterology|Carcinoid Tumors":1,
+  "skpath|Gastroenterology|Small Bowel Disorders|Carcinoid Tumor & Small Bowel Neoplasms":1,
+  "skpath|Gastroenterology|Pancreatic Disease|Pancreatic Cancer & Islet Cell Tumors":1,   // the islet cell tumors
 
   // PATH 122 · Congenital Anomalies; Teratogenesis; Marfan, EDS; CF (week 2)
   "bnb|Pulmonary|Other Pulmonary Topics|Cystic Fibrosis":2,
+  "skbiochem|Cell Biology|Parts of the Cell|Collagen: Overview & Synthesis":2,   // Ehlers-Danlos
 
   // PATH 123 · Cytogenetics; Down, Klinefelter, etc. (week 3). No earlier unit has these.
   "bnb|Genetics|Genetic Concepts|Meiosis":3,
@@ -225,6 +278,11 @@ const include = {
   "bnb|Genetics|Genetic Disorders|Trisomies":3,
   "bnb|Genetics|Genetic Disorders|Deletion Syndromes":3,
   "bnb|Genetics|Genetic Disorders|Turner and Klinefelter Syndromes":3,
+  "skbiochem|Cell Biology|Cell Cycle & Division|Meiosis":3,
+  "skbiochem|Cell Biology|Cell Cycle & Division|Nondisjunction":3,
+  "skbiochem|Genetics|Trisomy Diseases|Down's Syndrome":3,
+  "skbiochem|Genetics|Trisomy Diseases|Edwards & Patau Syndromes":3,
+  "skbiochem|Genetics|Disorders of Imprinting & Microdeletion|Disorders of Imprinting (Prader-Willi & Angelman Syndromes)":3,
 
   // PATH 130-131 · Sexually Transmitted Infections (week 3). No earlier unit has these organisms.
   "skmicro|Infectious Disease|Gram-Negative Cocci|Neisseria Overview":3,
@@ -241,9 +299,9 @@ const exclude = [];
 
 /* ================= build + validate ================= */
 const inBlock = cat.videos.filter(v => SYS.includes(v.sys) && !NO_RES.includes(v.res) && v.res !== 'uwlib' && v.res !== 'uwvid');
-const maps = { bnb, pathoma, skpharm };
+const maps = { bnb, pathoma, skpharm, skpath, skphys, skanat };
 const videoWeek = {};
-const used = { bnb:new Set(), pathoma:new Set(), skpharm:new Set() };
+const used = { bnb:new Set(), pathoma:new Set(), skpharm:new Set(), skpath:new Set(), skphys:new Set(), skanat:new Set() };
 const missed = [];
 
 const usedBc = new Set();

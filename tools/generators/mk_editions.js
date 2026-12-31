@@ -36,9 +36,10 @@ const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const CAT = path.join(REPO, 'catalog.json');
 const APP = path.join(REPO, 'index.html');
 
-export const CURRENT = '2026.2';
+export const CURRENT = '2026.3';
 const EDITIONS = {
   '2026.1': 'the catalog as live until 2026-10-23 — every plan made before Sketchy Micro was corrected',
+  '2026.2': 'the catalog as live until 2026-12-31 — every plan made before the Sketchy preclinical library (mk_sketchy.js)',
 };
 
 const cat = JSON.parse(fs.readFileSync(CAT, 'utf8'));

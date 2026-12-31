@@ -1,6 +1,6 @@
 {
  "unit": "msk-skin",
- "signature": "afc0c9f24584fe6e",
- "build": "2026-11-08",
+ "signature": "b43842746e6682c1",
+ "build": "2026-12-31",
  "note": "Written by mk_mapping_pdf.mjs. C66 fails if the mapping changes and this PDF is not regenerated."
 }

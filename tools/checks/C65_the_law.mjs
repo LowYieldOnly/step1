@@ -67,17 +67,18 @@ law.forEach((u, i) => {
 });
 
 // ---------- Sketchy Pharm, specifically: all 117, each with a home or a stated wait ----------
-const list = JSON.parse(fs.readFileSync(path.join(REPO, 'tools/generators/data/sketchy-pharm.json'), 'utf8')).videos;
+const list = JSON.parse(fs.readFileSync(path.join(REPO, 'tools/generators/data/sketchy-pharm.json'), 'utf8')).videos
+  .concat(JSON.parse(fs.readFileSync(path.join(REPO, 'tools/generators/data/sketchy-preclinical.json'), 'utf8')).videos.filter(r => r.unit === 'Pharmacology Foundations'));   // + the 12 foundations (2026-12-31)
 const sk = await p.evaluate(names => {
   const vids = catVideos().filter(v => v.res === 'skpharm');
   return { n: vids.length, missing: names.filter(n => !vids.some(v => v.name === n)),
     extra: vids.filter(v => !names.includes(v.name)).map(v => v.name) };
 }, list.map(r => r.name));
-chk('C65-6 the catalog has exactly Sketchy\'s 117 pharm videos — none missing, none invented',
+chk('C65-6 the catalog has exactly Sketchy\'s 129 pharm videos (117 + 12 foundations) — none missing, none invented',
     sk.n === list.length && sk.missing.length === 0 && sk.extra.length === 0, JSON.stringify(sk));
 const r = spawnSync(process.execPath, [path.join(REPO, 'tools/generators/mk_skpharm.js')], { encoding: 'utf8' });
 chk('C65-7 mk_skpharm.js passes: every Sketchy video is in its system\'s unit, excluded with a reason, or waiting for a unit',
-    r.status === 0 && /already has all 117/.test(r.stdout), (r.stdout + r.stderr).trim().split('\n').slice(0, 4).join(' | '));
+    r.status === 0 && /already has all 129/.test(r.stdout), (r.stdout + r.stderr).trim().split('\n').slice(0, 4).join(' | '));
 
 chk('C65-8 no uncaught page errors', errors.length === 0, errors.slice(0, 3).join(' | '));
 await close();

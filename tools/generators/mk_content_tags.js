@@ -51,6 +51,10 @@ const RULES = [
   { res:'bootcamp', cat:'Descending Spinal Cord Tracts',exact:true,tag:'anat'   },
   { res:'bootcamp', cat:'Conduction Physiology',       exact:true, tag:'physio' },
   { res:'bootcamp', cat:'Cellular Function',           exact:true, tag:'physio' },
+  // The Sketchy preclinical courses (2026-12-31): Anatomy and Physiology are each one kind of
+  // thing, whatever the chapter. Pathophysiology, Biochemistry and Biostats are core and untagged.
+  { res:'skanat', cat:'',                               tag:'anat'   },
+  { res:'skphys', cat:'',                               tag:'physio' },
 ];
 
 /* Per-item, for the mixed sections. [res, sys, cat, name, tag] */

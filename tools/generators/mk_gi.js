@@ -49,7 +49,9 @@ const SYS = ["Gastroenterology"];
 /* Bootcamp and UWorld Videos are carried again (Dylan, 2026-12-05), each behind its own switch,
    off to start. Bootcamp is placed by section (bcWeek, below); UWorld Videos by mk_uwvid.js from
    data/uworld-videos-map.txt, so they are left out of the checks here. */
-const NO_RES = [];
+/* The Sketchy preclinical courses came after this unit's exam (mk_sketchy.js, 2026-12-31): the unit
+   doesn't carry them, and says so in its noRes. */
+const NO_RES = ['skpath', 'skbiochem', 'skanat', 'skphys', 'skbiostat'];
 
 /* ---- weeks, straight off the printed calendar (Term 3, SYST 9500) ----
    Exams, quizzes, make-ups, sim labs and feedback sessions are left out, as in the other
@@ -329,7 +331,7 @@ if (bad.length) { console.error('MAPPINGS POINTING AT A WEEK THAT DOES NOT EXIST
 
 const blk = { id:"gi-multisystem", name:"GI, Nutrition & Multisystem", systems:SYS, weeks,
   shelf:"2026-12-11", checkpoints:["2026-11-13","2026-11-20","2026-12-04"],
-  videoWeek, exclude, include:Object.keys(include), bcWeek };
+  videoWeek, exclude, include:Object.keys(include), bcWeek, noRes:NO_RES };
 
 /* ---- splice into index.html, and register the block ---- */
 let app = fs.readFileSync(APP, 'utf8');

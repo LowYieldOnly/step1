@@ -235,7 +235,7 @@ const s6 = await p.evaluate(() => {
   const out = {};
   todayISO = () => '2026-12-02'; reflow();
   const c = S.cfg, pass0 = c.pass, made0 = c.made;
-  out.fields = { custom: c.custom, picks: (c.picks || []).length, events: Object.keys(c.events || {}).length, rewatch: c.rewatch, made: !!c.made, catEd: c.catEd };
+  out.fields = { custom: c.custom, picks: (c.picks || []).length, events: Object.keys(c.events || {}).length, rewatch: c.rewatch, made: !!c.made, catEd: c.catEd === CAT_CURRENT_ED };
   // Plan editor: the list, watched videos, exam and review days; no systems, resources or quizzes
   VIEW = 'adjust'; ADJ_VIEW = 'edit'; render();
   out.cards = [...document.querySelectorAll('.cardhd')].map(e => e.textContent);
@@ -258,7 +258,7 @@ const s6 = await p.evaluate(() => {
   return out;
 });
 chk('C84-23 the plan keeps its list, days, choice and catalog edition',
-  J(s6.fields) === J({ custom: true, picks: 2, events: 2, rewatch: true, made: true, catEd: '2026.2' }), J(s6.fields));
+  J(s6.fields) === J({ custom: true, picks: 2, events: 2, rewatch: true, made: true, catEd: true }), J(s6.fields));
 chk('C84-24 Plan shows the list, watched videos and exam and review days, and none of the systems, resources or quizzes',
   ['Your list', 'Add to your list', 'Videos you’ve already watched', 'Practice exams & review days', 'Rest days'].every(t => s6.cards.includes(t))
     && !s6.cards.some(t => /Video resources|study order|Quizzes|Videos in this plan/.test(t)) && s6.reflowed, J(s6.cards));

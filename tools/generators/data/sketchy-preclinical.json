@@ -1,0 +1,4674 @@
+{
+ "source": "Sketchy_preclinical_videos_-_Preclinical_videos.csv, supplied by Dylan 2026-12-31: Sketchy's preclinical library, 667 videos across 8 courses (Course, Unit, Chapter, Video, Runtime in minutes)",
+ "videos": [
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Positive Cocci",
+   "name": "Staphylococcus aureus",
+   "min": 11
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Positive Cocci",
+   "name": "Staphylococcus epidermidis & saprophyticus",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Positive Cocci",
+   "name": "Streptococcus pyogenes (Group A Strep)",
+   "min": 15
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Positive Cocci",
+   "name": "Streptococcus agalactiae (Group B Strep)",
+   "min": 5
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Positive Cocci",
+   "name": "Streptococcus pneumoniae & viridans",
+   "min": 9
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Positive Cocci",
+   "name": "Enterococcus faecium & faecalis",
+   "min": 4
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Positive Cocci",
+   "name": "Streptococcus gallolyticus (Group D Strep)",
+   "min": 7
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Positive Bacilli",
+   "name": "Bacillus anthracis & cereus",
+   "min": 10
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Positive Bacilli",
+   "name": "Clostridium tetani",
+   "min": 7
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Positive Bacilli",
+   "name": "Clostridium botulinum",
+   "min": 8
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Positive Bacilli",
+   "name": "Clostridium perfringens",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Positive Bacilli",
+   "name": "Clostridioides difficile",
+   "min": 11
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Positive Bacilli",
+   "name": "Corynebacterium diphtheriae",
+   "min": 7
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Positive Bacilli",
+   "name": "Listeria monocytogenes",
+   "min": 4
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Positive Branching Filamentous Rods",
+   "name": "Actinomyces israelii",
+   "min": 3
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Positive Branching Filamentous Rods",
+   "name": "Nocardia asteroides",
+   "min": 7
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Cocci",
+   "name": "Neisseria Overview",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Cocci",
+   "name": "Neisseria meningitidis",
+   "min": 14
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Cocci",
+   "name": "Neisseria gonorrhoeae",
+   "min": 10
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Cocci",
+   "name": "Moraxella catarrhalis",
+   "min": 7
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Enteric Tract",
+   "name": "Klebsiella pneumoniae, Enterobacter spp., Serratia marcescens",
+   "min": 8
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Enteric Tract",
+   "name": "Salmonella: Intro to Salmonella & NTS",
+   "min": 9
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Enteric Tract",
+   "name": "Salmonella: Typhoidal Salmonella",
+   "min": 8
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Enteric Tract",
+   "name": "Shigella spp.",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Enteric Tract",
+   "name": "Escherichia coli (ETEC & EHEC)",
+   "min": 9
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Enteric Tract",
+   "name": "Yersinia enterocolitica & pestis",
+   "min": 8
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Enteric Tract",
+   "name": "Campylobacter jejuni",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Enteric Tract",
+   "name": "Vibrio spp.",
+   "min": 5
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Enteric Tract",
+   "name": "Helicobacter pylori",
+   "min": 5
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Enteric Tract",
+   "name": "Proteus mirabilis",
+   "min": 3
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Enteric Tract",
+   "name": "Bacteroides fragilis",
+   "min": 11
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Respiratory Tract",
+   "name": "Bordetella pertussis",
+   "min": 8
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Respiratory Tract",
+   "name": "Haemophilus influenzae",
+   "min": 9
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Respiratory Tract",
+   "name": "Legionella pneumophila",
+   "min": 7
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Respiratory Tract",
+   "name": "Pseudomonas aeruginosa",
+   "min": 10
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Respiratory Tract",
+   "name": "Burkholderia pseudomallei & cepacia complex",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Zoonotics",
+   "name": "Bartonella henselae",
+   "min": 4
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Zoonotics",
+   "name": "Brucella spp.",
+   "min": 5
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Zoonotics",
+   "name": "Francisella tularensis",
+   "min": 4
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Zoonotics",
+   "name": "Pasteurella multocida",
+   "min": 4
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Negative Bacilli: Zoonotics",
+   "name": "Anaplasma phagocytophilum & Ehrlichia chaffeensis",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Mycobacteria",
+   "name": "Mycobacterium tuberculosis",
+   "min": 17
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Mycobacteria",
+   "name": "Mycobacterium leprae",
+   "min": 9
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Mycobacteria",
+   "name": "Mycobacterium avium intracellulare, Mycobacterium scrofulaceum, Mycobacterium marinum",
+   "min": 7
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Spirochetes",
+   "name": "Borrelia burgdorferi",
+   "min": 8
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Spirochetes",
+   "name": "Borrelia recurrentis",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Spirochetes",
+   "name": "Leptospira interrogans",
+   "min": 4
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Spirochetes",
+   "name": "Treponema pallidum",
+   "min": 13
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Indeterminate Bacteria",
+   "name": "Chlamydia trachomatis, Chlamydophila pneumoniae, Chlamydophila psittaci",
+   "min": 15
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Indeterminate Bacteria",
+   "name": "Coxiella burnetii",
+   "min": 5
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Indeterminate Bacteria",
+   "name": "Gardnerella vaginalis",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Indeterminate Bacteria",
+   "name": "Mycoplasma pneumoniae",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Indeterminate Bacteria",
+   "name": "Rickettsia Overview",
+   "min": 4
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Indeterminate Bacteria",
+   "name": "Rickettsia prowazekii",
+   "min": 4
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Bacteria",
+   "cat": "Gram-Indeterminate Bacteria",
+   "name": "Rickettsia rickettsii",
+   "min": 4
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Fungi",
+   "cat": "Systemic Mycoses",
+   "name": "Histoplasma capsulatum",
+   "min": 10
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Fungi",
+   "cat": "Systemic Mycoses",
+   "name": "Blastomyces dermatitidis",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Fungi",
+   "cat": "Systemic Mycoses",
+   "name": "Coccidioides immitis",
+   "min": 7
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Fungi",
+   "cat": "Systemic Mycoses",
+   "name": "Paracoccidioides brasiliensis",
+   "min": 5
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Fungi",
+   "cat": "Cutaneous Mycoses",
+   "name": "Malassezia furfur",
+   "min": 5
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Fungi",
+   "cat": "Cutaneous Mycoses",
+   "name": "Epidermophyton spp., Trichophyton spp., Microsporum spp. (Dermatophytes)",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Fungi",
+   "cat": "Cutaneous Mycoses",
+   "name": "Sporothrix schenckii",
+   "min": 4
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Fungi",
+   "cat": "Opportunistic Fungal Infections",
+   "name": "Candida albicans",
+   "min": 13
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Fungi",
+   "cat": "Opportunistic Fungal Infections",
+   "name": "Aspergillus fumigatus",
+   "min": 11
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Fungi",
+   "cat": "Opportunistic Fungal Infections",
+   "name": "Cryptococcus neoformans",
+   "min": 9
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Fungi",
+   "cat": "Opportunistic Fungal Infections",
+   "name": "Mucor spp. & Rhizopus spp. (Mucormycetes)",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Fungi",
+   "cat": "Opportunistic Fungal Infections",
+   "name": "Pneumocystis jirovecii",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Positive Sense",
+   "name": "Picornaviridae Overview",
+   "min": 11
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Positive Sense",
+   "name": "Poliovirus (Picornaviridae)",
+   "min": 7
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Positive Sense",
+   "name": "Coxsackievirus A & B (Picornaviridae)",
+   "min": 5
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Positive Sense",
+   "name": "Rhinovirus (Picornaviridae)",
+   "min": 5
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Positive Sense",
+   "name": "Hepatitis A Virus (Picornaviridae)",
+   "min": 7
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Positive Sense",
+   "name": "Norovirus & Norwalk Virus (Caliciviridae)",
+   "min": 5
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Positive Sense",
+   "name": "Flaviviridae Overview",
+   "min": 9
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Positive Sense",
+   "name": "Hepatitis C Virus (Flaviviridae)",
+   "min": 7
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Positive Sense",
+   "name": "Coronavirus (Coronaviridae)",
+   "min": 13
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Positive Sense",
+   "name": "Equine Encephalitis Viruses & Chikungunya Virus (Togaviridae)",
+   "min": 7
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Positive Sense",
+   "name": "Rubella Virus (Matonaviridae)",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Positive Sense",
+   "name": "HIV Overview (Retroviridae)",
+   "min": 15
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Positive Sense",
+   "name": "HIV Life Cycle (Retroviridae)",
+   "min": 9
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Negative Sense",
+   "name": "Influenzavirus (Orthomyxoviridae)",
+   "min": 18
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Negative Sense",
+   "name": "Measles, Mumps, Parainfluenza Viruses (Paramyxoviridae)",
+   "min": 13
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Negative Sense",
+   "name": "Respiratory Syncytial Virus & Human Metapneumovirus (Pneumoviridae)",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Negative Sense",
+   "name": "Rabies Virus (Rhabdoviridae)",
+   "min": 11
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Negative Sense",
+   "name": "Ebolavirus & Marburgvirus (Filoviridae)",
+   "min": 5
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Negative Sense",
+   "name": "Hantavirus, California Encephalitis, Rift Valley Fever Viruses (Bunyaviridae)",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Negative Sense",
+   "name": "Lymphocytic Choriomeningitis Virus (Arenaviridae)",
+   "min": 5
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "RNA Viruses: Negative Sense",
+   "name": "Rotavirus & Colorado Tick Fever Virus (Reoviridae)",
+   "min": 7
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "DNA Viruses",
+   "name": "Herpes Simplex Virus Types 1 & 2 (Herpesviridae)",
+   "min": 11
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "DNA Viruses",
+   "name": "Cytomegalovirus (Herpesviridae)",
+   "min": 12
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "DNA Viruses",
+   "name": "Epstein-Barr Virus (Herpesviridae)",
+   "min": 13
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "DNA Viruses",
+   "name": "Varicella-Zoster Virus (Herpesviridae)",
+   "min": 12
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "DNA Viruses",
+   "name": "HHV-6 & Roseola (Herpesviridae)",
+   "min": 5
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "DNA Viruses",
+   "name": "HHV-8 & Kaposi's Sarcoma (Herpesviridae)",
+   "min": 7
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "DNA Viruses",
+   "name": "JC Polyomavirus & BK Polyomavirus (Polyomaviridae)",
+   "min": 7
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "DNA Viruses",
+   "name": "Human Papillomavirus (Papillomaviridae)",
+   "min": 14
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "DNA Viruses",
+   "name": "Parvovirus B19 (Parvoviridae)",
+   "min": 7
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "DNA Viruses",
+   "name": "Adenovirus (Adenoviridae)",
+   "min": 5
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "DNA Viruses",
+   "name": "Smallpox Virus, Cowpox Virus, and Molluscum Contagiosum Virus (Poxviridae)",
+   "min": 8
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "DNA Viruses",
+   "name": "Hepatitis B Viral Basics & Infectious Diseases (Hepadnaviridae)",
+   "min": 19
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Viruses",
+   "cat": "DNA Viruses",
+   "name": "Hepatitis B Viral Life Cycle (Hepadnaviridae) [Old Version]",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Parasites",
+   "cat": "Protozoa of the Intestinal Tract",
+   "name": "Giardia lamblia",
+   "min": 5
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Parasites",
+   "cat": "Protozoa of the Intestinal Tract",
+   "name": "Entamoeba histolytica",
+   "min": 8
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Parasites",
+   "cat": "Protozoa of the Intestinal Tract",
+   "name": "Cryptosporidium spp.",
+   "min": 5
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Parasites",
+   "cat": "Protozoa of the CNS",
+   "name": "Toxoplasma gondii",
+   "min": 9
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Parasites",
+   "cat": "Protozoa of the CNS",
+   "name": "Trypanosoma brucei",
+   "min": 10
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Parasites",
+   "cat": "Protozoa of the CNS",
+   "name": "Naegleria fowleri",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Parasites",
+   "cat": "Protozoa of the Blood",
+   "name": "Trypanosoma cruzi",
+   "min": 9
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Parasites",
+   "cat": "Protozoa of the Blood",
+   "name": "Babesia spp.",
+   "min": 7
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Parasites",
+   "cat": "Protozoa of the Blood",
+   "name": "Plasmodium: Infection & Lifecycle",
+   "min": 13
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Parasites",
+   "cat": "Protozoa of the Blood",
+   "name": "Plasmodium: Treatment & PPX",
+   "min": 9
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Parasites",
+   "cat": "Protozoa of the Blood",
+   "name": "Leishmania braziliensis & donovani",
+   "min": 6
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Parasites",
+   "cat": "Protozoa: Other Tissue",
+   "name": "Trichomonas vaginalis",
+   "min": 8
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Parasites",
+   "cat": "Helminths: Nematodes",
+   "name": "Intestinal Nematodes: Enterobius, Ancylostoma, Necator, Ascaris, Strongyloides, and Trichinella",
+   "min": 13
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Parasites",
+   "cat": "Helminths: Nematodes",
+   "name": "Tissue Nematodes: Dracunculus medinensis, Wuchereria bancrofti, Onchocerca volvulus, Toxocara canis, and Loa loa",
+   "min": 11
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Parasites",
+   "cat": "Helminths: Trematodes & Cestodes",
+   "name": "Cestodes",
+   "min": 10
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Parasites",
+   "cat": "Helminths: Trematodes & Cestodes",
+   "name": "Trematodes",
+   "min": 11
+  },
+  {
+   "course": "Microbiology",
+   "unit": "Parasites",
+   "cat": "Ectoparasites",
+   "name": "Scabies, Lice, Crabs",
+   "min": 11
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Autonomic Drugs",
+   "cat": "Parasympathetic",
+   "name": "Cholinomimetics",
+   "min": 16
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Autonomic Drugs",
+   "cat": "Parasympathetic",
+   "name": "Acetylcholinesterase Inhibitors",
+   "min": 14
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Autonomic Drugs",
+   "cat": "Parasympathetic",
+   "name": "Muscarinic Antagonists",
+   "min": 20
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Autonomic Drugs",
+   "cat": "Sympathetic",
+   "name": "Sympathomimetics",
+   "min": 30
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Autonomic Drugs",
+   "cat": "Sympathetic",
+   "name": "Indirect Sympathomimetics",
+   "min": 17
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Autonomic Drugs",
+   "cat": "Sympathetic",
+   "name": "Alpha Drugs",
+   "min": 22
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Autonomic Drugs",
+   "cat": "Sympathetic",
+   "name": "Beta Blockers",
+   "min": 24
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Cardiovascular & Renal",
+   "cat": "Heart Failure Drugs",
+   "name": "Digoxin",
+   "min": 17
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Cardiovascular & Renal",
+   "cat": "Heart Failure Drugs",
+   "name": "ACE Inhibitors, ARBs, Aliskiren",
+   "min": 26
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Cardiovascular & Renal",
+   "cat": "Heart Failure Drugs",
+   "name": "Sacubitril-Valsartan, Milrinone, Nesiritide, Ivabradine",
+   "min": 12
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Cardiovascular & Renal",
+   "cat": "Diuretics",
+   "name": "Acetazolamide & Mannitol",
+   "min": 24
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Cardiovascular & Renal",
+   "cat": "Diuretics",
+   "name": "Loop Diuretics",
+   "min": 17
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Cardiovascular & Renal",
+   "cat": "Diuretics",
+   "name": "Thiazides",
+   "min": 20
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Cardiovascular & Renal",
+   "cat": "Diuretics",
+   "name": "Potassium-Sparing Diuretics",
+   "min": 25
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Cardiovascular & Renal",
+   "cat": "Antihypertensives",
+   "name": "Calcium Channel Blockers",
+   "min": 21
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Cardiovascular & Renal",
+   "cat": "Antihypertensives",
+   "name": "Primary Hypertension & Hypertensive Emergency",
+   "min": 17
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Cardiovascular & Renal",
+   "cat": "Antiarrhythmics",
+   "name": "Class I A-C Antiarrhythmics",
+   "min": 24
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Cardiovascular & Renal",
+   "cat": "Antiarrhythmics",
+   "name": "Class II Antiarrhythmics",
+   "min": 10
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Cardiovascular & Renal",
+   "cat": "Antiarrhythmics",
+   "name": "Class III Antiarrhythmics",
+   "min": 12
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Cardiovascular & Renal",
+   "cat": "Antiarrhythmics",
+   "name": "Class IV Antiarrhythmics",
+   "min": 9
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Cardiovascular & Renal",
+   "cat": "Antiarrhythmics",
+   "name": "Class V Antiarrhythmics",
+   "min": 13
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Blood & Inflammation",
+   "cat": "Anticoagulants & Thrombolytics",
+   "name": "Heparin, LMWH, Fondaparinux, Direct Thrombin Inhibitors, Xa Inhibitors",
+   "min": 30
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Blood & Inflammation",
+   "cat": "Anticoagulants & Thrombolytics",
+   "name": "Warfarin",
+   "min": 21
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Blood & Inflammation",
+   "cat": "Anticoagulants & Thrombolytics",
+   "name": "Antiplatelet Agents",
+   "min": 29
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Blood & Inflammation",
+   "cat": "Anticoagulants & Thrombolytics",
+   "name": "Thrombolytics",
+   "min": 15
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Blood & Inflammation",
+   "cat": "Dyslipidemia Drugs",
+   "name": "Statins",
+   "min": 26
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Blood & Inflammation",
+   "cat": "Dyslipidemia Drugs",
+   "name": "Cholestyramine & Ezetimibe",
+   "min": 17
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Blood & Inflammation",
+   "cat": "Dyslipidemia Drugs",
+   "name": "Fibrates & Niacin",
+   "min": 16
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Blood & Inflammation",
+   "cat": "Dyslipidemia Drugs",
+   "name": "PCSK9 Inhibitors",
+   "min": 10
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Blood & Inflammation",
+   "cat": "Anti-Inflammatory",
+   "name": "NSAIDs",
+   "min": 34
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Blood & Inflammation",
+   "cat": "Anti-Inflammatory",
+   "name": "Gout Drugs",
+   "min": 24
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Blood & Inflammation",
+   "cat": "Anti-Inflammatory",
+   "name": "Immunosuppressants",
+   "min": 7
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Blood & Inflammation",
+   "cat": "Anti-Inflammatory",
+   "name": "TNF Inhibitors",
+   "min": 7
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Smooth Muscle",
+   "cat": "Vasoactive",
+   "name": "Nitrates",
+   "min": 16
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Smooth Muscle",
+   "cat": "Vasoactive",
+   "name": "Triptans & Migraine",
+   "min": 9
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Smooth Muscle",
+   "cat": "Vasoactive",
+   "name": "Prostaglandins, Prostacyclin, Bosentan, PDE5 Inhibitors",
+   "min": 16
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Smooth Muscle",
+   "cat": "Allergy & Pulmonary",
+   "name": "Antihistamines",
+   "min": 16
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Smooth Muscle",
+   "cat": "Allergy & Pulmonary",
+   "name": "Asthma Therapy",
+   "min": 22
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "GI & Endocrine",
+   "cat": "GI",
+   "name": "Antiemetic Agents",
+   "min": 15
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "GI & Endocrine",
+   "cat": "GI",
+   "name": "H2 Receptor Blockers & PPIs",
+   "min": 22
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "GI & Endocrine",
+   "cat": "GI",
+   "name": "Laxatives",
+   "min": 12
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "GI & Endocrine",
+   "cat": "GI",
+   "name": "Antidiarrheal Agents",
+   "min": 9
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "GI & Endocrine",
+   "cat": "Diabetes",
+   "name": "Insulin, Sulfonylureas, Meglitinides, GLP-1 Agonists, DPP-4 Inhibitors",
+   "min": 30
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "GI & Endocrine",
+   "cat": "Diabetes",
+   "name": "Metformin, Thiazolidinediones, Pramlintide, SGLT2 Inhibitors",
+   "min": 17
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "GI & Endocrine",
+   "cat": "Thyroid, Parathyroid, Adrenal",
+   "name": "Propylthiouracil, Methimazole, Levothyroxine",
+   "min": 16
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "GI & Endocrine",
+   "cat": "Thyroid, Parathyroid, Adrenal",
+   "name": "Bisphosphonates, Raloxifene, Denosumab, Calcitonin",
+   "min": 18
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "GI & Endocrine",
+   "cat": "Thyroid, Parathyroid, Adrenal",
+   "name": "Teriparatide, Vitamin D, Cinacalcet, Sevelamer",
+   "min": 19
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "GI & Endocrine",
+   "cat": "Thyroid, Parathyroid, Adrenal",
+   "name": "Glucocorticoids",
+   "min": 21
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "GI & Endocrine",
+   "cat": "Hypothalamic & Pituitary",
+   "name": "Growth Hormone, Mecasermin, Octreotide, Pegvisomant",
+   "min": 19
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "GI & Endocrine",
+   "cat": "Hypothalamic & Pituitary",
+   "name": "ADH, DDAVP, ADH Receptor Antagonists",
+   "min": 18
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "GI & Endocrine",
+   "cat": "Sex Hormones",
+   "name": "SERMs & Aromatase Inhibitors",
+   "min": 10
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "GI & Endocrine",
+   "cat": "Sex Hormones",
+   "name": "LHRH Agonists/GnRH Analogs",
+   "min": 8
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "GI & Endocrine",
+   "cat": "Sex Hormones",
+   "name": "Non-Steroidal Antiandrogens (NSAAs)",
+   "min": 7
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Anesthetics & Analgesics",
+   "name": "IV Anesthetics",
+   "min": 15
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Anesthetics & Analgesics",
+   "name": "Inhaled Anesthetics & Dantrolene",
+   "min": 15
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Anesthetics & Analgesics",
+   "name": "Opioids, Naloxone, Naltrexone",
+   "min": 20
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Anesthetics & Analgesics",
+   "name": "Local Anesthetics",
+   "min": 14
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Antidepressants & Anxiolytics",
+   "name": "SSRIs, SNRIs, Cyproheptadine",
+   "min": 21
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Antidepressants & Anxiolytics",
+   "name": "Tricyclic Antidepressants",
+   "min": 16
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Antidepressants & Anxiolytics",
+   "name": "MAO Inhibitors",
+   "min": 13
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Antidepressants & Anxiolytics",
+   "name": "Bupropion, Mirtazapine, Trazodone",
+   "min": 15
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Antidepressants & Anxiolytics",
+   "name": "Buspirone",
+   "min": 4
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Mood Stabilizers & Antiepileptic Drugs",
+   "name": "Lithium",
+   "min": 12
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Mood Stabilizers & Antiepileptic Drugs",
+   "name": "Broad-Spectrum Antiepileptics",
+   "min": 14
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Mood Stabilizers & Antiepileptic Drugs",
+   "name": "Ethosuximide",
+   "min": 6
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Mood Stabilizers & Antiepileptic Drugs",
+   "name": "Carbamazepine, Oxcarbazepine, Phenytoin, Tiagabine, Vigabatrin",
+   "min": 20
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Mood Stabilizers & Antiepileptic Drugs",
+   "name": "Gabapentin & Pregabalin",
+   "min": 3
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Antipsychotics & Parkinson's",
+   "name": "First-Generation Antipsychotics",
+   "min": 9
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Antipsychotics & Parkinson's",
+   "name": "Second-Generation Antipsychotics",
+   "min": 17
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Antipsychotics & Parkinson's",
+   "name": "Parkinsonism Drugs",
+   "min": 20
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Psychostimulants: Narcolepsy & ADHD",
+   "name": "Narcolepsy Drugs",
+   "min": 10
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Psychostimulants: Narcolepsy & ADHD",
+   "name": "Amphetamine, Dexamphetamine, Lisdexamfetamine, Methylphenidate",
+   "min": 9
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Sedative-Hypnotics",
+   "name": "Benzodiazepines & Flumazenil",
+   "min": 20
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Sedative-Hypnotics",
+   "name": "Nonbenzodiazepine Hypnotics, Melatonin, Ramelteon",
+   "min": 13
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Sedative-Hypnotics",
+   "name": "Barbiturates",
+   "min": 14
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Smoking Cessation Aids",
+   "name": "Varenicline",
+   "min": 10
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Alzheimer's Medications",
+   "name": "Alzheimer's Disease Medications",
+   "min": 7
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Neuro & Psych",
+   "cat": "Muscle Relaxants",
+   "name": "Skeletal Muscle Relaxants",
+   "min": 7
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Cell Wall & Membrane-Active Antibiotics",
+   "name": "Penicillin",
+   "min": 13
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Cell Wall & Membrane-Active Antibiotics",
+   "name": "Nafcillin, Oxacillin, Methicillin, Dicloxacillin",
+   "min": 6
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Cell Wall & Membrane-Active Antibiotics",
+   "name": "Ampicillin, Amoxicillin, Piperacillin, Ticarcillin",
+   "min": 13
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Cell Wall & Membrane-Active Antibiotics",
+   "name": "Cephalosporins",
+   "min": 15
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Cell Wall & Membrane-Active Antibiotics",
+   "name": "Monobactams & Carbapenems",
+   "min": 9
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Cell Wall & Membrane-Active Antibiotics",
+   "name": "Vancomycin",
+   "min": 11
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Cell Wall & Membrane-Active Antibiotics",
+   "name": "Daptomycin",
+   "min": 6
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Inhibitors of Bacterial Protein Synthesis",
+   "name": "Tetracyclines",
+   "min": 13
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Inhibitors of Bacterial Protein Synthesis",
+   "name": "Macrolides",
+   "min": 9
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Inhibitors of Bacterial Protein Synthesis",
+   "name": "Clindamycin",
+   "min": 11
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Inhibitors of Bacterial Protein Synthesis",
+   "name": "Chloramphenicol",
+   "min": 5
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Inhibitors of Bacterial Protein Synthesis",
+   "name": "Linezolid",
+   "min": 7
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Inhibitors of Bacterial Protein Synthesis",
+   "name": "Aminoglycosides",
+   "min": 13
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Antimycobacterials",
+   "name": "Tuberculosis Drugs",
+   "min": 17
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Antimycobacterials",
+   "name": "Leprosy Drugs",
+   "min": 7
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Other Antibiotics",
+   "name": "Trimethoprim/Sulfamethoxazole",
+   "min": 17
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Other Antibiotics",
+   "name": "Fluoroquinolones",
+   "min": 12
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Other Antibiotics",
+   "name": "Metronidazole",
+   "min": 9
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Antifungals",
+   "name": "Amphotericin & Flucytosine",
+   "min": 12
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Antifungals",
+   "name": "Azoles",
+   "min": 12
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Antifungals",
+   "name": "Griseofulvin, Terbinafine, Echinocandins",
+   "min": 9
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "HIV Antivirals",
+   "name": "NRTIs",
+   "min": 12
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "HIV Antivirals",
+   "name": "NNRTIs",
+   "min": 5
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "HIV Antivirals",
+   "name": "Protease Inhibitors",
+   "min": 7
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "HIV Antivirals",
+   "name": "Maraviroc, Fusion Inhibitors, Integrase Inhibitors",
+   "min": 10
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Other Antivirals",
+   "name": "Acyclovir, Valacyclovir, Famciclovir",
+   "min": 14
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Other Antivirals",
+   "name": "Hepatitis C: Direct-Acting Antivirals (DAAs)",
+   "min": 6
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antimicrobials",
+   "cat": "Other Antivirals",
+   "name": "Ganciclovir, Valganciclovir, Foscarnet, Cidofovir",
+   "min": 12
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antineoplastics",
+   "cat": "Antimetabolites",
+   "name": "Methotrexate, Leucovorin, 5-fluorouracil, Hydroxyurea",
+   "min": 29
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antineoplastics",
+   "cat": "Antimetabolites",
+   "name": "Azathioprine, 6-mercaptopurine, Mycophenolate Mofetil",
+   "min": 15
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antineoplastics",
+   "cat": "Antimetabolites",
+   "name": "Cytotoxic Nucleoside Analogs",
+   "min": 7
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antineoplastics",
+   "cat": "DNA & Cellular Division",
+   "name": "Alkylating Agents",
+   "min": 12
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antineoplastics",
+   "cat": "DNA & Cellular Division",
+   "name": "Platins",
+   "min": 6
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antineoplastics",
+   "cat": "DNA & Cellular Division",
+   "name": "Cytotoxic Antibiotics",
+   "min": 8
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antineoplastics",
+   "cat": "DNA & Cellular Division",
+   "name": "Topoisomerase Inhibitors",
+   "min": 6
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antineoplastics",
+   "cat": "DNA & Cellular Division",
+   "name": "Mitotic Inhibitors",
+   "min": 7
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antineoplastics",
+   "cat": "Kinase Inhibitors & Monoclonal Antibodies",
+   "name": "Kinase Inhibitors",
+   "min": 15
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antineoplastics",
+   "cat": "Kinase Inhibitors & Monoclonal Antibodies",
+   "name": "Monoclonal Antibody Therapy",
+   "min": 23
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Antineoplastics",
+   "cat": "Immunology",
+   "name": "Interferons",
+   "min": 10
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Pharmacology Foundations",
+   "cat": "Pharmacokinetic Basics",
+   "name": "Membranes: Partition Coefficient, Passive Diffusion, and Active Transport",
+   "min": 12
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Pharmacology Foundations",
+   "cat": "Pharmacokinetic Basics",
+   "name": "Plasma Concentration & Therapeutic Range",
+   "min": 9
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Pharmacology Foundations",
+   "cat": "Absorption",
+   "name": "Oral Drug Absorption & Bioavailability (F)",
+   "min": 13
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Pharmacology Foundations",
+   "cat": "Absorption",
+   "name": "Intro to Drug Absorption via Parenteral Routes",
+   "min": 16
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Pharmacology Foundations",
+   "cat": "Distribution",
+   "name": "Drug Distribution & Protein Binding",
+   "min": 16
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Pharmacology Foundations",
+   "cat": "Distribution",
+   "name": "Volume of Distribution",
+   "min": 11
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Pharmacology Foundations",
+   "cat": "Metabolism",
+   "name": "Intro to CYP450 Enzymes",
+   "min": 10
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Pharmacology Foundations",
+   "cat": "Metabolism",
+   "name": "P-Glycoprotein & Enterohepatic Recycling",
+   "min": 8
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Pharmacology Foundations",
+   "cat": "Elimination",
+   "name": "Clearance & Area Under the Curve",
+   "min": 8
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Pharmacology Foundations",
+   "cat": "Elimination",
+   "name": "Elimination-Rate Constant, Half-Life, Steady State",
+   "min": 12
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Pharmacology Foundations",
+   "cat": "Pharmacodynamic Basics",
+   "name": "Agonists, Antagonists, Allosteric Modulators",
+   "min": 11
+  },
+  {
+   "course": "Pharmacology",
+   "unit": "Pharmacology Foundations",
+   "cat": "Drug-Drug Interactions",
+   "name": "Intro to Pharmacodynamic & Pharmacokinetic Drug Interactions",
+   "min": 11
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Cardiac",
+   "cat": "Ischemic Heart Disease",
+   "name": "Myocardial Response to Ischemia",
+   "min": 27
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Cardiac",
+   "cat": "Ischemic Heart Disease",
+   "name": "Stable Angina, Vasospastic Angina, Acute Coronary Syndromes (UA, NSTEMI, STEMI)",
+   "min": 26
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Cardiac",
+   "cat": "Ischemic Heart Disease",
+   "name": "Acute Myocardial Infarction & Post-MI Timeline",
+   "min": 32
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Cardiac",
+   "cat": "Heart Failure",
+   "name": "Congestive Heart Failure: Pathophysiology",
+   "min": 26
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Cardiac",
+   "cat": "Heart Failure",
+   "name": "Congestive Heart Failure: Clinical Manifestations",
+   "min": 24
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Cardiac",
+   "cat": "Myocardial & Pericardial Disorders",
+   "name": "Dilated & Restrictive Cardiomyopathy",
+   "min": 23
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Cardiac",
+   "cat": "Myocardial & Pericardial Disorders",
+   "name": "Hypertrophic Cardiomyopathy",
+   "min": 19
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Cardiac",
+   "cat": "Myocardial & Pericardial Disorders",
+   "name": "Myocarditis",
+   "min": 14
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Cardiac",
+   "cat": "Myocardial & Pericardial Disorders",
+   "name": "Pericarditis & Constrictive Pericarditis",
+   "min": 20
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Cardiac",
+   "cat": "Valvular Disorders",
+   "name": "Mitral Stenosis, Acute Rheumatic Fever, Rheumatic Heart Disease",
+   "min": 26
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Cardiac",
+   "cat": "Valvular Disorders",
+   "name": "Mitral Valve Regurgitation & Prolapse",
+   "min": 20
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Cardiac",
+   "cat": "Valvular Disorders",
+   "name": "Aortic Stenosis & Regurgitation",
+   "min": 22
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Cardiac",
+   "cat": "Congenital Heart Disease",
+   "name": "Left-to-Right Shunts",
+   "min": 25
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Cardiac",
+   "cat": "Congenital Heart Disease",
+   "name": "Right-to-Left Shunts",
+   "min": 17
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Vascular",
+   "cat": "Atherosclerosis",
+   "name": "Atherosclerosis Pathophysiology",
+   "min": 24
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Vascular",
+   "cat": "Atherosclerosis",
+   "name": "Peripheral Artery Disease",
+   "min": 11
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Vascular",
+   "cat": "Hypertension",
+   "name": "Hypertension",
+   "min": 24
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Vascular",
+   "cat": "Hypertension",
+   "name": "Aortic Aneurysm",
+   "min": 23
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Vascular",
+   "cat": "Hypertension",
+   "name": "Aortic Dissection",
+   "min": 13
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Vascular",
+   "cat": "Vasculitides",
+   "name": "Large & Medium Vessel Vasculitides",
+   "min": 28
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Vascular",
+   "cat": "Vasculitides",
+   "name": "Small Vessel Vasculitides",
+   "min": 26
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Pulmonary",
+   "cat": "Obstructive Lung Disease",
+   "name": "COPD & Emphysema",
+   "min": 28
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Pulmonary",
+   "cat": "Obstructive Lung Disease",
+   "name": "Asthma & Bronchiectasis",
+   "min": 19
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Pulmonary",
+   "cat": "Restrictive Lung Disease",
+   "name": "Restrictive Lung Disease Overview",
+   "min": 18
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Pulmonary",
+   "cat": "Restrictive Lung Disease",
+   "name": "Idiopathic Pulmonary Fibrosis",
+   "min": 13
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Pulmonary",
+   "cat": "Restrictive Lung Disease",
+   "name": "Pneumoconioses",
+   "min": 16
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Pulmonary",
+   "cat": "Restrictive Lung Disease",
+   "name": "Sarcoidosis & Berylliosis",
+   "min": 21
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Pulmonary",
+   "cat": "Acute Lung Disorders",
+   "name": "Pneumothorax",
+   "min": 18
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Pulmonary",
+   "cat": "Acute Lung Disorders",
+   "name": "Acute Respiratory Distress Syndrome (ARDS)",
+   "min": 16
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Pulmonary",
+   "cat": "Acute Lung Disorders",
+   "name": "Deep Vein Thrombosis & Pulmonary Embolism",
+   "min": 24
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Pulmonary",
+   "cat": "Lung Cancer",
+   "name": "Lung Carcinoma",
+   "min": 30
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Renal",
+   "cat": "Acute Kidney Injury",
+   "name": "Renal Function Tests & Acute Kidney Injury (AKI)",
+   "min": 26
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Renal",
+   "cat": "Acute Kidney Injury",
+   "name": "Acute Tubular Necrosis (ATN)",
+   "min": 16
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Renal",
+   "cat": "Acute Kidney Injury",
+   "name": "Tubulointerstitial Nephritis",
+   "min": 16
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Renal",
+   "cat": "Glomerulopathy",
+   "name": "Nephrotic Syndrome",
+   "min": 21
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Renal",
+   "cat": "Glomerulopathy",
+   "name": "Nephritic Syndrome",
+   "min": 33
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Renal",
+   "cat": "Congenital & Chronic Kidney Disease",
+   "name": "Congenital & Cystic Kidney Disease",
+   "min": 20
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Renal",
+   "cat": "Congenital & Chronic Kidney Disease",
+   "name": "Chronic Kidney Disease (CKD)",
+   "min": 24
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Renal",
+   "cat": "Urinary Tract Obstruction",
+   "name": "Hydronephrosis & Urinary Tract Obstruction",
+   "min": 18
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Renal",
+   "cat": "Urinary Tract Obstruction",
+   "name": "Calcium Oxalate Stones & Calcium Phosphate Stones",
+   "min": 16
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Renal",
+   "cat": "Urinary Tract Obstruction",
+   "name": "Magnesium Ammonium Phosphate (MAP) Stones, Uric Acid Stones, Cystine Stones",
+   "min": 11
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Renal",
+   "cat": "Renal Cancer",
+   "name": "Renal Cell Carcinoma & Nephroblastoma",
+   "min": 12
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Renal",
+   "cat": "Volume, Electrolyte, Acid-Base Disorders",
+   "name": "Osmolality & Sodium Disorders",
+   "min": 29
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Renal",
+   "cat": "Volume, Electrolyte, Acid-Base Disorders",
+   "name": "Potassium Disorders",
+   "min": 11
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Renal",
+   "cat": "Volume, Electrolyte, Acid-Base Disorders",
+   "name": "Calcium Disorders",
+   "min": 16
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Renal",
+   "cat": "Volume, Electrolyte, Acid-Base Disorders",
+   "name": "Acid-Base Disorders",
+   "min": 31
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Renal",
+   "cat": "Volume, Electrolyte, Acid-Base Disorders",
+   "name": "Renal Tubular Acidosis (RTA)",
+   "min": 19
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "GI",
+   "cat": "Esophageal & Gastric Disorders",
+   "name": "Structural Esophageal Disorders & GERD",
+   "min": 19
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "GI",
+   "cat": "Esophageal & Gastric Disorders",
+   "name": "Esophageal Dysmotility & Cancer",
+   "min": 20
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "GI",
+   "cat": "Esophageal & Gastric Disorders",
+   "name": "Acute & Chronic Gastritis & Peptic Ulcer Disease",
+   "min": 33
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "GI",
+   "cat": "Esophageal & Gastric Disorders",
+   "name": "Gastric Dysmotility & Cancer",
+   "min": 16
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "GI",
+   "cat": "Small Bowel Disorders",
+   "name": "Small Bowel Obstruction, Ileus, Hernias",
+   "min": 16
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "GI",
+   "cat": "Small Bowel Disorders",
+   "name": "Carcinoid Tumor & Small Bowel Neoplasms",
+   "min": 16
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "GI",
+   "cat": "Small Bowel Disorders",
+   "name": "Intestinal Ischemia & Angiodysplasia",
+   "min": 17
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "GI",
+   "cat": "Small Bowel Disorders",
+   "name": "Congenital GI Disorders",
+   "min": 23
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "GI",
+   "cat": "Colorectal & Anal Disorders",
+   "name": "Large Bowel & Appendiceal Disorders",
+   "min": 16
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "GI",
+   "cat": "Colorectal & Anal Disorders",
+   "name": "Crohn's Disease & Ulcerative Colitis",
+   "min": 16
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "GI",
+   "cat": "Colorectal & Anal Disorders",
+   "name": "Colorectal Polyps & Cancer",
+   "min": 25
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "GI",
+   "cat": "Colorectal & Anal Disorders",
+   "name": "Anorectal Disorders",
+   "min": 14
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Hepatobiliary",
+   "cat": "Gallbladder & Biliary Tract Disease",
+   "name": "Lab Evaluation of Liver Injury & Hyperbilirubinemia",
+   "min": 25
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Hepatobiliary",
+   "cat": "Gallbladder & Biliary Tract Disease",
+   "name": "Gallbladder & Biliary Tract Disease",
+   "min": 27
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Hepatobiliary",
+   "cat": "Gallbladder & Biliary Tract Disease",
+   "name": "Primary Biliary Cholangitis & Primary Sclerosing Cholangitis",
+   "min": 13
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Hepatobiliary",
+   "cat": "Gallbladder & Biliary Tract Disease",
+   "name": "Biliary Cysts & Cholangiocarcinoma",
+   "min": 6
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Hepatobiliary",
+   "cat": "Liver Disease",
+   "name": "Cirrhosis: Pathogenesis & Clinical Manifestations",
+   "min": 29
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Hepatobiliary",
+   "cat": "Liver Disease",
+   "name": "Hereditary Hemochromatosis & Wilson's Disease",
+   "min": 20
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Hepatobiliary",
+   "cat": "Liver Disease",
+   "name": "Alcoholic & Non-Alcoholic Fatty Liver Disease",
+   "min": 20
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Hepatobiliary",
+   "cat": "Liver Disease",
+   "name": "Liver Tumors & Hepatocellular Carcinoma",
+   "min": 30
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Hepatobiliary",
+   "cat": "Pancreatic Disease",
+   "name": "Acute & Chronic Pancreatitis",
+   "min": 21
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Hepatobiliary",
+   "cat": "Pancreatic Disease",
+   "name": "Pancreatic Cancer & Islet Cell Tumors",
+   "min": 25
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Hypothalamic & Pituitary Disorders",
+   "name": "Hypothalamic & Pituitary Dysfunction: Etiologies",
+   "min": 12
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Hypothalamic & Pituitary Disorders",
+   "name": "Hypothalamic & Pituitary Dysfunction: Clinical Manifestations",
+   "min": 25
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Hypothalamic & Pituitary Disorders",
+   "name": "Hyperpituitarism",
+   "min": 19
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Hypothalamic & Pituitary Disorders",
+   "name": "Diabetes Insipidus & SIADH",
+   "min": 27
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Adrenal Disorders",
+   "name": "Adrenal Insufficiency",
+   "min": 22
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Adrenal Disorders",
+   "name": "Congenital Adrenal Hyperplasia (CAH)",
+   "min": 25
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Adrenal Disorders",
+   "name": "Adrenocortical Hyperfunction: Hyperaldosteronism & Hypercortisolism",
+   "min": 19
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Adrenal Disorders",
+   "name": "Cushing's Syndrome",
+   "min": 22
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Adrenal Disorders",
+   "name": "Pheochromocytoma & Neuroblastoma",
+   "min": 11
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Diabetes",
+   "name": "Diabetes Mellitus: Pathogenesis & Acute Clinical Manifestations",
+   "min": 29
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Diabetes",
+   "name": "Diabetic Ketoacidosis (DKA) & Hyperosmolar Hyperglycemic State (HHS)",
+   "min": 17
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Diabetes",
+   "name": "Diabetes Mellitus: Chronic Complications",
+   "min": 23
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Thyroid & Parathyroid",
+   "name": "Hypothyroidism Overview & Hashimoto's Thyroiditis",
+   "min": 21
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Thyroid & Parathyroid",
+   "name": "Hypothyroidism: Other Causes",
+   "min": 18
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Thyroid & Parathyroid",
+   "name": "Hyperthyroidism Overview & Graves' Disease",
+   "min": 19
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Thyroid & Parathyroid",
+   "name": "Thyroid Nodules & Cancer",
+   "min": 19
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Thyroid & Parathyroid",
+   "name": "Parathyroid Gland Disorders",
+   "min": 29
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Endocrine",
+   "cat": "Thyroid & Parathyroid",
+   "name": "Multiple Endocrine Neoplasia (MEN)",
+   "min": 12
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Reproductive & GU",
+   "cat": "Uterine & Vulvovaginal Disorders",
+   "name": "Abnormal Uterine Bleeding (AUB) & Endometriosis",
+   "min": 27
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Reproductive & GU",
+   "cat": "Uterine & Vulvovaginal Disorders",
+   "name": "Cervical Neoplasia",
+   "min": 20
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Reproductive & GU",
+   "cat": "Uterine & Vulvovaginal Disorders",
+   "name": "Vulvar & Vaginal Lesions",
+   "min": 11
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Reproductive & GU",
+   "cat": "Reproductive Hormones & Ovarian Disorders",
+   "name": "Reproductive Hormones Overview & Polycystic Ovary Syndrome (PCOS)",
+   "min": 12
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Reproductive & GU",
+   "cat": "Reproductive Hormones & Ovarian Disorders",
+   "name": "Amenorrhea",
+   "min": 15
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Reproductive & GU",
+   "cat": "Reproductive Hormones & Ovarian Disorders",
+   "name": "Ovarian Cysts & Epithelial Ovarian Cancer",
+   "min": 15
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Reproductive & GU",
+   "cat": "Reproductive Hormones & Ovarian Disorders",
+   "name": "Ovarian Tumors (Germ Cell & Stromal)",
+   "min": 16
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Reproductive & GU",
+   "cat": "Gestational Disorders",
+   "name": "Hydatidiform Mole & Choriocarcinoma",
+   "min": 15
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Reproductive & GU",
+   "cat": "Gestational Disorders",
+   "name": "Gestational Disorders",
+   "min": 24
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Reproductive & GU",
+   "cat": "Gestational Disorders",
+   "name": "Polyhydramnios & Oligohydramnios",
+   "min": 4
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Reproductive & GU",
+   "cat": "Breast",
+   "name": "Benign Breast Disorders",
+   "min": 17
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Reproductive & GU",
+   "cat": "Breast",
+   "name": "Breast Cancer",
+   "min": 19
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Reproductive & GU",
+   "cat": "Male GU",
+   "name": "Testicular Disorders & Cancer",
+   "min": 15
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Reproductive & GU",
+   "cat": "Male GU",
+   "name": "Benign Prostatic Hyperplasia (BPH) & Prostate Cancer",
+   "min": 10
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Reproductive & GU",
+   "cat": "Male GU",
+   "name": "Bladder Cancer & Penile Disorders",
+   "min": 11
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Blood & Coagulation",
+   "cat": "Microcytic Anemias",
+   "name": "Microcytic Anemia: Overview & Thalassemias",
+   "min": 23
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Blood & Coagulation",
+   "cat": "Microcytic Anemias",
+   "name": "Iron Deficiency Anemia & Anemia of Chronic Disease",
+   "min": 21
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Blood & Coagulation",
+   "cat": "Normocytic & Macrocytic Anemias",
+   "name": "Extravascular Hemolysis: Overview & RBC Membrane Defects",
+   "min": 18
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Blood & Coagulation",
+   "cat": "Normocytic & Macrocytic Anemias",
+   "name": "Intravascular Hemolysis: Overview & Paroxysmal Nocturnal Hemoglobinuria (PNH)",
+   "min": 11
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Blood & Coagulation",
+   "cat": "Normocytic & Macrocytic Anemias",
+   "name": "G6PD Deficiency & Autoimmune Hemolytic Anemia (AIHA)",
+   "min": 17
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Blood & Coagulation",
+   "cat": "Normocytic & Macrocytic Anemias",
+   "name": "Sickle Cell Disease",
+   "min": 23
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Blood & Coagulation",
+   "cat": "Normocytic & Macrocytic Anemias",
+   "name": "Megaloblastic Anemia: Folate Deficiency & Vitamin B12 Deficiency",
+   "min": 24
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Blood & Coagulation",
+   "cat": "Coagulopathies & Platelet Disorders",
+   "name": "Quantitative Platelet Disorders",
+   "min": 23
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Blood & Coagulation",
+   "cat": "Coagulopathies & Platelet Disorders",
+   "name": "Qualitative Platelet Disorders",
+   "min": 14
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Blood & Coagulation",
+   "cat": "Coagulopathies & Platelet Disorders",
+   "name": "Inherited Coagulation Defects",
+   "min": 18
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Blood & Coagulation",
+   "cat": "Coagulopathies & Platelet Disorders",
+   "name": "Acquired Coagulation Defects",
+   "min": 17
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Blood & Coagulation",
+   "cat": "Coagulopathies & Platelet Disorders",
+   "name": "Acquired & Inherited Thrombosis Syndromes",
+   "min": 25
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Myeloid & Lymphoid",
+   "cat": "Myeloid Disorders",
+   "name": "Myeloproliferative Neoplasms & Myelodysplastic Syndromes",
+   "min": 18
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Myeloid & Lymphoid",
+   "cat": "Myeloid Disorders",
+   "name": "Acute Myeloid Leukemia (AML) & Chronic Myeloid Leukemia (CML)",
+   "min": 19
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Myeloid & Lymphoid",
+   "cat": "Myeloid Disorders",
+   "name": "Polycythemia",
+   "min": 14
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Myeloid & Lymphoid",
+   "cat": "Lymphoid & Plasma Cell Disorders",
+   "name": "ALL, CLL, Hairy Cell Leukemia, Adult T-Cell Leukemia",
+   "min": 28
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Myeloid & Lymphoid",
+   "cat": "Lymphoid & Plasma Cell Disorders",
+   "name": "Hodgkin Lymphoma",
+   "min": 14
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Myeloid & Lymphoid",
+   "cat": "Lymphoid & Plasma Cell Disorders",
+   "name": "Non-Hodgkin Lymphoma",
+   "min": 18
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Myeloid & Lymphoid",
+   "cat": "Lymphoid & Plasma Cell Disorders",
+   "name": "Plasma Cell Neoplasms",
+   "min": 16
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Immunology",
+   "cat": "Autoimmune Disease & Amyloidosis",
+   "name": "Autoimmune Disease: Overview & Systemic Lupus Erythematosus (SLE)",
+   "min": 23
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Immunology",
+   "cat": "Autoimmune Disease & Amyloidosis",
+   "name": "Sjogren's Syndrome, Systemic Sclerosis, Mixed Connective Tissue Disease",
+   "min": 20
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Immunology",
+   "cat": "Autoimmune Disease & Amyloidosis",
+   "name": "Polymyositis & Dermatomyositis",
+   "min": 9
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Immunology",
+   "cat": "Autoimmune Disease & Amyloidosis",
+   "name": "Amyloidosis",
+   "min": 15
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Immunology",
+   "cat": "Immunodeficiency",
+   "name": "B-Cell Disorders & DiGeorge Syndrome",
+   "min": 20
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Immunology",
+   "cat": "Immunodeficiency",
+   "name": "Combined B- & T-Cell Disorders",
+   "min": 13
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Immunology",
+   "cat": "Immunodeficiency",
+   "name": "Complement System Disorders",
+   "min": 7
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Immunology",
+   "cat": "Immunodeficiency",
+   "name": "Phagocytic Cell Disorders",
+   "min": 17
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Musculoskeletal & Derm",
+   "cat": "Bone",
+   "name": "Osteoporosis & Paget Disease of Bone",
+   "min": 20
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Musculoskeletal & Derm",
+   "cat": "Bone",
+   "name": "Osteomalacia & Rickets",
+   "min": 10
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Musculoskeletal & Derm",
+   "cat": "Bone",
+   "name": "Benign Bone Tumors",
+   "min": 9
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Musculoskeletal & Derm",
+   "cat": "Bone",
+   "name": "Malignant Bone Tumors",
+   "min": 10
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Musculoskeletal & Derm",
+   "cat": "Bone",
+   "name": "Congenital Bone Disorders: Osteogenesis Imperfecta, Achondroplasia, and Osteopetrosis",
+   "min": 11
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Musculoskeletal & Derm",
+   "cat": "Joint",
+   "name": "Osteoarthritis",
+   "min": 11
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Musculoskeletal & Derm",
+   "cat": "Joint",
+   "name": "Rheumatoid Arthritis",
+   "min": 16
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Musculoskeletal & Derm",
+   "cat": "Joint",
+   "name": "Gout & Pseudogout",
+   "min": 14
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Musculoskeletal & Derm",
+   "cat": "Muscle",
+   "name": "Muscular Dystrophies",
+   "min": 11
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Musculoskeletal & Derm",
+   "cat": "Muscle",
+   "name": "Myasthenia Gravis & Lambert-Eaton Myasthenic Syndrome",
+   "min": 18
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Musculoskeletal & Derm",
+   "cat": "Dermatology",
+   "name": "Actinic Keratosis, Squamous Cell Carcinoma, Basal Cell Carcinoma",
+   "min": 13
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Musculoskeletal & Derm",
+   "cat": "Dermatology",
+   "name": "Malignant Melanoma",
+   "min": 15
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Neuro",
+   "cat": "Cerebrovascular",
+   "name": "Epidural Hematoma, Subdural Hematoma, Subarachnoid Hemorrhage",
+   "min": 13
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Neuro",
+   "cat": "Cerebrovascular",
+   "name": "Ischemic & Hemorrhagic Stroke",
+   "min": 22
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Neuro",
+   "cat": "Intracranial Hypertension & Tumors",
+   "name": "Intracranial Hypertension (ICH)",
+   "min": 21
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Neuro",
+   "cat": "Intracranial Hypertension & Tumors",
+   "name": "Hydrocephalus",
+   "min": 15
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Neuro",
+   "cat": "Intracranial Hypertension & Tumors",
+   "name": "Adult CNS Tumors",
+   "min": 20
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Neuro",
+   "cat": "Intracranial Hypertension & Tumors",
+   "name": "Pediatric CNS Tumors",
+   "min": 14
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Neuro",
+   "cat": "Spinal Cord & Peripheral Nerve",
+   "name": "Spinal Muscular Atrophy, Amyotrophic Lateral Sclerosis (ALS), Friedreich Ataxia",
+   "min": 12
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Neuro",
+   "cat": "Spinal Cord & Peripheral Nerve",
+   "name": "Multiple Sclerosis",
+   "min": 14
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Neuro",
+   "cat": "Spinal Cord & Peripheral Nerve",
+   "name": "Guillain-Barré & Charcot-Marie-Tooth",
+   "min": 9
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Neuro",
+   "cat": "Congenital & Neurocutaneous",
+   "name": "Neural Tube Defects, Holoprosencephaly, Chiari Malformation, Syringomyelia",
+   "min": 15
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Neuro",
+   "cat": "Congenital & Neurocutaneous",
+   "name": "Sturge-Weber & Tuberous Sclerosis",
+   "min": 9
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Neuro",
+   "cat": "Congenital & Neurocutaneous",
+   "name": "Neurofibromatosis",
+   "min": 7
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Neuro",
+   "cat": "Neurodegenerative",
+   "name": "Alzheimer Disease & Dementia",
+   "min": 17
+  },
+  {
+   "course": "Pathophysiology",
+   "unit": "Neuro",
+   "cat": "Neurodegenerative",
+   "name": "Creutzfeldt-Jakob Disease, Parkinson's Disease, Huntington's Disease",
+   "min": 15
+  },
+  {
+   "course": "Immunology",
+   "unit": "Components of the Immune System",
+   "cat": "Cells of the Immune System",
+   "name": "Cells of the Immune System",
+   "min": 15
+  },
+  {
+   "course": "Immunology",
+   "unit": "Components of the Immune System",
+   "cat": "Branches of the Immune System",
+   "name": "Overview of the Innate vs. Adaptive Immune System",
+   "min": 9
+  },
+  {
+   "course": "Immunology",
+   "unit": "Components of the Immune System",
+   "cat": "Organs of the Immune System",
+   "name": "Secondary Lymphoid Organs",
+   "min": 11
+  },
+  {
+   "course": "Immunology",
+   "unit": "The Innate Immune System",
+   "cat": "Complement",
+   "name": "The Complement Cascade & Other Functions of Complement",
+   "min": 7
+  },
+  {
+   "course": "Immunology",
+   "unit": "The Innate Immune System",
+   "cat": "Complement",
+   "name": "Complement Activation Pathways",
+   "min": 5
+  },
+  {
+   "course": "Immunology",
+   "unit": "The Innate Immune System",
+   "cat": "Recognizing Invaders",
+   "name": "Recognizing Invaders",
+   "min": 5
+  },
+  {
+   "course": "Immunology",
+   "unit": "The Innate Immune System",
+   "cat": "Phagocytes",
+   "name": "Macrophages",
+   "min": 7
+  },
+  {
+   "course": "Immunology",
+   "unit": "The Innate Immune System",
+   "cat": "Phagocytes",
+   "name": "Neutrophils",
+   "min": 10
+  },
+  {
+   "course": "Immunology",
+   "unit": "The Innate Immune System",
+   "cat": "Response to Viruses",
+   "name": "The Innate Immune System's Response to Viruses",
+   "min": 9
+  },
+  {
+   "course": "Immunology",
+   "unit": "The Adaptive Immune System",
+   "cat": "Antibodies & Receptors",
+   "name": "Antibody Structure",
+   "min": 7
+  },
+  {
+   "course": "Immunology",
+   "unit": "The Adaptive Immune System",
+   "cat": "Antibodies & Receptors",
+   "name": "Antibody Classes & Functions",
+   "min": 9
+  },
+  {
+   "course": "Immunology",
+   "unit": "The Adaptive Immune System",
+   "cat": "Cell Mediated Immunity (T-Cells)",
+   "name": "MHC Molecules",
+   "min": 6
+  },
+  {
+   "course": "Immunology",
+   "unit": "The Adaptive Immune System",
+   "cat": "Cell Mediated Immunity (T-Cells)",
+   "name": "Antigen Processing & Presentation to T-Cells",
+   "min": 7
+  },
+  {
+   "course": "Immunology",
+   "unit": "The Adaptive Immune System",
+   "cat": "Cell Mediated Immunity (T-Cells)",
+   "name": "T-Lymphocyte Maturation and Selection",
+   "min": 7
+  },
+  {
+   "course": "Immunology",
+   "unit": "The Adaptive Immune System",
+   "cat": "Cell Mediated Immunity (T-Cells)",
+   "name": "Helper T-cells",
+   "min": 7
+  },
+  {
+   "course": "Immunology",
+   "unit": "The Adaptive Immune System",
+   "cat": "Cell Mediated Immunity (T-Cells)",
+   "name": "Cytotoxic T-cells",
+   "min": 7
+  },
+  {
+   "course": "Immunology",
+   "unit": "The Adaptive Immune System",
+   "cat": "Cell Mediated Immunity (T-Cells)",
+   "name": "Regulatory T-Cells",
+   "min": 6
+  },
+  {
+   "course": "Immunology",
+   "unit": "The Adaptive Immune System",
+   "cat": "Humoral Immunity (B-Cells)",
+   "name": "B-Cell Maturation",
+   "min": 11
+  },
+  {
+   "course": "Immunology",
+   "unit": "The Adaptive Immune System",
+   "cat": "Humoral Immunity (B-Cells)",
+   "name": "Somatic Hypermutation and Affinity Maturation",
+   "min": 6
+  },
+  {
+   "course": "Immunology",
+   "unit": "The Adaptive Immune System",
+   "cat": "Humoral Immunity (B-Cells)",
+   "name": "B-Cell Activation",
+   "min": 7
+  },
+  {
+   "course": "Immunology",
+   "unit": "Autoimmune Diseases",
+   "cat": "Hypersensitivity Reactions",
+   "name": "Type I Hypersensitivity Reaction",
+   "min": 5
+  },
+  {
+   "course": "Immunology",
+   "unit": "Autoimmune Diseases",
+   "cat": "Hypersensitivity Reactions",
+   "name": "Type II/III Hypersensitivity Reactions",
+   "min": 6
+  },
+  {
+   "course": "Immunology",
+   "unit": "Autoimmune Diseases",
+   "cat": "Hypersensitivity Reactions",
+   "name": "Type IV Hypersensitivity Reaction",
+   "min": 5
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Carbohydrates",
+   "name": "Glycolysis: Investment Phase",
+   "min": 12
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Carbohydrates",
+   "name": "Glycolysis: Payoff Phase",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Carbohydrates",
+   "name": "Gluconeogenesis",
+   "min": 12
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Carbohydrates",
+   "name": "Regulation of Glycolysis",
+   "min": 7
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Carbohydrates",
+   "name": "Pyruvate Dehydrogenase Complex (PDC)",
+   "min": 9
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Carbohydrates",
+   "name": "Fates of Pyruvate",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Carbohydrates",
+   "name": "Pyruvate Dehydrogenase Deficiency & Arsenic Poisoning",
+   "min": 5
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Carbohydrates",
+   "name": "Glycogen Synthesis & Glycogenolysis",
+   "min": 11
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Carbohydrates",
+   "name": "Hormonal Regulation of Glycogen",
+   "min": 11
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Carbohydrates",
+   "name": "TCA Cycle",
+   "min": 13
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Carbohydrates",
+   "name": "Malate-Aspartate & Glycerol-Phosphate Shuttles",
+   "min": 6
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Carbohydrates",
+   "name": "Electron Transport Chain & Oxidative Phosphorylation",
+   "min": 10
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Carbohydrates",
+   "name": "Pentose Phosphate Pathway & G6PD Deficiency",
+   "min": 12
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Carbohydrates",
+   "name": "Metabolism & Disorders of Galactose",
+   "min": 11
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Carbohydrates",
+   "name": "Metabolism & Disorders of Fructose & Sorbitol",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Carbohydrates",
+   "name": "Lactase Deficiency",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Carbohydrates",
+   "name": "Glycogen Storage Diseases",
+   "min": 12
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Amino Acids & Proteins",
+   "name": "Amino Acids Overview",
+   "min": 12
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Amino Acids & Proteins",
+   "name": "Amino Acid Derivatives",
+   "min": 9
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Amino Acids & Proteins",
+   "name": "Catecholamine Synthesis & Degradation",
+   "min": 11
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Amino Acids & Proteins",
+   "name": "Inborn Errors of Amino Acid Metabolism & Phenylketonuria (PKU)",
+   "min": 12
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Amino Acids & Proteins",
+   "name": "Disorders of Tyrosine Catabolism & Alkaptonuria",
+   "min": 6
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Amino Acids & Proteins",
+   "name": "Branched-Chain Amino Acid Catabolism & Maple Syrup Urine Disease",
+   "min": 7
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Amino Acids & Proteins",
+   "name": "Urea Cycle, Hyperammonemia, Ornithine Transcarbamylase Deficiency",
+   "min": 12
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Amino Acids & Proteins",
+   "name": "The Cahill & Cori Cycles",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Amino Acids & Proteins",
+   "name": "Organic Acidemias",
+   "min": 7
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Amino Acids & Proteins",
+   "name": "Homocystinuria",
+   "min": 10
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Lipids",
+   "name": "Triglyceride Catabolism & Beta-Oxidation of Even-Chain Fatty Acids",
+   "min": 10
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Lipids",
+   "name": "Beta-Oxidation of Odd-Chain Fatty Acids (VOMIT Pathway)",
+   "min": 5
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Lipids",
+   "name": "Ketone Bodies",
+   "min": 13
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Lipids",
+   "name": "Cholesterol Synthesis",
+   "min": 6
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Lipids",
+   "name": "Fatty Acid Synthesis",
+   "min": 9
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Lipids",
+   "name": "Lipid Digestion & Absorption",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Lipids",
+   "name": "Lipid Transport (Key Enzymes, Major Apolipoproteins, and Lipoprotein Functions)",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Alcohol Metabolism",
+   "name": "Alcohol Metabolism",
+   "min": 10
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Heme & Porphyrias",
+   "name": "Heme Synthesis",
+   "min": 5
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Metabolism",
+   "cat": "Heme & Porphyrias",
+   "name": "Porphyrias",
+   "min": 5
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Cell Biology",
+   "cat": "Cell Cycle & Division",
+   "name": "Cell Cycle",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Cell Biology",
+   "cat": "Cell Cycle & Division",
+   "name": "Mitosis",
+   "min": 6
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Cell Biology",
+   "cat": "Cell Cycle & Division",
+   "name": "Meiosis",
+   "min": 6
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Cell Biology",
+   "cat": "Cell Cycle & Division",
+   "name": "Nondisjunction",
+   "min": 6
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Cell Biology",
+   "cat": "Parts of the Cell",
+   "name": "Nucleus, Ribosomes, Mitochondria",
+   "min": 11
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Cell Biology",
+   "cat": "Parts of the Cell",
+   "name": "Endoplasmic Reticulum, Vesicles, Golgi Apparatus",
+   "min": 10
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Cell Biology",
+   "cat": "Parts of the Cell",
+   "name": "Lysosomes & Peroxisomes",
+   "min": 6
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Cell Biology",
+   "cat": "Parts of the Cell",
+   "name": "Cell Membranes",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Cell Biology",
+   "cat": "Parts of the Cell",
+   "name": "Collagen: Overview & Synthesis",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Cell Biology",
+   "cat": "Lysosomal Storage Diseases",
+   "name": "Sphingolipidoses: Tay-Sachs Disease & Niemann-Pick Disease",
+   "min": 6
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Cell Biology",
+   "cat": "Lysosomal Storage Diseases",
+   "name": "Sphingolipidoses: Gaucher Disease, Metachromatic Leukodystrophy, and Krabbe Disease",
+   "min": 6
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Cell Biology",
+   "cat": "Lysosomal Storage Diseases",
+   "name": "Sphingolipidoses: Fabry Disease",
+   "min": 4
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Cell Biology",
+   "cat": "Lysosomal Storage Diseases",
+   "name": "Mucopolysaccharidoses: Hurler & Hunter Syndromes",
+   "min": 5
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Molecular Biology",
+   "cat": "DNA",
+   "name": "Chromatin Structure",
+   "min": 12
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Molecular Biology",
+   "cat": "DNA",
+   "name": "DNA Replication (Prokaryotes & Eukaryotes)",
+   "min": 10
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Molecular Biology",
+   "cat": "DNA",
+   "name": "DNA Mutations",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Molecular Biology",
+   "cat": "DNA",
+   "name": "DNA Repair Mechanisms",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Molecular Biology",
+   "cat": "DNA",
+   "name": "Purine (De Novo) & Pyrimidine Synthesis",
+   "min": 13
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Molecular Biology",
+   "cat": "DNA",
+   "name": "Purine Salvage Pathway",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Molecular Biology",
+   "cat": "DNA",
+   "name": "Purine Salvage Deficiencies (Adenosine Deaminase Deficiency & Lesch-Nyhan Syndrome)",
+   "min": 7
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Molecular Biology",
+   "cat": "DNA",
+   "name": "Lac Operon",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Molecular Biology",
+   "cat": "RNA",
+   "name": "RNA Structure & Function",
+   "min": 10
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Molecular Biology",
+   "cat": "RNA",
+   "name": "Transcription & RNA Processing",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Molecular Biology",
+   "cat": "Protein",
+   "name": "Protein Synthesis",
+   "min": 7
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Molecular Biology",
+   "cat": "Recombinant DNA & Biotechnology",
+   "name": "Recombinant DNA Overview, Molecular Cloning, Polymerase Chain Reaction (PCR)",
+   "min": 6
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Molecular Biology",
+   "cat": "Recombinant DNA & Biotechnology",
+   "name": "Blotting",
+   "min": 5
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Molecular Biology",
+   "cat": "Recombinant DNA & Biotechnology",
+   "name": "Genomic & cDNA Libraries",
+   "min": 6
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Molecular Biology",
+   "cat": "Recombinant DNA & Biotechnology",
+   "name": "Biotechnology (Applications, Safety, and Ethics)",
+   "min": 7
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Vitamins & Minerals",
+   "cat": "Water-Soluble Vitamins",
+   "name": "Vitamin B1 (Thiamine)",
+   "min": 10
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Vitamins & Minerals",
+   "cat": "Water-Soluble Vitamins",
+   "name": "Vitamin B2 (Riboflavin)",
+   "min": 4
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Vitamins & Minerals",
+   "cat": "Water-Soluble Vitamins",
+   "name": "Vitamin B3 (Niacin)",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Vitamins & Minerals",
+   "cat": "Water-Soluble Vitamins",
+   "name": "Vitamin B5 (Pantothenic Acid)",
+   "min": 3
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Vitamins & Minerals",
+   "cat": "Water-Soluble Vitamins",
+   "name": "Vitamin B6 (Pyridoxine)",
+   "min": 6
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Vitamins & Minerals",
+   "cat": "Water-Soluble Vitamins",
+   "name": "Vitamin B7 (Biotin)",
+   "min": 5
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Vitamins & Minerals",
+   "cat": "Water-Soluble Vitamins",
+   "name": "Vitamin B9 (Folate)",
+   "min": 6
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Vitamins & Minerals",
+   "cat": "Water-Soluble Vitamins",
+   "name": "Vitamin B12 (Cobalamin)",
+   "min": 9
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Vitamins & Minerals",
+   "cat": "Water-Soluble Vitamins",
+   "name": "Vitamin C",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Vitamins & Minerals",
+   "cat": "Fat-Soluble Vitamins",
+   "name": "Vitamin A",
+   "min": 16
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Vitamins & Minerals",
+   "cat": "Fat-Soluble Vitamins",
+   "name": "Vitamin D",
+   "min": 7
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Vitamins & Minerals",
+   "cat": "Fat-Soluble Vitamins",
+   "name": "Vitamin E",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Vitamins & Minerals",
+   "cat": "Fat-Soluble Vitamins",
+   "name": "Vitamin K",
+   "min": 6
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Clinical Genetics",
+   "cat": "Population Genetics",
+   "name": "Hardy-Weinberg Population Genetics",
+   "min": 12
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Clinical Genetics",
+   "cat": "X-Linked Dominant Diseases",
+   "name": "Rett Syndrome",
+   "min": 4
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Clinical Genetics",
+   "cat": "Trinucleotide Repeat Diseases",
+   "name": "Fragile-X Syndrome",
+   "min": 5
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Clinical Genetics",
+   "cat": "Trisomy Diseases",
+   "name": "Down's Syndrome",
+   "min": 9
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Clinical Genetics",
+   "cat": "Trisomy Diseases",
+   "name": "Edwards & Patau Syndromes",
+   "min": 8
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Clinical Genetics",
+   "cat": "Mitochondrial Diseases",
+   "name": "Mitochondrial Inheritance Disorders",
+   "min": 4
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Clinical Genetics",
+   "cat": "Disorders of Imprinting & Microdeletion",
+   "name": "Disorders of Imprinting (Prader-Willi & Angelman Syndromes)",
+   "min": 5
+  },
+  {
+   "course": "Biochemistry",
+   "unit": "Clinical Genetics",
+   "cat": "Autosomal Recessive Diseases",
+   "name": "Autosomal Recessive Diseases",
+   "min": 5
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Cranial Nerves",
+   "name": "Cranial Nerves Overview",
+   "min": 5
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Cranial Nerves",
+   "name": "Cranial Nerves I & II (Olfactory & Optic)",
+   "min": 7
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Cranial Nerves",
+   "name": "Cranial Nerves III, IV, and VI (Oculomotor, Trochlear, and Abducens)",
+   "min": 6
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Cranial Nerves",
+   "name": "Cranial Nerves III, IV, and VI (Oculomotor, Trochlear, and Abducens): Clinical Correlates",
+   "min": 6
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Cranial Nerves",
+   "name": "Cranial Nerve V (Trigeminal)",
+   "min": 6
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Cranial Nerves",
+   "name": "Cranial Nerve V (Trigeminal): Clinical Correlates",
+   "min": 6
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Cranial Nerves",
+   "name": "Cranial Nerve VII (Facial)",
+   "min": 6
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Cranial Nerves",
+   "name": "Cranial Nerve VII (Facial): Clinical Correlates",
+   "min": 6
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Cranial Nerves",
+   "name": "Cranial Nerve VIII (Vestibulocochlear)",
+   "min": 5
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Cranial Nerves",
+   "name": "Cranial Nerve IX (Glossopharyngeal)",
+   "min": 7
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Cranial Nerves",
+   "name": "Cranial Nerve X (Vagus)",
+   "min": 9
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Cranial Nerves",
+   "name": "Cranial Nerve X (Vagus): Parasympathetics",
+   "min": 9
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Cranial Nerves",
+   "name": "Cranial Nerve XI (Accessory)",
+   "min": 6
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Cranial Nerves",
+   "name": "Cranial Nerve XII (Hypoglossal)",
+   "min": 3
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Skull & Face",
+   "name": "Nasal Cavity & Paranasal Sinuses",
+   "min": 6
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Skull & Face",
+   "name": "Skull Foramina",
+   "min": 6
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Skull & Face",
+   "name": "Meninges",
+   "min": 8
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Skull & Face",
+   "name": "Intracranial & Extracranial Hemorrhages",
+   "min": 9
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Skull & Face",
+   "name": "Muscles of Mastication",
+   "min": 6
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Vasculature",
+   "name": "Branches of the External Carotid Artery",
+   "min": 2
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Pharynx & Ear",
+   "name": "Pharynx",
+   "min": 9
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Pharynx & Ear",
+   "name": "Ear",
+   "min": 8
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Neck",
+   "name": "Sternocleidomastoid",
+   "min": 4
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Larynx",
+   "name": "Larynx",
+   "min": 8
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Head & Neck",
+   "cat": "Larynx",
+   "name": "Recurrent Laryngeal Nerve",
+   "min": 7
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Thorax",
+   "cat": "Chest Wall",
+   "name": "Breast & Axilla",
+   "min": 9
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Thorax",
+   "cat": "Heart",
+   "name": "Chambers of the Heart & Pulmonary Circulation",
+   "min": 8
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Thorax",
+   "cat": "Heart",
+   "name": "Coronary Circulation",
+   "min": 7
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Thorax",
+   "cat": "Heart",
+   "name": "Coronary Circulation: Clinical Correlates",
+   "min": 7
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Thorax",
+   "cat": "Vasculature",
+   "name": "Thoracic Aorta & Branches",
+   "min": 10
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Thorax",
+   "cat": "Vasculature",
+   "name": "Superior Vena Cava",
+   "min": 9
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Thorax",
+   "cat": "Lungs",
+   "name": "Lungs",
+   "min": 10
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Thorax",
+   "cat": "Lungs",
+   "name": "Pleura",
+   "min": 7
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Thorax",
+   "cat": "Lungs",
+   "name": "Diaphragm & Phrenic Nerve",
+   "min": 10
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Back",
+   "cat": "Spine",
+   "name": "Vertebrae",
+   "min": 8
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Abdomen",
+   "cat": "Abdominal Overview",
+   "name": "Intraperitoneal & Extraperitoneal Organs",
+   "min": 9
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Abdomen",
+   "cat": "Abdominal Wall",
+   "name": "Inguinal Canal",
+   "min": 10
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Abdomen",
+   "cat": "Abdominal Wall",
+   "name": "Layers of the Anterior Abdominal Wall",
+   "min": 9
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Abdomen",
+   "cat": "Vasculature",
+   "name": "Abdominal Aorta & Branches",
+   "min": 10
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Abdomen",
+   "cat": "Vasculature",
+   "name": "Celiac Trunk",
+   "min": 11
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Abdomen",
+   "cat": "Vasculature",
+   "name": "Superior Mesenteric Artery",
+   "min": 8
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Abdomen",
+   "cat": "Vasculature",
+   "name": "Portal Circulation",
+   "min": 9
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Abdomen",
+   "cat": "Vasculature",
+   "name": "Portal Circulation: Clinical Correlates",
+   "min": 8
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Pelvis",
+   "cat": "Vasculature",
+   "name": "Branches of Internal & External Iliac Arteries",
+   "min": 11
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Upper Extremity",
+   "cat": "Brachial Plexus",
+   "name": "Brachial Plexus Overview",
+   "min": 8
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Upper Extremity",
+   "cat": "Brachial Plexus",
+   "name": "Brachial Plexus Injuries",
+   "min": 7
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Lower Extremity",
+   "cat": "Knee",
+   "name": "Knee Joint",
+   "min": 10
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Lower Extremity",
+   "cat": "Ankle & Foot",
+   "name": "Bones & Ligaments of Ankle & Foot",
+   "min": 11
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Lower Extremity",
+   "cat": "Innervation of Lower Extremity",
+   "name": "Lumbosacral Nerves",
+   "min": 8
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Lower Extremity",
+   "cat": "Innervation of Lower Extremity",
+   "name": "Femoral Nerve",
+   "min": 6
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Lower Extremity",
+   "cat": "Innervation of Lower Extremity",
+   "name": "Sciatic Nerve",
+   "min": 8
+  },
+  {
+   "course": "Anatomy",
+   "unit": "Lower Extremity",
+   "cat": "Innervation of Lower Extremity",
+   "name": "Common Peroneal (Fibular) Nerve",
+   "min": 6
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cell Physiology",
+   "cat": "Diffusion Potential, Resting Membrane Potential, Action Potentials",
+   "name": "Resting Membrane Potentials",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cell Physiology",
+   "cat": "Diffusion Potential, Resting Membrane Potential, Action Potentials",
+   "name": "Action Potentials",
+   "min": 17
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cell Physiology",
+   "cat": "Neuromuscular & Synaptic Transmission",
+   "name": "Neuromuscular Junction",
+   "min": 7
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cell Physiology",
+   "cat": "Bone",
+   "name": "Bone Structure & Composition",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cell Physiology",
+   "cat": "Bone",
+   "name": "Bone Formation & Repair",
+   "min": 13
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cell Physiology",
+   "cat": "Skeletal Muscle",
+   "name": "Skeletal Muscle Fibers",
+   "min": 12
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cell Physiology",
+   "cat": "Skeletal Muscle",
+   "name": "Excitation-Contraction Coupling in Skeletal Muscle",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cell Physiology",
+   "cat": "Skeletal Muscle",
+   "name": "Muscle Contraction",
+   "min": 7
+  },
+  {
+   "course": "Physiology",
+   "unit": "Autonomic Nervous System",
+   "cat": "Organization & Features of ANS",
+   "name": "Sympathetic Nervous System",
+   "min": 9
+  },
+  {
+   "course": "Physiology",
+   "unit": "Autonomic Nervous System",
+   "cat": "Organization & Features of ANS",
+   "name": "Parasympathetic Nervous System",
+   "min": 7
+  },
+  {
+   "course": "Physiology",
+   "unit": "Autonomic Nervous System",
+   "cat": "Organization & Features of ANS",
+   "name": "SNS Effects on Organ Systems",
+   "min": 12
+  },
+  {
+   "course": "Physiology",
+   "unit": "Autonomic Nervous System",
+   "cat": "Organization & Features of ANS",
+   "name": "PNS Effects on Organ Systems",
+   "min": 7
+  },
+  {
+   "course": "Physiology",
+   "unit": "Autonomic Nervous System",
+   "cat": "Autonomic Receptors",
+   "name": "Adrenergic Receptors (Adrenoreceptors)",
+   "min": 14
+  },
+  {
+   "course": "Physiology",
+   "unit": "Autonomic Nervous System",
+   "cat": "Autonomic Receptors",
+   "name": "Cholinergic Receptors (Cholinoreceptors)",
+   "min": 11
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cardiovascular Physiology",
+   "cat": "Hemodynamics",
+   "name": "Blood Flow",
+   "min": 6
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cardiovascular Physiology",
+   "cat": "Hemodynamics",
+   "name": "Resistance to Blood Flow",
+   "min": 9
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cardiovascular Physiology",
+   "cat": "Hemodynamics",
+   "name": "Laminar Flow & Compliance of Blood Vessels",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cardiovascular Physiology",
+   "cat": "Cardiac Electrophysiology",
+   "name": "Cardiac Conduction in the Heart",
+   "min": 7
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cardiovascular Physiology",
+   "cat": "Cardiac Electrophysiology",
+   "name": "Cardiac Action Potentials: Non-Pacemaker",
+   "min": 15
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cardiovascular Physiology",
+   "cat": "Cardiac Electrophysiology",
+   "name": "Cardiac Action Potentials: Pacemaker",
+   "min": 12
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cardiovascular Physiology",
+   "cat": "Cardiac Muscle & Cardiac Output",
+   "name": "Excitation-Contraction Coupling in Cardiac Muscle",
+   "min": 9
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cardiovascular Physiology",
+   "cat": "Cardiac Muscle & Cardiac Output",
+   "name": "Frank-Starling Relationship in Cardiac Muscle",
+   "min": 7
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cardiovascular Physiology",
+   "cat": "Cardiac Muscle & Cardiac Output",
+   "name": "Ventricular Pressure-Volume Loops",
+   "min": 14
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cardiovascular Physiology",
+   "cat": "Cardiac Muscle & Cardiac Output",
+   "name": "Cardiac & Vascular Function Curves",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cardiovascular Physiology",
+   "cat": "Cardiac Cycle",
+   "name": "Cardiac Cycle",
+   "min": 15
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cardiovascular Physiology",
+   "cat": "Regulation of Arterial Pressure",
+   "name": "Baroreceptor Reflex",
+   "min": 11
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cardiovascular Physiology",
+   "cat": "Regulation of Arterial Pressure",
+   "name": "Renin-Angiotensin-Aldosterone System",
+   "min": 7
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cardiovascular Physiology",
+   "cat": "Integrative Functions of the Cardiovascular System",
+   "name": "Cardiovascular Response to Exercise",
+   "min": 7
+  },
+  {
+   "course": "Physiology",
+   "unit": "Cardiovascular Physiology",
+   "cat": "Integrative Functions of the Cardiovascular System",
+   "name": "Cardiovascular Response to Hemorrhage",
+   "min": 11
+  },
+  {
+   "course": "Physiology",
+   "unit": "Endocrine Physiology",
+   "cat": "Thyroid Hormones",
+   "name": "Regulation & Actions of Thyroid Hormones",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Endocrine Physiology",
+   "cat": "Thyroid Hormones",
+   "name": "Pathophysiology of Thyroid Hormones",
+   "min": 11
+  },
+  {
+   "course": "Physiology",
+   "unit": "Endocrine Physiology",
+   "cat": "Endocrine Pancreas",
+   "name": "Insulin",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Endocrine Physiology",
+   "cat": "Calcium & Phosphate Metabolism",
+   "name": "Parathyroid Hormone (PTH)",
+   "min": 8
+  },
+  {
+   "course": "Physiology",
+   "unit": "Endocrine Physiology",
+   "cat": "Calcium & Phosphate Metabolism",
+   "name": "Vitamin D & Calcitonin",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Endocrine Physiology",
+   "cat": "Hypothalamic-Pituitary Axis",
+   "name": "Anatomic Relationships of Hypothalamic-Pituitary Axis",
+   "min": 6
+  },
+  {
+   "course": "Physiology",
+   "unit": "Endocrine Physiology",
+   "cat": "Hypothalamic-Pituitary Axis",
+   "name": "Anterior Lobe of the Pituitary",
+   "min": 19
+  },
+  {
+   "course": "Physiology",
+   "unit": "Endocrine Physiology",
+   "cat": "Hypothalamic-Pituitary Axis",
+   "name": "Posterior Lobe of the Pituitary",
+   "min": 11
+  },
+  {
+   "course": "Physiology",
+   "unit": "Reproductive Physiology",
+   "cat": "Male Reproduction",
+   "name": "Spermatogenesis",
+   "min": 4
+  },
+  {
+   "course": "Physiology",
+   "unit": "Reproductive Physiology",
+   "cat": "Female Reproduction",
+   "name": "Oogenesis",
+   "min": 4
+  },
+  {
+   "course": "Physiology",
+   "unit": "Reproductive Physiology",
+   "cat": "Female Reproduction",
+   "name": "Menstrual Cycle",
+   "min": 4
+  },
+  {
+   "course": "Physiology",
+   "unit": "Renal Physiology",
+   "cat": "Acid-Base Disorders",
+   "name": "Basics of Acid-Base Disorders",
+   "min": 11
+  },
+  {
+   "course": "Physiology",
+   "unit": "Renal Physiology",
+   "cat": "Acid-Base Disorders",
+   "name": "Metabolic Acidosis",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Renal Physiology",
+   "cat": "Acid-Base Disorders",
+   "name": "Metabolic Alkalosis",
+   "min": 8
+  },
+  {
+   "course": "Physiology",
+   "unit": "Renal Physiology",
+   "cat": "Acid-Base Disorders",
+   "name": "Respiratory Acidosis",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Renal Physiology",
+   "cat": "Acid-Base Disorders",
+   "name": "Respiratory Alkalosis",
+   "min": 9
+  },
+  {
+   "course": "Physiology",
+   "unit": "Renal Physiology",
+   "cat": "Water Balance: Concentration & Dilution of Urine",
+   "name": "Regulation of Body Fluid Osmolarity",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Renal Physiology",
+   "cat": "Water Balance: Concentration & Dilution of Urine",
+   "name": "Corticopapillary Osmotic Gradient",
+   "min": 12
+  },
+  {
+   "course": "Physiology",
+   "unit": "Renal Physiology",
+   "cat": "Water Balance: Concentration & Dilution of Urine",
+   "name": "Production of Hyperosmotic Urine",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Renal Physiology",
+   "cat": "Water Balance: Concentration & Dilution of Urine",
+   "name": "Production of Hypoosmotic Urine",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Renal Physiology",
+   "cat": "Water Balance: Concentration & Dilution of Urine",
+   "name": "Free Water Clearance",
+   "min": 11
+  },
+  {
+   "course": "Physiology",
+   "unit": "Renal Physiology",
+   "cat": "Body Fluids",
+   "name": "Shifts of Water Between Body Fluid Compartments",
+   "min": 6
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Lung Volumes & Capacities",
+   "name": "Lung Volumes & Capacities",
+   "min": 9
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Lung Volumes & Capacities",
+   "name": "Pulmonary Function Testing",
+   "min": 8
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Mechanics of Breathing",
+   "name": "Breathing Cycle",
+   "min": 14
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Mechanics of Breathing",
+   "name": "Compliance of the Respiratory System Part 1",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Mechanics of Breathing",
+   "name": "Compliance of the Respiratory System Part 2",
+   "min": 9
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Mechanics of Breathing",
+   "name": "Airway Resistance",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Mechanics of Breathing",
+   "name": "Surfactant & Surface Tension of Alveoli",
+   "min": 6
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Oxygen Transport",
+   "name": "O2 Transport",
+   "min": 13
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Oxygen Transport",
+   "name": "Oxygen-Hemoglobin Dissociation Curve",
+   "min": 11
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Oxygen Transport",
+   "name": "Erythropoietin",
+   "min": 6
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Oxygen Transport",
+   "name": "Hypoxemia & Hypoxia",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Carbon Dioxide Transport",
+   "name": "CO2 Transport",
+   "min": 8
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Pulmonary Circulation",
+   "name": "Pulmonary Blood Flow",
+   "min": 9
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Pulmonary Circulation",
+   "name": "Ventilation/Perfusion (V/Q) Ratios & Defects",
+   "min": 12
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Control of Breathing",
+   "name": "Central Control of Breathing",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Control of Breathing",
+   "name": "Other Controls of Breathing",
+   "min": 11
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Integrative Functions of the Respiratory System",
+   "name": "Pulmonary Response to Exercise",
+   "min": 5
+  },
+  {
+   "course": "Physiology",
+   "unit": "Respiratory Physiology",
+   "cat": "Integrative Functions of the Respiratory System",
+   "name": "Pulmonary Response to High Altitude",
+   "min": 6
+  },
+  {
+   "course": "Physiology",
+   "unit": "Gastrointestinal Physiology",
+   "cat": "Structure of the GI Tract",
+   "name": "Digestive Anatomy Walkthrough",
+   "min": 11
+  },
+  {
+   "course": "Physiology",
+   "unit": "Gastrointestinal Physiology",
+   "cat": "Regulation of the GI Tract",
+   "name": "GI Regulatory Substances Part 1",
+   "min": 9
+  },
+  {
+   "course": "Physiology",
+   "unit": "Gastrointestinal Physiology",
+   "cat": "Regulation of the GI Tract",
+   "name": "GI Regulatory Substances Part 2",
+   "min": 8
+  },
+  {
+   "course": "Physiology",
+   "unit": "Gastrointestinal Physiology",
+   "cat": "Gastrointestinal Secretions",
+   "name": "Gastric Acid Secretion & Regulation",
+   "min": 9
+  },
+  {
+   "course": "Physiology",
+   "unit": "Gastrointestinal Physiology",
+   "cat": "Gastrointestinal Secretions",
+   "name": "Gastric Secretions",
+   "min": 6
+  },
+  {
+   "course": "Physiology",
+   "unit": "Neurophysiology",
+   "cat": "Blood-Brain Barrier & Cerebrospinal Fluid",
+   "name": "Blood-Brain Barrier & CSF",
+   "min": 7
+  },
+  {
+   "course": "Physiology",
+   "unit": "Neurophysiology",
+   "cat": "Organization of Nervous System",
+   "name": "Major Divisions of the Nervous System",
+   "min": 8
+  },
+  {
+   "course": "Physiology",
+   "unit": "Neurophysiology",
+   "cat": "Organization of Nervous System",
+   "name": "Cells of the Nervous System",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Neurophysiology",
+   "cat": "Sensory Systems",
+   "name": "Anatomy of the Eye",
+   "min": 9
+  },
+  {
+   "course": "Physiology",
+   "unit": "Neurophysiology",
+   "cat": "Sensory Systems",
+   "name": "The Retina & Phototransduction",
+   "min": 12
+  },
+  {
+   "course": "Physiology",
+   "unit": "Neurophysiology",
+   "cat": "Sensory Systems",
+   "name": "Visual Fields & Processing",
+   "min": 10
+  },
+  {
+   "course": "Physiology",
+   "unit": "Neurophysiology",
+   "cat": "Sensory Systems",
+   "name": "Audition",
+   "min": 11
+  },
+  {
+   "course": "Physiology",
+   "unit": "Hematology",
+   "cat": "Blood Components & Function",
+   "name": "Coagulation Cascade",
+   "min": 10
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Biostatistics",
+   "cat": "Biostatistics & Data",
+   "name": "Populations & Samples",
+   "min": 8
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Biostatistics",
+   "cat": "Biostatistics & Data",
+   "name": "Data Types & Variables",
+   "min": 10
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Biostatistics",
+   "cat": "Biostatistics & Data",
+   "name": "Mean, Median, Mode, Variance, Standard Deviation",
+   "min": 7
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Biostatistics",
+   "cat": "Biostatistics & Data",
+   "name": "Correlation",
+   "min": 6
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Biostatistics",
+   "cat": "Biostatistics & Data",
+   "name": "Regression",
+   "min": 6
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Biostatistics",
+   "cat": "Biostatistics & Data",
+   "name": "Hypothesis Testing & Statistical Significance (P-Value & Confidence Intervals)",
+   "min": 13
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Biostatistics",
+   "cat": "Biostatistics & Data",
+   "name": "Statistical Tests: Chi-Squared Test",
+   "min": 14
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Biostatistics",
+   "cat": "Biostatistics & Data",
+   "name": "Odds Ratio & Hazard Ratio",
+   "min": 11
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Biostatistics",
+   "cat": "Biostatistics & Data",
+   "name": "Relative Risk, RRR, ARR",
+   "min": 11
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Biostatistics",
+   "cat": "Biostatistics & Data",
+   "name": "NNT & NNH",
+   "min": 10
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Biostatistics",
+   "cat": "Biostatistics & Data",
+   "name": "Sensitivity & Specificity",
+   "min": 12
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Epidemiology",
+   "cat": "Study Designs",
+   "name": "Case Report & Case Series",
+   "min": 5
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Epidemiology",
+   "cat": "Study Designs",
+   "name": "Ecological Studies",
+   "min": 6
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Epidemiology",
+   "cat": "Study Designs",
+   "name": "Cross-Sectional Studies",
+   "min": 5
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Epidemiology",
+   "cat": "Study Designs",
+   "name": "Case-Control Studies",
+   "min": 7
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Epidemiology",
+   "cat": "Study Designs",
+   "name": "Cohort Studies",
+   "min": 7
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Epidemiology",
+   "cat": "Study Designs",
+   "name": "Randomized Controlled Trials",
+   "min": 12
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Epidemiology",
+   "cat": "Study Designs",
+   "name": "Meta Analyses & Systematic Reviews",
+   "min": 8
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Epidemiology",
+   "cat": "Clinical Research",
+   "name": "Clinical Trials & Drug-Approval Process",
+   "min": 6
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Epidemiology",
+   "cat": "Clinical Research",
+   "name": "FDA, Center for Drug Evaluation & Research (CDER), Drug-Approval Applications",
+   "min": 7
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Epidemiology",
+   "cat": "Validity",
+   "name": "Errors & Biases",
+   "min": 8
+  },
+  {
+   "course": "Biostatistics & Epidemiology",
+   "unit": "Epidemiology",
+   "cat": "Validity",
+   "name": "Confounding",
+   "min": 6
+  }
+ ]
+}
