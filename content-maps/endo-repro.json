@@ -1,6 +1,6 @@
 {
  "unit": "endo-repro",
- "signature": "1e7cece1404946c7",
- "build": "2026-12-05c",
+ "signature": "c537972f8a8c485b",
+ "build": "2026-12-31",
  "note": "Written by mk_mapping_pdf.mjs. C66 fails if the mapping changes and this PDF is not regenerated."
 }

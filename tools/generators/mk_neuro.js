@@ -202,7 +202,10 @@ const include = {
 const exclude = [];
 
 /* ---- resolve against the catalog, refusing to guess ---- */
-const inBlock = cat.videos.filter(v => SYS.indexOf(v.sys) >= 0 && v.res !== 'uwlib');   // videos only; articles: mk_uwlib.js
+/* The Sketchy preclinical courses came after this unit's exam (mk_sketchy.js, 2026-12-31): the unit
+   doesn't carry them, and says so in its noRes. */
+const NO_RES = ['skpath', 'skbiochem', 'skanat', 'skphys', 'skbiostat'];
+const inBlock = cat.videos.filter(v => SYS.indexOf(v.sys) >= 0 && v.res !== 'uwlib' && !NO_RES.includes(v.res));   // videos only; articles: mk_uwlib.js
 const videoWeek = {}, missed = [];
 const used = { pathoma:new Set(), bnb:new Set(), skpharm:new Set() };
 inBlock.forEach(v => {
@@ -242,7 +245,7 @@ if (badWeek.length) { console.error('MAPPINGS POINTING AT A WEEK THAT DOES NOT E
 
 const blk = { id:"neuro-sensory", name:"Nervous & Sensory", systems:SYS, weeks,
   shelf:"2026-10-08", checkpoints:["2026-09-25","2026-10-02"],
-  videoWeek, exclude, include:Object.keys(include), bcWeek };
+  videoWeek, exclude, include:Object.keys(include), bcWeek, noRes:NO_RES };
 
 /* ---- report the shape of what was built ---- */
 const weekOf = v => {

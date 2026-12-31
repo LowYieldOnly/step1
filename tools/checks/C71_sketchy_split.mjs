@@ -45,8 +45,8 @@ const r = await p.evaluate(() => {
 });
 chk('C71-1 a plan made with the one "Sketchy" switch schedules exactly what Pharm + Micro on schedule — nothing gained or lost',
   r.same && r.oldRes.skmicro > 0 && r.oldRes.skpharm > 0 && !r.oldRes.skimmuno, JSON.stringify(r.oldRes));
-chk('C71-2 the plan screen has three Sketchy switches — Pharm and Micro on for that plan, Immunology off — and no single "Sketchy"',
-  JSON.stringify(r.btns.filter(x => /^sk/.test(x))) === JSON.stringify(['skpharm+', 'skmicro+', 'skimmuno-']) && !r.btns.some(x => /^sketchy/.test(x)), JSON.stringify(r.btns));
+chk('C71-2 the plan screen has a switch per Sketchy course — Pharm and Micro on for that plan, the others off (the five preclinical courses since 2026-12-31, C93) — and no single "Sketchy"',
+  JSON.stringify(r.btns.filter(x => /^sk/.test(x))) === JSON.stringify(['skpharm+', 'skmicro+', 'skimmuno-', 'skpath-', 'skphys-', 'skbiochem-', 'skanat-', 'skbiostat-']) && !r.btns.some(x => /^sketchy/.test(x)), JSON.stringify(r.btns));
 chk('C71-3 switching Sketchy Micro off takes out only Micro', !r.afterOff.skmicro && r.afterOff.skpharm === r.oldRes.skpharm && r.afterOff.bnb === r.oldRes.bnb && r.cfg.skmicro === false,
   JSON.stringify({ afterOff: r.afterOff, cfg: r.cfg }));
 chk('C71-4 a Brody unit offers only the Sketchy courses it holds', JSON.stringify(r.mskBtns) === JSON.stringify(r.mskHas) && r.mskHas.length >= 2, JSON.stringify(r));

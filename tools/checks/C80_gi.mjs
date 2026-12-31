@@ -53,7 +53,8 @@ const reg = await p.evaluate(() => {
 });
 chk('C80-1 the block is registered, named, and in shelf order (Endocrine & Reproductive follows it, C90)',
   reg.found && reg.name === 'GI, Nutrition & Multisystem' && reg.ids.includes('gi-multisystem') && reg.sorted && !reg.dupes, J(reg.ids));
-chk('C80-2 one system, Gastroenterology; Bootcamp and UWorld Videos carried (behind their switches)', J(reg.systems) === '["Gastroenterology"]' && !(reg.noRes && reg.noRes.length), J([reg.systems, reg.noRes]));
+chk('C80-2 one system, Gastroenterology; Bootcamp and UWorld Videos carried (behind their switches); only the Sketchy courses that came after its exam are not (C93)',
+  J(reg.systems) === '["Gastroenterology"]' && !(reg.noRes || []).some(r => r === 'bootcamp' || r === 'uwvid') && J((reg.noRes || []).slice().sort()) === J(['skanat', 'skbiochem', 'skbiostat', 'skpath', 'skphys']), J([reg.systems, reg.noRes]));
 chk('C80-3 five weeks, each starting on a Monday, numbered 1-5',
   J(reg.starts) === '["2026-11-09","2026-11-16","2026-11-23","2026-11-30","2026-12-07"]' && reg.allMon && J(reg.ns) === '[1,2,3,4,5]', J(reg.starts));
 chk('C80-4 the exam is Friday 2026-12-11 (Exam 5)', reg.shelf === '2026-12-11' && reg.shelfDow === 5, reg.shelf);

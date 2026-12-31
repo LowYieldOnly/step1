@@ -33,7 +33,8 @@ await p.evaluate(()=>{
       notes:{},streak:{days:{}},assessments:{},_resetAt:0});
     S.cfgs={step1:null,nbme:{examType:'nbme',brody:SEQ_ID,examLabel:'your exam',
       startISO:o.start||'2026-10-20',examISO:o.end||'2027-03-01',restDays:[0],brodyReviewDays:3,
-      resources:{bnb:true,pathoma:true,sketchy:true,bootcamp:true,uwvid:true,uwlib:!!o.arts}}};
+      resources:{bnb:true,pathoma:true,sketchy:true,bootcamp:true,uwvid:true,uwlib:!!o.arts,
+        skpath:true,skphys:true,skbiochem:true,skanat:true,skbiostat:true}}};   // every resource, the preclinical courses (2026-12-31) too
     if(!o.legacy)S.cfgs.nbme.seqUnit=o.unit||'msk-skin';
     if(o.topics)S.cfgs.nbme.seqTopics=o.topics;
     normalizeCfg(S.cfgs.nbme,'nbme');activate('nbme');S.active='nbme';VIEW='today';reflow();
@@ -133,7 +134,10 @@ const d4=await p.evaluate(()=>{
   const hemeItems=SCHED.planVideos.filter(v=>v.wk===SCHED.brody.weeks.length);
   const hemeBlk=brodyBlockById('heme-renal');
   const unitHas=hemeItems.some(x=>{const v=catVideos().find(c=>itemId(c)===x.id);return v&&brodyInBlock(hemeBlk,v);});
-  const cancer=hemeItems.every(x=>{const v=catVideos().find(c=>itemId(c)===x.id);return v&&brodyExcluded(hemeBlk,v);});
+  // what the unit leaves out: the cancer pharmacology it excludes, and the courses it doesn't carry (noRes: the
+  // Sketchy preclinical courses came after its exam)
+  const left=x=>{const v=catVideos().find(c=>itemId(c)===x.id);return v&&(brodyExcluded(hemeBlk,v)||(hemeBlk.noRes||[]).includes(v.res));};
+  const cancer=hemeItems.every(left)&&hemeItems.some(x=>{const v=catVideos().find(c=>itemId(c)===x.id);return v&&brodyExcluded(hemeBlk,v);});
   return {endoAddable:endo&&endo.n,endoPlanned:endoItems.length,endoAll:cat.length,inBoth,
     inOrder:JSON.stringify(endoItems.map(v=>v.id))===JSON.stringify(expect),addableAfter,
     cardioAddable:cardio&&cardio.n,cardioAll,
@@ -145,7 +149,7 @@ chk('C67-9 …in each resource\'s own order — B&B\'s sequence, then Pathoma\'s
     d4.inOrder, '');
 chk('C67-10 any system the unit doesn\'t cover can be added, even one another unit teaches (Cardiology: all '+d4.cardioAll+')',
     d4.cardioAddable===d4.cardioAll&&d4.cardioAll>0, JSON.stringify({a:d4.cardioAddable,all:d4.cardioAll}));
-chk('C67-10b adding a system the unit covers brings only what it leaves out (Heme/Renal + Hematology → the cancer pharmacology)',
+chk('C67-10b adding a system the unit covers brings only what it leaves out (Heme/Renal + Hematology → the cancer pharmacology, and the courses the unit doesn\'t carry)',
     d4.hemePlanned===d4.hemeAddable&&d4.hemePlanned>0&&!d4.unitHas&&d4.cancer, JSON.stringify({p:d4.hemePlanned,a:d4.hemeAddable,unitHas:d4.unitHas,cancer:d4.cancer}));
 chk('C67-11 an added system leaves the "add" list',
     d4.addableAfter.indexOf('Endocrinology')<0, JSON.stringify(d4.addableAfter));

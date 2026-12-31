@@ -29,7 +29,12 @@ import { fileURLToPath } from 'url';
 const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CAT = path.join(REPO, 'catalog.json');
 const APP = path.join(REPO, 'index.html');
-const LIST = JSON.parse(fs.readFileSync(path.join(REPO, 'tools/generators/data/sketchy-pharm.json'), 'utf8')).videos;
+/* Sketchy's Pharm list: the 117 of SketchyPharm_Video_List.docx, then the 12 Pharmacology Foundations
+   videos from Sketchy's preclinical list (data/sketchy-preclinical.json, 2026-12-31; mk_sketchy.js adds
+   them). Basic Pharmacology has no unit, so they are reported as waiting for one. */
+const LIST = JSON.parse(fs.readFileSync(path.join(REPO, 'tools/generators/data/sketchy-pharm.json'), 'utf8')).videos
+  .concat(JSON.parse(fs.readFileSync(path.join(REPO, 'tools/generators/data/sketchy-preclinical.json'), 'utf8')).videos
+    .filter(r => r.course === 'Pharmacology' && r.unit === 'Pharmacology Foundations').map(({ unit, cat, name, min }) => ({ unit, cat, name, min })));
 
 /* Sketchy unit · section → catalog system. Per-title entries first. */
 const BY_TITLE = {
@@ -67,7 +72,7 @@ const BY_SECTION = {
   'Neuro & Psych|Muscle Relaxants': 'Neurology',
 };
 const SYSTEM_OF = r => BY_TITLE[r.name] || BY_SECTION[r.unit + '|' + r.cat]
-  || ({ 'Antimicrobials': 'Infectious Disease', 'Antineoplastics': 'Hematology' })[r.unit] || null;
+  || ({ 'Antimicrobials': 'Infectious Disease', 'Antineoplastics': 'Hematology', 'Pharmacology Foundations': 'Basic Pharmacology' })[r.unit] || null;
 
 /* Weeks for the two units without a generator. Keys are titles; the unit is the one
    whose systems hold the video. Videos already mapped are listed too, so this is the

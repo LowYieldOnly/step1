@@ -307,7 +307,10 @@ const include = {
 const exclude = [];
 
 /* ================= build + validate ================= */
-const inBlock = cat.videos.filter(v => SYS.includes(v.sys) && v.res !== 'uwlib');   // videos only; articles: mk_uwlib_msk.js
+/* The Sketchy preclinical courses came after this unit's exam (mk_sketchy.js, 2026-12-31): the unit
+   doesn't carry them, and says so in its noRes. */
+const NO_RES = ['skpath', 'skbiochem', 'skanat', 'skphys', 'skbiostat'];
+const inBlock = cat.videos.filter(v => SYS.includes(v.sys) && v.res !== 'uwlib' && !NO_RES.includes(v.res));   // videos only; articles: mk_uwlib_msk.js
 const videoWeek = {};
 const used = { bnb:new Set(), pathoma:new Set() };
 const missed = [];
@@ -350,7 +353,7 @@ if (bad.length) { console.error('MAPPINGS POINTING AT A WEEK THAT DOES NOT EXIST
 
 const blk = { id:"msk-skin", name:"Musculoskeletal & Skin", systems:SYS, weeks,
   shelf:"2026-11-09", checkpoints:["2026-10-23","2026-10-30"],
-  videoWeek, exclude, include:Object.keys(include), bcWeek };
+  videoWeek, exclude, include:Object.keys(include), bcWeek, noRes:NO_RES };
 
 /* ---- splice into index.html, and register the block ---- */
 let app = fs.readFileSync(APP, 'utf8');
